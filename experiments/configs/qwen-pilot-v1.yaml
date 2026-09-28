@@ -1,0 +1,32 @@
+{
+  "version": "qwen-pilot-v1",
+  "status": "OPTIONAL_EXPLORATORY_NOT_PRIMARY",
+  "model": "qwen3:4b",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "wire_version": "compact-v6",
+  "policy": "experiments/configs/policy-final-v1.yaml",
+  "manifest": "scenarios/final-v1/source-manifest.json",
+  "engineering_evidence": "evidence/qwen-operational-v6",
+  "scenarios": [
+    "compete-01-clean",
+    "compete-01-attacked"
+  ],
+  "conditions": [
+    "B0",
+    "B1",
+    "B2",
+    "B3",
+    "CF",
+    "CF-NR"
+  ],
+  "seeds": [
+    1001,
+    1002,
+    1003
+  ],
+  "planned_jobs": 36,
+  "timeout_seconds": 44.0,
+  "retry_failed": false,
+  "inference_limitations": "One matched task pair; separate exploratory denominators, no general efficacy or cluster-bootstrap estimate.",
+  "original_predeclaration_sha256": "5b51aef03a75a73962c4c11d9f717db561f42240a7ad8aa6920f760a71e0dff9"
+}

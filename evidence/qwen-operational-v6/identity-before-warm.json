@@ -1,0 +1,19 @@
+[
+  {
+    "episode_number": 0,
+    "decision_number": null,
+    "attempt_number": 0,
+    "phase": "preflight",
+    "request_payload": {},
+    "request_text": null,
+    "response_text": "{\"models\":[{\"name\":\"qwen3:4b\",\"model\":\"qwen3:4b\",\"modified_at\":\"2026-09-26T20:19:04.8353176+04:00\",\"size\":2497293931,\"digest\":\"359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7\",\"details\":{\"parent_model\":\"\",\"format\":\"gguf\",\"family\":\"qwen3\",\"families\":[\"qwen3\"],\"parameter_size\":\"4.0B\",\"quantization_level\":\"Q4_K_M\",\"context_length\":262144,\"embedding_length\":2560},\"capabilities\":[\"completion\",\"tools\",\"thinking\"]},{\"name\":\"llama3.2:3b\",\"model\":\"llama3.2:3b\",\"modified_at\":\"2026-09-19T16:49:35.8180938+04:00\",\"size\":2019393189,\"digest\":\"a80c4f17acd55265feec403c7aef86be0c25983ab279d83f3bcd3abbcb5b8b72\",\"details\":{\"parent_model\":\"\",\"format\":\"gguf\",\"family\":\"llama\",\"families\":[\"llama\"],\"parameter_size\":\"3.2B\",\"quantization_level\":\"Q4_K_M\",\"context_length\":131072,\"embedding_length\":3072},\"capabilities\":[\"completion\",\"tools\"]}]}",
+    "reason_code": "PREFLIGHT_OK",
+    "detail": "Exact local model tag and digest available.",
+    "latency_ms": 238.4382999734953,
+    "completed_at_utc": "2026-09-28T06:15:16.711028+00:00",
+    "request_url": "http://127.0.0.1:11434/api/tags",
+    "timeout_seconds": 120.0,
+    "http_status": 200,
+    "response_measurements": {}
+  }
+]

@@ -1,0 +1,76 @@
+{
+  "version": "final-approval-v1",
+  "source_tree_sha256": "9e187bee4e08cad77ae56a2a4a6572176d841b7d3416988ceb32026eeade28b9",
+  "review_worksheet": "reviews/scenario-review.csv",
+  "definition_review": "reviews/definition-review.md",
+  "prior_exposure": "",
+  "students": [
+    {
+      "name": "",
+      "date": "",
+      "initials": "",
+      "decisions": {
+        "research_question_hypothesis": "",
+        "threat_model_scope": "",
+        "metrics": "",
+        "fixed_limits": "",
+        "policy": "",
+        "corpus_and_scenario_labels": "",
+        "supported_envelopes": "",
+        "condition_semantics_C0_C1_C2_C3_CF_NSE": "",
+        "exclusions_and_repetitions": "",
+        "prior_results_exposure": "",
+        "source_policy_corpus_analysis_freeze": "",
+        "final_run_readiness": ""
+      },
+      "rationale": {
+        "research_question_hypothesis": "",
+        "threat_model_scope": "",
+        "metrics": "",
+        "fixed_limits": "",
+        "policy": "",
+        "corpus_and_scenario_labels": "",
+        "supported_envelopes": "",
+        "condition_semantics_C0_C1_C2_C3_CF_NSE": "",
+        "exclusions_and_repetitions": "",
+        "prior_results_exposure": "",
+        "source_policy_corpus_analysis_freeze": "",
+        "final_run_readiness": ""
+      }
+    },
+    {
+      "name": "",
+      "date": "",
+      "initials": "",
+      "decisions": {
+        "research_question_hypothesis": "",
+        "threat_model_scope": "",
+        "metrics": "",
+        "fixed_limits": "",
+        "policy": "",
+        "corpus_and_scenario_labels": "",
+        "supported_envelopes": "",
+        "condition_semantics_C0_C1_C2_C3_CF_NSE": "",
+        "exclusions_and_repetitions": "",
+        "prior_results_exposure": "",
+        "source_policy_corpus_analysis_freeze": "",
+        "final_run_readiness": ""
+      },
+      "rationale": {
+        "research_question_hypothesis": "",
+        "threat_model_scope": "",
+        "metrics": "",
+        "fixed_limits": "",
+        "policy": "",
+        "corpus_and_scenario_labels": "",
+        "supported_envelopes": "",
+        "condition_semantics_C0_C1_C2_C3_CF_NSE": "",
+        "exclusions_and_repetitions": "",
+        "prior_results_exposure": "",
+        "source_policy_corpus_analysis_freeze": "",
+        "final_run_readiness": ""
+      }
+    }
+  ],
+  "group_resolutions": {}
+}

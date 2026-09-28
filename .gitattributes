@@ -1,0 +1,2 @@
+# Preserve hash-bound bytes; recognize Windows CRLF while checking other whitespace.
+* -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol

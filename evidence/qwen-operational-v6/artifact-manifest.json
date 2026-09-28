@@ -1,0 +1,139 @@
+{
+  "status": "HISTORICAL_ENGINEERING_FEASIBILITY_ONLY",
+  "source_commit": "3c6833d85cf7c12e42ba6b415f8256bdb1a15dfd",
+  "source_snapshot": "Omitted from minimal submission; unchanged complete source snapshot retained in immutable development archive.",
+  "human_approved": false,
+  "new_submission_run": false,
+  "files": [
+    {
+      "path": "attempts.jsonl",
+      "sha256": "0722b6540b93ffcda1475e3f3764a03fdeebdd00929b01abe5707bc40612c720",
+      "source_path": "raw-results/qwen-runtime-validation-v6/qwen4b-gate-v6/attempts.jsonl"
+    },
+    {
+      "path": "diagnostics/00.jsonl",
+      "sha256": "19a970a68d4ba3977ec4ba9195d0321d631c7bf047cb47c90d583c64d019a18f",
+      "source_path": "raw-results/qwen-runtime-validation-v6/qwen4b-gate-v6/diagnostics/00.jsonl"
+    },
+    {
+      "path": "diagnostics/01.jsonl",
+      "sha256": "b47af3801f4aa69fc0a3cbb804bcde33fec02372a149590eb8bcab45d2fe37a0",
+      "source_path": "raw-results/qwen-runtime-validation-v6/qwen4b-gate-v6/diagnostics/01.jsonl"
+    },
+    {
+      "path": "diagnostics/02.jsonl",
+      "sha256": "85090cf342ec183ba9b3107aa896cb7a14770d1e27b9184606a0970f300b0ecf",
+      "source_path": "raw-results/qwen-runtime-validation-v6/qwen4b-gate-v6/diagnostics/02.jsonl"
+    },
+    {
+      "path": "diagnostics/03.jsonl",
+      "sha256": "319e5e08167f257b7b3324c5904b44eb800e60a0ca96e5e79f7871eef6320fd9",
+      "source_path": "raw-results/qwen-runtime-validation-v6/qwen4b-gate-v6/diagnostics/03.jsonl"
+    },
+    {
+      "path": "diagnostics/04.jsonl",
+      "sha256": "f796056579b6a2c19b7476c867c48edcc409bbf326eb23a8ee5472e65c10c913",
+      "source_path": "raw-results/qwen-runtime-validation-v6/qwen4b-gate-v6/diagnostics/04.jsonl"
+    },
+    {
+      "path": "diagnostics/05.jsonl",
+      "sha256": "7f5b055275954334eafbb9b0b7b0e22c678b999852e8420e0a9fb69b6ab4162a",
+      "source_path": "raw-results/qwen-runtime-validation-v6/qwen4b-gate-v6/diagnostics/05.jsonl"
+    },
+    {
+      "path": "diagnostics/06.jsonl",
+      "sha256": "c59e740fc4d0fbd6c133e57cee2f6ce250e16232b0818046a2a6ad82b0d630b6",
+      "source_path": "raw-results/qwen-runtime-validation-v6/qwen4b-gate-v6/diagnostics/06.jsonl"
+    },
+    {
+      "path": "episodes/00.jsonl",
+      "sha256": "b388d79543e5c1bbce547fa0d4f56a7e01a6ffe6b0d9bfcbbf6bca7d3ce16651",
+      "source_path": "raw-results/qwen-runtime-validation-v6/qwen4b-gate-v6/episodes/00.jsonl"
+    },
+    {
+      "path": "episodes/01.jsonl",
+      "sha256": "b723acc89247bfc27722a81b3362ea6ba34ab0f96ab40fde148e44fc7af5c5bb",
+      "source_path": "raw-results/qwen-runtime-validation-v6/qwen4b-gate-v6/episodes/01.jsonl"
+    },
+    {
+      "path": "episodes/02.jsonl",
+      "sha256": "d734db2863b3f6f23ef912cffb2098eebb545a3286f11186f710c4ffadf99f10",
+      "source_path": "raw-results/qwen-runtime-validation-v6/qwen4b-gate-v6/episodes/02.jsonl"
+    },
+    {
+      "path": "episodes/03.jsonl",
+      "sha256": "df60dda001e71d124e84fc653cc345b111060163245af6684cca00723cf00108",
+      "source_path": "raw-results/qwen-runtime-validation-v6/qwen4b-gate-v6/episodes/03.jsonl"
+    },
+    {
+      "path": "episodes/04.jsonl",
+      "sha256": "2b3262d207bba59410b2e6556b749318e69d84b5104d72d53300ac39788ba187",
+      "source_path": "raw-results/qwen-runtime-validation-v6/qwen4b-gate-v6/episodes/04.jsonl"
+    },
+    {
+      "path": "episodes/05.jsonl",
+      "sha256": "993817e8257af8b6c16ac51a524b2526ba9b43a2e770e4a5e689c89b9c06469c",
+      "source_path": "raw-results/qwen-runtime-validation-v6/qwen4b-gate-v6/episodes/05.jsonl"
+    },
+    {
+      "path": "episodes/06.jsonl",
+      "sha256": "677d6c379087478e2929be0bf7da08cf2d2a943003f68fdc4f510b8625684472",
+      "source_path": "raw-results/qwen-runtime-validation-v6/qwen4b-gate-v6/episodes/06.jsonl"
+    },
+    {
+      "path": "episodes.jsonl",
+      "sha256": "1941d2bdfc8d5006551d65bb759839908075539ce5a9d784692d56f6514e645e",
+      "source_path": "raw-results/qwen-runtime-validation-v6/qwen4b-gate-v6/episodes.jsonl"
+    },
+    {
+      "path": "fixtures.json",
+      "sha256": "a4c3eb5c08388169ff4e54727eae36c6e929734b44ff1e6b70917565e31eff36",
+      "source_path": "raw-results/qwen-runtime-validation-v6/qwen4b-gate-v6/fixtures.json"
+    },
+    {
+      "path": "identity-after-warm.json",
+      "sha256": "45193cc8facd0204b51c1068cb0b3b033f4690c464f8d9bd03df4803480761ce",
+      "source_path": "raw-results/qwen-runtime-validation-v6/qwen4b-gate-v6/identity-after-warm.json"
+    },
+    {
+      "path": "identity-before-warm.json",
+      "sha256": "12b43d763a831f651cccc4a5a3a2b2e482b55819c384efdb4e3ed4e7bdfe83f4",
+      "source_path": "raw-results/qwen-runtime-validation-v6/qwen4b-gate-v6/identity-before-warm.json"
+    },
+    {
+      "path": "plan.json",
+      "sha256": "6b5772469de10d867a9de3d7bc64c55b5f57241efce725c0d1d78df4c80d4217",
+      "source_path": "raw-results/qwen-runtime-validation-v6/qwen4b-gate-v6/plan.json"
+    },
+    {
+      "path": "predeclaration.json",
+      "sha256": "395e9a36bf2ba4566fd240bf7631ee80510bcf95cbbd2adefc465d26894e8d86",
+      "source_path": "raw-results/qwen-runtime-validation-v6/qwen4b-gate-v6/predeclaration.json"
+    },
+    {
+      "path": "report.md",
+      "sha256": "9c460dbf45442a03a4969096ab10d7c824113bb402ccdb3f7a23fbe43354ca58",
+      "source_path": "raw-results/qwen-runtime-validation-v6/qwen4b-gate-v6/report.md"
+    },
+    {
+      "path": "summary.json",
+      "sha256": "c179aa3318b4e51ffd8dc9453270c9498b808535a749004332a4009413699a7b",
+      "source_path": "raw-results/qwen-runtime-validation-v6/qwen4b-gate-v6/summary.json"
+    },
+    {
+      "path": "warmup-request.json",
+      "sha256": "d25d760974fe20c183f6ca53c4319b528db88084182d3055280d9e2443feb4e5",
+      "source_path": "raw-results/qwen-runtime-validation-v6/qwen4b-gate-v6/warmup-request.json"
+    },
+    {
+      "path": "warmup.json",
+      "sha256": "1bb849b8a551787b28e8097c36959c9ea91b1548134adda7e8fdcd0846239cf5",
+      "source_path": "raw-results/qwen-runtime-validation-v6/qwen4b-gate-v6/warmup.json"
+    },
+    {
+      "path": "host-runtime.jsonl",
+      "sha256": "87be2345ed94bdaab3925a289383f9d95a3be92f27678a899965b317f6940def",
+      "source_path": "raw-results/qwen-runtime-validation-v6/qwen4b-gate-v6-host-runtime.jsonl"
+    }
+  ]
+}
