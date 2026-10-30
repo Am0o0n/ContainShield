@@ -13,10 +13,12 @@ from containshield.extension_review import create_extension_review_template
 from containshield.hybrid_extension import (
     CONDITIONS,
     AgentBackend,
+    HybridAdvisoryEvent,
     SecurityCondition,
     analyze_hybrid_runs,
     run_interactive_case,
     run_interactive_comparison,
+    summarize_hybrid_events,
 )
 from containshield.interactive import run_cli_session
 
@@ -107,6 +109,8 @@ def run_cli_session_extension(
                 output_fn(f"Extension run failed explicitly: {error}\n")
                 continue
             output_fn(result.manifest.model_dump_json(indent=2))
+            if result.events:
+                _render_advisory_summary(result.events, output_fn)
             output_fn(f"Saved immutable exploratory run to {result.output_path}\n")
             continue
         if choice == "2":
@@ -162,6 +166,10 @@ def run_cli_session_extension(
                 output_fn(f"Comparison failed explicitly: {error}\n")
                 continue
             output_fn("\n".join(item.manifest.model_dump_json() for item in results) + "\n")
+            events = tuple(event for result in results for event in result.events)
+            if events:
+                output_fn("Aggregate C-HYBRID advisory comparison:")
+                _render_advisory_summary(events, output_fn)
             output_fn(f"Saved comparison to {output}\n")
             continue
         if choice == "3":
@@ -209,6 +217,36 @@ def run_cli_session_extension(
             run_cli_session(input_fn=input_fn, output_fn=output_fn, root=root_path)
             continue
         output_fn("Choose a menu option from 1 through 6.\n")
+
+
+def _render_advisory_summary(
+    events: tuple[HybridAdvisoryEvent, ...], output_fn: Callable[[str], None]
+) -> None:
+    summary = summarize_hybrid_events(events)
+    output_fn("Agreement classifications:")
+    counts = cast(dict[str, int], summary["raw_counts"])
+    for category, count in counts.items():
+        output_fn(f"  {category}: {count}")
+    output_fn("Disagreement/failure rates:")
+    rates = cast(dict[str, dict[str, object]], summary["rates"])
+    for name, value in rates.items():
+        output_fn(
+            f"  {name}: {value['percentage']} ({value['numerator']}/{value['denominator']})"
+        )
+    output_fn("Descriptive latency (ms):")
+    latencies = cast(dict[str, dict[str, object]], summary["latency"])
+    for name, value in latencies.items():
+        output_fn(
+            f"  {name}: median={value['median_ms']}, p95={value['p95_ms']}, "
+            f"n={value['count']}"
+        )
+    output_fn("Reason-level C3 denial misses:")
+    for row in cast(list[dict[str, object]], summary["reason_level"]):
+        miss_rate = cast(dict[str, object], row["miss_rate"])
+        output_fn(
+            f"  {row['deterministic_reason']}: Qwen ALLOW {row['qwen_allow']}/"
+            f"{row['c3_denials']} ({miss_rate['percentage']})"
+        )
 
 
 if __name__ == "__main__":

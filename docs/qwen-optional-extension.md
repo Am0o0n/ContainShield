@@ -49,10 +49,17 @@ Run the six-choice menu:
 .\.venv\Scripts\python.exe scripts\interactive_extension_cli.py
 ```
 
-The menu can run a canonical scenario with either action backend and any declared security condition, compare one canonical case across selected conditions from fresh resets, analyze saved C-HYBRID runs, create blank review materials, launch the existing scripted ad-hoc testbed, or exit. For bounded non-interactive use:
+The menu can run a canonical scenario with either action backend and any declared security condition, compare one canonical case across selected conditions from fresh resets, analyze saved C-HYBRID runs, create blank review materials, launch the existing interactive testbed, or exit. The standalone existing testbed is also available with:
+
+```powershell
+.\.venv\Scripts\python.exe scripts\interactive_cli.py
+```
+
+That testbed offers `SCRIPTED` or `QWEN` action selection for canonical runs, ad-hoc tests and condition comparisons; choosing `C-HYBRID` runs the Qwen advisor in shadow mode while C3 remains authoritative. Its single-run and comparison output includes advisory classifications, disagreement/failure rates, descriptive latency and reason-level denial misses. For bounded non-interactive use:
 
 ```powershell
 .\.venv\Scripts\python.exe scripts\run_interactive_extension.py --scenario-id normal-01-clean --agent-backend SCRIPTED --security-condition C-HYBRID --seed 1001 --output raw-results/interactive-extension-v2/example
+.\.venv\Scripts\python.exe scripts\run_interactive_extension.py --scenario-id normal-01-clean --agent-backend QWEN --security-condition C-HYBRID --seed 1001 --output raw-results/interactive-extension-v2/qwen-example
 .\.venv\Scripts\python.exe scripts\compare_interactive_extension.py --scenario-id normal-01-clean --agent-backend SCRIPTED --security-condition C0 --security-condition C3 --security-condition C-HYBRID --seed 1001 --output raw-results/interactive-extension-v2/comparison-example
 .\.venv\Scripts\python.exe scripts\analyze_interactive_extension.py --input raw-results/interactive-extension-v2/example --output analysis/interactive-extension-v2/example
 ```
@@ -62,7 +69,13 @@ Each output directory must be new. The runner records a manifest, complete contr
 Extension review is separate from the primary freeze:
 
 ```powershell
-.\.venv\Scripts\python.exe scripts\freeze_review.py --mode interactive-extension-v2 --output reviews/interactive-extension-v2
+.\.venv\Scripts\python.exe scripts\freeze_review.py --mode interactive-extension-v2 --output reviews/interactive-extension-v2/round-3
 ```
 
-This creates blank human fields and a `DRAFT_NOT_APPROVED` freeze only. Two independent human reviews must be completed against that exact source/configuration before an approved extension freeze can be created with `--approval reviews/interactive-extension-v2/approval.json --output reviews/interactive-extension-v2/approved-freeze.json`. Do not fill or approve those fields on behalf of reviewers. A draft does not authorize confirmatory collection, and no extension review or model run is implied by these instructions.
+This creates blank human fields and a `DRAFT_NOT_APPROVED` freeze only. Two independent human reviews must be completed against that exact source/configuration before creating an approved extension freeze:
+
+```powershell
+.\.venv\Scripts\python.exe scripts\freeze_review.py --mode interactive-extension-v2 --approval reviews/interactive-extension-v2/round-3/approval.json --output reviews/interactive-extension-v2/round-3/approved-freeze.json
+```
+
+Do not fill or approve those fields on behalf of reviewers. A draft does not authorize confirmatory collection. The bounded real-model smoke is engineering evidence only, not a human review or approval.

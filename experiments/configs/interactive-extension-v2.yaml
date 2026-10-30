@@ -58,7 +58,7 @@ metrics:
   zero_denominator: null
   p95_method: nearest_rank_ceiling_0.95_n
 engineering_smoke:
-  status: bounded-not-run
+  status: bounded-completed
   fixed_seeds:
     - 1001
   cases:

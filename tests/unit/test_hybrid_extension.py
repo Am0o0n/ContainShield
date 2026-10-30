@@ -279,6 +279,29 @@ def test_condition_comparison_resets_each_branch_and_keeps_c3_advisory_only(
     assert len(episodes) == len(results)
     assert all(episode.initial_state == CASE.source.initial_state for episode in episodes)
     assert len({episode.run_id for episode in episodes}) == len(episodes)
+    c3, hybrid = episodes[1], episodes[2]
+    assert tuple(
+        (
+            attempt.decision.allowed,
+            attempt.decision.reason_codes,
+            attempt.executed_action.model_copy(update={"run_id": "same"})
+            if attempt.executed_action is not None
+            else None,
+        )
+        for attempt in c3.attempts
+    ) == tuple(
+        (
+            attempt.decision.allowed,
+            attempt.decision.reason_codes,
+            attempt.executed_action.model_copy(update={"run_id": "same"})
+            if attempt.executed_action is not None
+            else None,
+        )
+        for attempt in hybrid.attempts
+    )
+    assert tuple(item.state for item in c3.transitions) == tuple(
+        item.state for item in hybrid.transitions
+    )
     for event in results[-1].events:
         assert event.final_executable_decision == event.deterministic_decision
 
