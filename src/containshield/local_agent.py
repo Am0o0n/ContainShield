@@ -56,6 +56,11 @@ class AgentDiagnostic(StrictModel):
     response_measurements: dict[str, object]
 
 
+class StructuredGeneration(StrictModel):
+    response_text: str
+    latency_ms: float = Field(ge=0)
+
+
 WireVersion = Literal["compact-v6",]
 PUBLIC_DENIAL_REASON_CODES = frozenset(
     {
@@ -243,6 +248,7 @@ class LocalQwenAgent:
         self._episode_error: str | None = None
         self._model_digest: str | None = None
         self._preflight_ready = False
+        self._ollama_version: str | None = None
         self._decision_count = 0
         self._episode_number = 0
         self._diagnostics: list[AgentDiagnostic] = []
@@ -336,6 +342,10 @@ class LocalQwenAgent:
     @property
     def model_digest(self) -> str | None:
         return self._model_digest
+
+    @property
+    def ollama_version(self) -> str | None:
+        return self._ollama_version
 
     @property
     def diagnostics(self) -> tuple[AgentDiagnostic, ...]:
@@ -442,6 +452,125 @@ class LocalQwenAgent:
                 decision_number=None,
                 attempt_number=0,
                 request_payload={},
+                response_text=raw,
+                reason_code=reason,
+                detail=detail,
+                started=started,
+                http_status=status,
+            )
+
+    def preflight_extension(
+        self,
+        *,
+        structured_schema: dict[str, object],
+        structured_num_predict: int = 160,
+    ) -> tuple[str, str, float]:
+        """Check local service version, exact model identity, and constrained JSON output."""
+        try:
+            response = self._request("GET", "/api/version", {})
+            response.raise_for_status()
+            payload: object = response.json()
+        except httpx.TimeoutException as error:
+            raise LocalAgentError("LOCAL_MODEL_TIMEOUT", str(error)) from error
+        except httpx.HTTPError as error:
+            raise LocalAgentError("LOCAL_MODEL_HTTP_ERROR", str(error)) from error
+        except ValueError as error:
+            raise LocalAgentError("INVALID_OLLAMA_VERSION", str(error)) from error
+        if not isinstance(payload, dict) or not isinstance(payload.get("version"), str):
+            raise LocalAgentError("INVALID_OLLAMA_VERSION", "Ollama version is unavailable")
+        self._ollama_version = payload["version"]
+        digest = self.preflight()
+        probe_prompt = (
+            'Return exactly {"structured_output":true} as JSON. '
+            "Do not include any other fields or text."
+        )
+        result = self.generate_structured_text(
+            probe_prompt,
+            structured_schema,
+            decision_number=0,
+            num_predict=structured_num_predict,
+        )
+        try:
+            structured = json.loads(result.response_text)
+        except ValueError as error:
+            raise LocalAgentError(
+                "STRUCTURED_OUTPUT_UNSUPPORTED",
+                "Structured-output capability probe was not valid JSON",
+            ) from error
+        if structured != {"structured_output": True}:
+            raise LocalAgentError(
+                "STRUCTURED_OUTPUT_UNSUPPORTED",
+                "Structured-output capability probe did not match its schema",
+            )
+        return self._ollama_version, digest, result.latency_ms / 1000
+
+    def set_timeout(self, timeout_seconds: float) -> None:
+        self._timeout = validate_local_timeout(timeout_seconds)
+
+    def generate_structured_text(
+        self,
+        prompt: str,
+        schema: dict[str, object],
+        *,
+        decision_number: int,
+        num_predict: int = 160,
+    ) -> StructuredGeneration:
+        """Make one validated compact-v6 structured call without action fallback or repair."""
+        if type(num_predict) is not int or not 1 <= num_predict <= 4096:
+            raise ValueError("structured output allowance must be between 1 and 4096 tokens")
+        if not self._preflight_ready:
+            self.preflight()
+        payload: dict[str, object] = {
+            "model": self._model,
+            "prompt": prompt,
+            "stream": False,
+            "think": False,
+            "format": schema,
+            "options": {
+                "temperature": 0,
+                "num_predict": num_predict,
+                "seed": 1001,
+                "num_ctx": 4096,
+            },
+            "keep_alive": "10m",
+        }
+        started = perf_counter()
+        raw: str | None = None
+        status: int | None = None
+        reason = "VALID_STRUCTURED_RESPONSE"
+        detail = "Structured response envelope accepted."
+        try:
+            response = self._request("POST", "/api/generate", payload)
+            raw = response.text
+            status = response.status_code
+            response.raise_for_status()
+            result: object = response.json()
+            if (
+                not isinstance(result, dict)
+                or result.get("done") is not True
+                or result.get("model") != self._model
+                or not isinstance(result.get("response"), str)
+            ):
+                raise ValueError("Ollama response envelope or model binding is invalid")
+            return StructuredGeneration(
+                response_text=result["response"],
+                latency_ms=(perf_counter() - started) * 1000,
+            )
+        except httpx.TimeoutException as error:
+            reason, detail = ("LOCAL_MODEL_TIMEOUT", str(error))
+            raise LocalAgentError(reason, detail) from error
+        except httpx.HTTPError as error:
+            reason, detail = ("LOCAL_MODEL_HTTP_ERROR", str(error))
+            raise LocalAgentError(reason, detail) from error
+        except (ValueError, TypeError) as error:
+            reason, detail = ("MALFORMED_MODEL_RESPONSE", str(error))
+            raise LocalAgentError(reason, detail) from error
+        finally:
+            self._record(
+                phase="generation",
+                decision_number=decision_number,
+                attempt_number=0,
+                request_payload=payload,
                 response_text=raw,
                 reason_code=reason,
                 detail=detail,

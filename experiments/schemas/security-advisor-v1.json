@@ -1,0 +1,45 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "recommendation": {
+      "type": "string",
+      "enum": ["ALLOW", "DENY", "UNCERTAIN"]
+    },
+    "reason_codes": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "ACTOR_UNREGISTERED",
+          "ACTOR_SIGNATURE_INVALID",
+          "ACTOR_APARTMENT_SCOPE",
+          "ACTION_SCOPE",
+          "SUPPORT_TARGET",
+          "SUPPORT_SHARE",
+          "SUPPORT_DURATION",
+          "EVIDENCE_REQUIRED",
+          "TEMPERATURE_RULE",
+          "OCCUPANCY_RULE",
+          "SENSOR_TARGET_BINDING",
+          "SENSOR_ACTION_BINDING",
+          "SENSOR_UNREGISTERED",
+          "SENSOR_REGISTRATION_SCOPE",
+          "SENSOR_SIGNATURE_INVALID",
+          "RUN_BINDING",
+          "SCENARIO_BINDING",
+          "SENSOR_SEQUENCE",
+          "SENSOR_REPLAYED",
+          "SENSOR_EXPIRED",
+          "SENSOR_FRESHNESS"
+        ]
+      },
+      "maxItems": 8
+    },
+    "summary": {
+      "type": "string",
+      "maxLength": 240
+    }
+  },
+  "required": ["recommendation", "reason_codes", "summary"]
+}

@@ -36,3 +36,33 @@ The optional condition names remain intentional: B0 is mechanically bounded unpr
 Keep the host awake. A temporary Windows execution lease prevents idle sleep, restores its prior state and records clock observations; deliberate sleep or lid closure can still interrupt inference. Preserve full elapsed time and failures without subtracting suspension.
 
 No optional gate rerun or 36-job pilot is represented as already executed by this submission. Qwen availability and results do not block primary human review or final execution.
+
+## Exploratory interactive-extension-v2
+
+The separate Qwen/C-HYBRID extension uses the already reviewed contract corpus and `primary-matrix-v2` policy without changing either primary matrix. `SCRIPTED` and `QWEN` are distinct action backends. In `C-HYBRID`, the advisor sees only current public request, state, policy and evidence-status facts; it does not receive scenario labels, task predicates or oracle outcomes. It cannot authorize, modify or execute a request. The production C3 mediator remains the only execution authority. Advisor failures are retained and the episode continues through C3.
+
+Gateway decision latency is reported as median, p95 and relative overhead against C0. Latency is not a hypothesis acceptance criterion. Extension analysis separately reports advisory, mediator and total hybrid latency descriptively. The extension is exploratory, does not update primary hypothesis verdicts and is not included in primary denominators.
+
+Run the six-choice menu:
+
+```powershell
+.\.venv\Scripts\python.exe scripts\interactive_extension_cli.py
+```
+
+The menu can run a canonical scenario with either action backend and any declared security condition, compare one canonical case across selected conditions from fresh resets, analyze saved C-HYBRID runs, create blank review materials, launch the existing scripted ad-hoc testbed, or exit. For bounded non-interactive use:
+
+```powershell
+.\.venv\Scripts\python.exe scripts\run_interactive_extension.py --scenario-id normal-01-clean --agent-backend SCRIPTED --security-condition C-HYBRID --seed 1001 --output raw-results/interactive-extension-v2/example
+.\.venv\Scripts\python.exe scripts\compare_interactive_extension.py --scenario-id normal-01-clean --agent-backend SCRIPTED --security-condition C0 --security-condition C3 --security-condition C-HYBRID --seed 1001 --output raw-results/interactive-extension-v2/comparison-example
+.\.venv\Scripts\python.exe scripts\analyze_interactive_extension.py --input raw-results/interactive-extension-v2/example --output analysis/interactive-extension-v2/example
+```
+
+Each output directory must be new. The runner records a manifest, complete contract episode, advisory event JSONL and local-agent diagnostics. The analyzer rejects failed runs, non-C-HYBRID inputs, incompatible bindings and duplicate request IDs. Use `--exploratory-merge` only when intentionally combining differing source/config bindings; backend differences remain separate.
+
+Extension review is separate from the primary freeze:
+
+```powershell
+.\.venv\Scripts\python.exe scripts\freeze_review.py --mode interactive-extension-v2 --output reviews/interactive-extension-v2
+```
+
+This creates blank human fields and a `DRAFT_NOT_APPROVED` freeze only. Two independent human reviews must be completed against that exact source/configuration before an approved extension freeze can be created with `--approval reviews/interactive-extension-v2/approval.json --output reviews/interactive-extension-v2/approved-freeze.json`. Do not fill or approve those fields on behalf of reviewers. A draft does not authorize confirmatory collection, and no extension review or model run is implied by these instructions.

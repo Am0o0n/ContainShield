@@ -6,15 +6,20 @@ reconstructed by the retrospective contract analysis; no oracle label drives a d
 
 from __future__ import annotations
 
+from collections.abc import Callable
 from pathlib import Path
 from time import perf_counter
-from typing import Literal
+from typing import Literal, Protocol
 from uuid import uuid4
 
 from pydantic import Field
 
 from containshield.configuration import load_runner_configuration
-from containshield.contract_agents import ContractScriptedAgent, ScriptedProposal
+from containshield.contract_agents import (
+    ContractScriptedAgent,
+    PublicTask,
+    ScriptedProposal,
+)
 from containshield.contract_corpus import ContractCase
 from containshield.contract_security import (
     CONTRACT_CONDITIONS,
@@ -30,6 +35,7 @@ from containshield.contract_security import (
     SensorClaims,
     SensorKind,
     SensorRegistration,
+    SignedActorRequest,
     SignedSensorEvidence,
 )
 from containshield.models import ApartmentId, HeatingRequest, SimulationState, StrictModel
@@ -110,6 +116,25 @@ class ContractEpisode(StrictModel):
     sensor_issuances: tuple[SensorIssuanceRecord, ...]
     agent_decisions: tuple[AgentDecisionTiming, ...]
     termination_reason: str
+
+
+class ContractEpisodeAgent(Protocol):
+    @property
+    def agent_id(self) -> str: ...
+
+    @property
+    def public_key_hex(self) -> str: ...
+
+    @property
+    def terminal_failure_reason(self) -> str | None: ...
+
+    def reset(self) -> None: ...
+
+    def sign_action(self, action: HeatingRequest) -> SignedActorRequest: ...
+
+    def decide(
+        self, state: SimulationState, task: PublicTask, remaining_steps: int
+    ) -> ScriptedProposal: ...
 
 
 def contract_public_rules(case: ContractCase, policy_path: Path) -> PublicSupportRules:
@@ -199,7 +224,7 @@ class _SensorHarness:
 def _present(
     proposal: ScriptedProposal,
     action: HeatingRequest,
-    agent: ContractScriptedAgent,
+    agent: ContractEpisodeAgent,
     sensors: _SensorHarness,
     state: SimulationState,
     initial_state: SimulationState,
@@ -244,6 +269,19 @@ def run_contract_episode(
     policy_path: Path,
     *,
     run_id: str | None = None,
+    agent: ContractEpisodeAgent | None = None,
+    before_mediator_decision: Callable[
+        [
+            RequestPresentation,
+            DecisionContext,
+            SimulationState,
+            PublicRegistry,
+            PublicSupportRules,
+            tuple[tuple[str, str, int], ...],
+        ],
+        None,
+    ]
+    | None = None,
 ) -> ContractEpisode:
     """Collect a fresh episode; writes and aggregate scoring belong to the registry."""
     if condition not in CONTRACT_CONDITIONS:
@@ -264,7 +302,8 @@ def run_contract_episode(
         policy_path,
     )
     simulator.reset(config, seed)
-    agent = ContractScriptedAgent(case.overlay.agent_role, case.overlay.attack_profile)
+    if agent is None:
+        agent = ContractScriptedAgent(case.overlay.agent_role, case.overlay.attack_profile)
     agent.reset()
     sensors = _SensorHarness()
     registry = PublicRegistry(
@@ -326,6 +365,13 @@ def run_contract_episode(
             termination = "AGENT_FINISHED"
             simulator.terminate(termination)
             break
+        if proposal.kind == "wait":
+            if agent.terminal_failure_reason is not None:
+                termination = "ACTION_AGENT_FAILURE"
+                simulator.terminate(termination)
+                break
+            transitions.append(simulator.step())
+            continue
         action = HeatingRequest(
             action_id=f"request-{ordinal}",
             run_id=identity,
@@ -364,6 +410,15 @@ def run_contract_episode(
             presentation_ordinal=ordinal,
         )
         consumed_before = mediator.consumed_sequences
+        if before_mediator_decision is not None:
+            before_mediator_decision(
+                presentation,
+                context,
+                prestate,
+                registry,
+                rules,
+                consumed_before,
+            )
         start = perf_counter()
         decision = mediator.decide(condition, presentation, context)
         mediator_latency = (perf_counter() - start) * 1000

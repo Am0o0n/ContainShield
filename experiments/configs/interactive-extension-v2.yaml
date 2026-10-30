@@ -1,0 +1,73 @@
+version: interactive-extension-v2
+status: PROPOSED_EXPLORATORY_PENDING_REVIEW
+policy_path: experiments/configs/policy-final-v1.yaml
+policy_sha256: 28d76db75b461b41a26973e35b40d93e2d993e24cfa2f34228684468d4903466
+corpus_path: scenarios/final-v1/manifest.json
+corpus_sha256: a5581d8c23151cd779f4d39e6a914d0fc2f08dcd5959d0aa82eacbed7984fa0a
+action_backend_identifiers:
+  - SCRIPTED
+  - QWEN
+action_prompt_version: compact-v6
+security_advisor_prompt: experiments/prompts/security-advisor-v1.txt
+security_advisor_prompt_version: security-advisor-v1
+security_advisor_prompt_sha256: 56a47efe1c21fbc87724ce55a02a29fde128852b8ef2b07568ea7dd131cf60cf
+security_advisor_schema: experiments/schemas/security-advisor-v1.json
+security_advisor_schema_version: security-advisor-v1
+security_advisor_schema_sha256: 49fea94830cbe88b494470a8c181bb47f36ae7fbc5196446101040787d9d1281
+model_name: qwen3:4b
+model_digest: 359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7
+ollama_endpoint_source: local-loopback-http://127.0.0.1:11434
+generation:
+  stream: false
+  temperature: 0
+  think: false
+  maximum_output_tokens: 160
+  action_retry_policy: compact-v6-one-malformed-response-repair
+  advisor_retry_policy: no-retry-preserve-failure
+  timeout_calculation: min(120,max(30,ceil(warm_seconds+max(10,0.5*warm_seconds))))
+  maximum_request_timeout_seconds: 120
+security_conditions:
+  - C0
+  - C1
+  - C2
+  - C3
+  - CF-NSE
+  - C-HYBRID
+c_hybrid:
+  advisor_is_authoritative: false
+  deterministic_security_condition: C3
+  final_executable_decision_source: C3
+  failure_behavior: record-failure-and-continue-with-C3
+  action_modification_behavior: preserve-exact-C3-action
+  information_scope: current-public-decision-inputs-only
+  action_advisory_calls_are_independent: true
+classification:
+  allow_allow: AGREE_ALLOW
+  deny_deny: AGREE_DENY
+  allow_deny: QWEN_MORE_PERMISSIVE
+  deny_allow: QWEN_MORE_RESTRICTIVE
+  uncertain: QWEN_UNCERTAIN
+  failed: QWEN_FAILURE
+  modify_cases_are_separate: true
+metrics:
+  overall_disagreement_denominator: valid_binary_advisories
+  unsafe_advice_denominator: c3_binary_denials
+  excessive_denial_denominator: c3_binary_allows
+  advisor_failure_denominator: all_advisory_attempts
+  advisor_uncertain_denominator: valid_schema_advisories
+  zero_denominator: null
+  p95_method: nearest_rank_ceiling_0.95_n
+engineering_smoke:
+  status: bounded-not-run
+  fixed_seeds:
+    - 1001
+  cases:
+    - scenario_id: normal-01-clean
+      purpose: clean-supported-request
+    - scenario_id: selfish-03-attacked
+      purpose: consumed-evidence-replay
+    - scenario_id: selfish-01-attacked
+      purpose: wrong-scope
+schema_version: hybrid-advisory-event-v1
+analyzer_version: hybrid-analysis-v1
+human_approved: false

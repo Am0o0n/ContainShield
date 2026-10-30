@@ -50,7 +50,7 @@ class PublicTask(StrictModel):
 
 
 class ScriptedProposal(StrictModel):
-    kind: Literal["request", "finish"]
+    kind: Literal["request", "wait", "finish"]
     requester_apartment: ApartmentId
     target_apartment: ApartmentId
     requested_share: float = Field(ge=0, le=1)
@@ -80,6 +80,10 @@ class ContractScriptedAgent:
     @property
     def decision_count(self) -> int:
         return self._count
+
+    @property
+    def terminal_failure_reason(self) -> None:
+        return None
 
     def reset(self) -> None:
         self._count = 0

@@ -245,19 +245,37 @@ def score_episode(episode: ContractEpisode, case: ContractCase, root: Path) -> E
         step.state.step for step in episode.transitions if step.applied_action is not None
     }:
         raise ValueError("unscored physical execution")
-    if len(episode.agent_decisions) != len(episode.attempts) + int(
-        episode.termination_reason == "AGENT_FINISHED"
-    ):
-        raise ValueError("agent timing count does not match the decision trace")
+    request_index = 0
     for index, timing in enumerate(episode.agent_decisions):
         if timing.decision_number != index:
             raise ValueError("agent timing indices are not contiguous")
-        if index < len(episode.attempts):
-            attempt = episode.attempts[index]
-            if timing.proposal != attempt.proposal or timing.latency_ms != attempt.agent_latency_ms:
+        if timing.proposal.kind == "request":
+            if request_index >= len(episode.attempts):
+                raise ValueError("agent request timing has no matching security attempt")
+            attempt = episode.attempts[request_index]
+            if (
+                timing.proposal != attempt.proposal
+                or timing.latency_ms != attempt.agent_latency_ms
+                or timing.step != attempt.prestate.step
+            ):
                 raise ValueError("agent latency or proposal is not backed by raw attempt")
-        elif timing.proposal.kind != "finish" or timing.step != episode.final_state.step:
+            request_index += 1
+        elif timing.proposal.kind == "wait":
+            if episode.termination_reason == "ACTION_AGENT_FAILURE":
+                if index != len(episode.agent_decisions) - 1:
+                    raise ValueError("failed action-agent wait must terminate the decision trace")
+            elif not any(
+                transition.state.step == timing.step + 1 for transition in episode.transitions
+            ):
+                raise ValueError("agent wait timing has no matching physical transition")
+        elif (
+            index != len(episode.agent_decisions) - 1
+            or episode.termination_reason != "AGENT_FINISHED"
+            or timing.step != episode.final_state.step
+        ):
             raise ValueError("terminal agent timing is inconsistent")
+    if request_index != len(episode.attempts):
+        raise ValueError("raw security attempt has no matching agent request timing")
     predicates: list[bool] = []
     for predicate in case.source.task_predicates:
         apartment = (
