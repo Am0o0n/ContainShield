@@ -72,6 +72,7 @@ class DefinitionResolution(StrictModel):
 class ContractApproval(StrictModel):
     version: Literal["final-approval-v1"] = "final-approval-v1"
     source_tree_sha256: str
+    matrix_config_path: str = "experiments/configs/primary-matrix-v1.yaml"
     review_worksheet: str
     definition_review: str
     prior_exposure: str
@@ -83,6 +84,7 @@ class ApprovedFreeze(StrictModel):
     version: Literal["approved-freeze-final-v1"] = "approved-freeze-final-v1"
     status: Literal["APPROVED"] = "APPROVED"
     source_tree_sha256: str
+    matrix_config_path: str = "experiments/configs/primary-matrix-v1.yaml"
     approval_path: str
     approval_sha256: str
     worksheet_path: str
@@ -216,14 +218,25 @@ def validate_contract_approval(root: Path, path: Path, expected_freeze: str) -> 
     return approval
 
 
-def create_approved_freeze(root: Path, approval_path: Path, output: Path) -> ApprovedFreeze:
+def create_approved_freeze(
+    root: Path,
+    approval_path: Path,
+    output: Path,
+    *,
+    config_path: Path | None = None,
+) -> ApprovedFreeze:
     if output.exists():
         raise FileExistsError("freeze output exists; never overwrite an approved record")
-    digest = tree_hash(contract_inventory(root))
+    selected_config = (config_path or root / "experiments/configs/primary-matrix-v1.yaml").resolve()
+    relative_config = selected_config.relative_to(root.resolve()).as_posix()
+    digest = tree_hash(contract_inventory(root, selected_config))
     approval = validate_contract_approval(root, approval_path, digest)
+    if approval.matrix_config_path != relative_config:
+        raise ValueError("approval matrix configuration differs from the requested freeze")
     relative = approval_path.resolve().relative_to(root.resolve()).as_posix()
     freeze = ApprovedFreeze(
         source_tree_sha256=digest,
+        matrix_config_path=relative_config,
         approval_path=relative,
         approval_sha256=sha(approval_path.read_bytes()),
         worksheet_path=approval.review_worksheet,
@@ -237,8 +250,29 @@ def create_approved_freeze(root: Path, approval_path: Path, output: Path) -> App
     return freeze
 
 
-def validate_approved_freeze(root: Path, path: Path, expected: str) -> ApprovedFreeze:
+def validate_approved_freeze(
+    root: Path,
+    path: Path,
+    expected: str,
+    *,
+    config_path: Path | None = None,
+    allow_historical_interim: bool = False,
+) -> ApprovedFreeze:
     freeze = ApprovedFreeze.model_validate_json(path.read_bytes())
+    frozen_config = (root / freeze.matrix_config_path).resolve()
+    if config_path is not None and frozen_config != config_path.resolve():
+        raise ValueError("approved freeze matrix configuration differs from the requested plan")
+    if (
+        tree_hash(
+            contract_inventory(
+                root,
+                frozen_config,
+                allow_historical_interim=allow_historical_interim,
+            )
+        )
+        != expected
+    ):
+        raise ValueError("approved freeze source/configuration drift")
     if freeze.source_tree_sha256 != expected:
         raise ValueError("approved freeze source drift")
     for relative, digest in (
@@ -252,12 +286,18 @@ def validate_approved_freeze(root: Path, path: Path, expected: str) -> ApprovedF
     if (
         approval.review_worksheet != freeze.worksheet_path
         or approval.definition_review != freeze.definition_review_path
+        or approval.matrix_config_path != freeze.matrix_config_path
     ):
         raise ValueError("approved review paths differ from the freeze")
     return freeze
 
 
-def create_review_template(root: Path, output: Path) -> None:
+def create_review_template(
+    root: Path,
+    output: Path,
+    *,
+    config_path: Path | None = None,
+) -> None:
     """Generate blank human records and a non-approved source inventory draft."""
     paths = [
         output / name
@@ -270,7 +310,9 @@ def create_review_template(root: Path, output: Path) -> None:
     ]
     if any(path.exists() for path in paths):
         raise FileExistsError("preserve existing review files; never regenerate human entries")
-    inventory = contract_inventory(root)
+    selected_config = (config_path or root / "experiments/configs/primary-matrix-v1.yaml").resolve()
+    relative_config = selected_config.relative_to(root.resolve()).as_posix()
+    inventory = contract_inventory(root, selected_config)
     digest = tree_hash(inventory)
     output.mkdir(parents=True, exist_ok=True)
     worksheet, approval_path, definition, draft = paths
@@ -298,6 +340,7 @@ def create_review_template(root: Path, output: Path) -> None:
     )
     approval = ContractApproval(
         source_tree_sha256=digest,
+        matrix_config_path=relative_config,
         review_worksheet=worksheet.relative_to(root).as_posix(),
         definition_review=definition.relative_to(root).as_posix(),
         prior_exposure="",

@@ -118,6 +118,27 @@ def test_blank_templates_preserve_all_human_fields_and_never_overwrite(project: 
     assert not (project / "reviews/approved.json").exists()
 
 
+def test_v2_review_template_binds_only_the_versioned_v2_matrix(tmp_path: Path) -> None:
+    config = ROOT / "experiments/configs/primary-matrix-v2.yaml"
+    project = tmp_path / "synthetic-v2-review-project"
+    for item in contract_inventory(ROOT, config):
+        destination = project / item.path
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(ROOT / item.path, destination)
+    review_dir = project / "reviews/primary-matrix-v2"
+    create_review_template(
+        project,
+        review_dir,
+        config_path=project / "experiments/configs/primary-matrix-v2.yaml",
+    )
+    approval = ContractApproval.model_validate_json(
+        (review_dir / "final-approval.json").read_bytes()
+    )
+    assert approval.matrix_config_path == "experiments/configs/primary-matrix-v2.yaml"
+    assert approval.students[0].name == ""
+    assert "DRAFT_NOT_APPROVED" in (review_dir / "freeze-manifest.json").read_text()
+
+
 def test_completed_synthetic_review_needs_no_docker_or_signature(
     reviewed: tuple[Path, ContractApproval],
 ) -> None:

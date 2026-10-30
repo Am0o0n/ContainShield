@@ -50,6 +50,34 @@ def test_plan_binds_exact_930_jobs_and_refuses_output_overwrite(
     assert registry.load_plan(output, live_root=project) == plan
 
 
+def test_v2_matrix_is_separately_bound_and_v1_bytes_are_preserved(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    config = ROOT / registry.V2_MATRIX_CONFIG
+    inventory = registry.contract_inventory(ROOT, config)
+    project = tmp_path / "source-v2"
+    for item in inventory:
+        destination = project / item.path
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(ROOT / item.path, destination)
+
+    def test_git_revision(*args: object, **kwargs: object) -> subprocess.CompletedProcess[str]:
+        return subprocess.CompletedProcess(["git", "rev-parse", "HEAD"], 0, "0" * 40 + "\n", "")
+
+    monkeypatch.setattr(registry.subprocess, "run", test_git_revision)
+    output = tmp_path / "registry-v2"
+    plan = registry.create_plan(
+        project,
+        output,
+        config_path=project / registry.V2_MATRIX_CONFIG,
+    )
+    assert plan.matrix_config_path == registry.V2_MATRIX_CONFIG
+    assert registry.load_plan(output, live_root=project) == plan
+    assert registry.sha((ROOT / "experiments/configs/primary-matrix-v1.yaml").read_bytes()) == (
+        "d51c10cd8f151dfa751e51f4438071a3a6bb74998f0d84f3145df5354c2802f9"
+    )
+
+
 @pytest.mark.parametrize(
     "path",
     [

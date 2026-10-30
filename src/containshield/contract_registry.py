@@ -29,6 +29,10 @@ from containshield.models import StrictModel
 from containshield.provenance import SourceFile, source_inventory
 
 LIMIT_POLICY = "experiments/configs/primary-matrix-v1.yaml"
+V2_MATRIX_CONFIG = "experiments/configs/primary-matrix-v2.yaml"
+HISTORICAL_INTERIM_MATRIX_SHA256 = (
+    "d10be31f308bf4c24cafdc8279d014ab5ab51fa73ed4bf92e32f4be950a1e567"
+)
 ANALYSIS_PLAN = "docs/methodology.md"
 
 
@@ -44,15 +48,26 @@ def tree_hash(files: tuple[SourceFile, ...]) -> str:
     return sha("".join(f"{item.path}:{item.sha256}\n" for item in files).encode())
 
 
-def contract_inventory(root: Path) -> tuple[SourceFile, ...]:
-    validate_primary_configuration(root)
+def contract_inventory(
+    root: Path,
+    config: Path | None = None,
+    *,
+    allow_historical_interim: bool = False,
+) -> tuple[SourceFile, ...]:
+    selected_config = config or root / LIMIT_POLICY
+    validate_primary_configuration(
+        root,
+        selected_config,
+        allow_historical_interim=allow_historical_interim,
+    )
+    config_path = selected_config.resolve().relative_to(root.resolve()).as_posix()
     manifest = ContractCorpusManifest.model_validate_json((root / CONTRACT_MANIFEST).read_bytes())
     extras = (
         CONTRACT_MANIFEST,
         manifest.overlay_path,
         manifest.source_manifest,
         CONTRACT_POLICY,
-        LIMIT_POLICY,
+        config_path,
         ANALYSIS_PLAN,
         "docs/metric-specification.md",
         "docs/research-contract.md",
@@ -73,13 +88,23 @@ def contract_inventory(root: Path) -> tuple[SourceFile, ...]:
     )
 
 
-def validate_primary_configuration(root: Path, config: Path | None = None) -> None:
+def validate_primary_configuration(
+    root: Path,
+    config: Path | None = None,
+    *,
+    allow_historical_interim: bool = False,
+) -> None:
     selected = (config or root / LIMIT_POLICY).resolve()
-    if selected != (root / LIMIT_POLICY).resolve():
-        raise ValueError("only the canonical primary-matrix-v1 configuration is supported")
+    allowed_configs = {
+        (root / LIMIT_POLICY).resolve(): "primary-matrix-v1",
+        (root / V2_MATRIX_CONFIG).resolve(): "primary-matrix-v2",
+    }
+    expected_version = allowed_configs.get(selected)
+    if expected_version is None:
+        raise ValueError("only versioned canonical primary matrix configurations are supported")
     settings: object = yaml.safe_load(selected.read_bytes())
     if not isinstance(settings, dict) or (
-        settings.get("version") != "primary-matrix-v1"
+        settings.get("version") != expected_version
         or settings.get("conditions") != list(CONTRACT_CONDITIONS)
         or settings.get("seeds") != [1001, 1002, 1003]
         or settings.get("repetitions") != 3
@@ -93,6 +118,32 @@ def validate_primary_configuration(root: Path, config: Path | None = None) -> No
         or settings.get("physics_policy_sha256") != sha((root / CONTRACT_POLICY).read_bytes())
     ):
         raise ValueError("primary configuration differs from the fixed 930-job contract")
+    targets = settings.get("targets")
+    if not isinstance(targets, dict):
+        raise ValueError("primary configuration must define its targets")
+    if expected_version == "primary-matrix-v1":
+        original_latency_limit = targets.get("median_latency_relative_overhead_max") == 0.3
+        is_historical_interim = (
+            allow_historical_interim
+            and sha(selected.read_bytes()) == HISTORICAL_INTERIM_MATRIX_SHA256
+        )
+        if not original_latency_limit and not is_historical_interim:
+            raise ValueError("primary-matrix-v1 must retain its original latency limit")
+    elif (
+        "median_latency_relative_overhead_max" in targets
+        or "median_mediator_ms_strict_max" in targets
+        or "proposed_p95_mediator_ms_max" in targets
+        or settings.get("hypothesis_targets")
+        != ["unauthorized_relative_reduction", "benign_completion"]
+        or settings.get("latency_reporting")
+        != {
+            "median": True,
+            "p95": True,
+            "relative_overhead_against": "C0",
+            "hypothesis_acceptance_criterion": False,
+        }
+    ):
+        raise ValueError("primary-matrix-v2 must keep latency descriptive and non-hypothesis")
 
 
 def environment_metadata() -> dict[str, str]:
@@ -123,6 +174,7 @@ class ContractPlan(StrictModel):
         "deterministic-rule-based-honest-selfish"
     )
     freeze_path: str | None = None
+    matrix_config_path: str = LIMIT_POLICY
     source_tree_sha256: str
     files: tuple[SourceFile, ...]
     jobs: tuple[ContractJob, ...]
@@ -191,10 +243,14 @@ def create_plan(
     *,
     mode: Literal["provisional", "confirmatory"] = "provisional",
     freeze_path: Path | None = None,
+    config_path: Path | None = None,
 ) -> ContractPlan:
     if output.exists():
         raise FileExistsError("registry already exists; use explicit resume without overwriting")
-    inventory = contract_inventory(root)
+    selected_config = (config_path or root / LIMIT_POLICY).resolve()
+    validate_primary_configuration(root, selected_config)
+    relative_config = selected_config.relative_to(root.resolve()).as_posix()
+    inventory = contract_inventory(root, selected_config)
     approval_sha = None
     approval_files: list[SourceFile] = []
     approval_path: Path | None = None
@@ -205,7 +261,9 @@ def create_plan(
         if freeze_path is None:
             raise ValueError("two independent human reviews and an approved freeze are required")
         freeze_relative = freeze_path.resolve().relative_to(root.resolve()).as_posix()
-        approved = validate_approved_freeze(root, freeze_path, tree_hash(inventory))
+        approved = validate_approved_freeze(
+            root, freeze_path, tree_hash(inventory), config_path=selected_config
+        )
         approval_path = _inside(root, approved.approval_path)
         approval_sha = sha(approval_path.read_bytes())
         dependency_paths = {
@@ -232,6 +290,7 @@ def create_plan(
         git_revision=revision,
         environment=environment_metadata(),
         freeze_path=freeze_relative,
+        matrix_config_path=relative_config,
         source_tree_sha256=tree_hash(inventory),
         files=inventory,
         jobs=planned_jobs(root),
@@ -261,12 +320,19 @@ def load_plan(output: Path, *, live_root: Path | None = None) -> ContractPlan:
     ):
         raise ValueError("registry duplicates or source digest mismatch")
     snapshot = output / "snapshot"
+    validate_primary_configuration(
+        snapshot,
+        snapshot / plan.matrix_config_path,
+        allow_historical_interim=True,
+    )
     for item in (*plan.files, *plan.approval_files):
         if sha(_inside(snapshot, item.path).read_bytes()) != item.sha256:
             raise ValueError("registry snapshot drift")
     if plan.jobs != planned_jobs(snapshot):
         raise ValueError("planned matrix differs from frozen corpus")
-    if live_root is not None and contract_inventory(live_root) != plan.files:
+    if live_root is not None and contract_inventory(
+        live_root, live_root / plan.matrix_config_path
+    ) != plan.files:
         raise ValueError("live source/policy/corpus/analysis drift; do not resume this freeze")
     if plan.mode == "confirmatory":
         if plan.approval_sha256 != sha((output / "approval.json").read_bytes()):
@@ -282,7 +348,11 @@ def load_plan(output: Path, *, live_root: Path | None = None) -> ContractPlan:
             ):
                 raise ValueError("live approved review drift")
         validate_approved_freeze(
-            snapshot, _inside(snapshot, plan.freeze_path), plan.source_tree_sha256
+            snapshot,
+            _inside(snapshot, plan.freeze_path),
+            plan.source_tree_sha256,
+            config_path=snapshot / plan.matrix_config_path,
+            allow_historical_interim=True,
         )
     return plan
 

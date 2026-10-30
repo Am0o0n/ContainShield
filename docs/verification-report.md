@@ -35,7 +35,7 @@ The actual Python verification commands additionally used `-B` to avoid bytecode
 
 The initial core test attempt had seven failures: six exposed the old default policy path; one exercised strict tuple validation through the wrong test deserialization boundary. The path and JSON-boundary test were corrected without weakening assertions; the corrected 119-test core suite passed. The first integrated Ruff run reported 15 import-order issues; import sorting resolved all 15. The first final semantic-audit attempt correctly refused a missing generated inventory link; its failure receipt was preserved. These earlier receipts remain alongside subsequent checks.
 
-There are no unresolved software test/lint/type-check failures. Earlier scientific failures remain in the source archive, including the provisional relative-latency hypothesis failure. This submission has not run its final 930-job matrix or optional 36-job pilot, fabricated human review, created an approved freeze or pushed to a remote.
+The 2026-09-28 extraction checks above remain an immutable historical verification record. A supplemental 2026-10-05 record describes a later review/freeze and two 930-job runs: the original capped-v1 run failed its relative-latency target, while a later uncapped intermediate run passed its revised two-measure hypothesis. That later run used a v1-named matrix snapshot and is not a confirmatory run frozen against the separately versioned primary-matrix-v2 configuration. Its raw outputs, hashes and prior review/freeze files are retained unchanged; they do not authorize a new v2 study. The optional 36-job Qwen pilot remains unrun.
 
 ## Preserved local outputs
 

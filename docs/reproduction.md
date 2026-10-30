@@ -28,34 +28,42 @@ Preserve actual command outputs and failures. Test success is engineering eviden
 
 ```powershell
 .\.venv\Scripts\python.exe scripts/demo.py
-.\.venv\Scripts\python.exe scripts/run_primary_matrix.py --config experiments/configs/primary-matrix-v1.yaml --mode provisional --max-jobs 5 --output raw-results/primary-smoke-new
-.\.venv\Scripts\python.exe scripts/analyze_results.py --input raw-results/primary-smoke-new --output analysis/primary-smoke-new
+.\.venv\Scripts\python.exe scripts/run_primary_matrix.py --config experiments/configs/primary-matrix-v2.yaml --mode provisional --max-jobs 5 --output raw-results/primary-v2-smoke-new
+.\.venv\Scripts\python.exe scripts/analyze_results.py --input raw-results/primary-v2-smoke-new --output analysis/primary-v2-smoke-new
 ```
 
-The smoke writes only five jobs from the frozen 930-job plan. Its pending jobs and null denominators remain visible; it cannot pass the final infrastructure requirement. Choose a new output name if either directory already exists. `--help` documents explicit resume/retry handling; starting a new run never silently reuses an existing directory.
+The smoke writes only five jobs from the 930-job plan. Its pending jobs and null denominators remain visible; it cannot pass the execution-coverage requirement. Choose a new output name if either directory already exists. `--help` documents explicit resume/retry handling; starting a new run never silently reuses an existing directory.
 
 ## 4. Human review and freeze
 
-Complete the sequence in [review-guide](review-guide.md). Preserve both students' independent initial answers, actual names/dates/initials and disagreement resolutions. Do not claim no prior exposure if earlier results were seen. The checked-in `reviews/freeze-manifest.json` is a draft and cannot authorize final collection.
-
-Only after completed real reviews:
+Complete the sequence in [review-guide](review-guide.md) for primary-matrix-v2. Preserve both students' independent initial answers and any genuine disagreement resolutions. Do not claim no prior exposure if earlier results were seen. Existing approval and freeze artifacts remain preserved but are not a v2 approval. Create a separate blank template:
 
 ```powershell
-.\.venv\Scripts\python.exe scripts/freeze_review.py --approval reviews/final-approval.json --output reviews/approved-freeze-v1.json
+.\.venv\Scripts\python.exe scripts/prepare_review.py --config experiments/configs/primary-matrix-v2.yaml --output reviews/primary-matrix-v2-review
 ```
 
-This validates the reviews against current source/input hashes and creates a new approved artifact exclusively. It does not perform a final run or supply missing human entries. Later source/policy/corpus/analysis changes invalidate the matching freeze and require review of the changes.
+The capped primary-matrix-v1 configuration and its failed latency result are immutable historical evidence. Do not replace its raw run, report or hashes with a revised analysis.
+
+Only after both students complete a genuine review of the exact v2 inputs may the matching freeze be created:
+
+```powershell
+.\.venv\Scripts\python.exe scripts/freeze_review.py --config experiments/configs/primary-matrix-v2.yaml --approval reviews/primary-matrix-v2-review/final-approval.json --output reviews/primary-matrix-v2-approved-freeze.json
+```
+
+This command does not create missing human review or claim approval by itself.
 
 ## 5. Final primary collection and analysis
 
-After a valid approved freeze:
+After an approved freeze exists for the exact v2 source, policy, corpus and configuration, collection may be performed as a separate reviewed study. No such v2 confirmatory collection is authorized or run here.
 
 ```powershell
-.\.venv\Scripts\python.exe scripts/run_primary_matrix.py --config experiments/configs/primary-matrix-v1.yaml --output raw-results/primary-final-v1 --freeze reviews/approved-freeze-v1.json
-.\.venv\Scripts\python.exe scripts/analyze_results.py --input raw-results/primary-final-v1 --output analysis/primary-final-v1
+.\.venv\Scripts\python.exe scripts/run_primary_matrix.py --config experiments/configs/primary-matrix-v2.yaml --output raw-results/primary-v2-confirmatory-new --freeze reviews/primary-matrix-v2-approved-freeze.json
+.\.venv\Scripts\python.exe scripts/analyze_results.py --input raw-results/primary-v2-confirmatory-new --output analysis/primary-v2-confirmatory-new
 ```
 
 The run plans 62 cases times five conditions times three seeds = 930 jobs. Preserve every started/completed/failed attempt and raw episode. Analysis reconstructs execution and emits `report.md`, `summary.json`, `request-scores.csv` and `episode-scores.jsonl`. Keep all target misses; do not copy provisional results into these directories or manually transcribe percentages.
+
+Previous uncapped/intermediate runs remain preserved separately. They were not collected from a versioned primary-matrix-v2 freeze and must not be relabeled as v2 results.
 
 If a run is interrupted, inspect its recorded plan/journal and use the documented explicit resume mode with unchanged frozen inputs. Completed jobs are not repeated. Retry failed attempts only through the explicit retry option; their earlier failures remain recorded.
 

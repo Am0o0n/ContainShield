@@ -1,6 +1,6 @@
 # Human review guide
 
-Two students must independently check the definitions and every scenario before the final primary run. A review is the student's own judgment and reasoning; passing tests or an assistant-generated explanation is not approval. Typed names, dates and initials are sufficient. Docker evidence, a handwritten signature and the optional Qwen pilot are not required.
+Two students must independently check the definitions and every scenario before a confirmatory v2 run. A review is the student's own judgment and reasoning; passing tests or an assistant-generated explanation is not approval. Typed names, dates and initials are sufficient. Docker evidence, a handwritten signature and the optional Qwen pilot are not required. Existing completed-looking review and freeze files are preserved as historical records; they do not automatically approve primary-matrix-v2.
 
 ## 1. Know which files to use
 
@@ -9,16 +9,17 @@ Two students must independently check the definitions and every scenario before 
 | `docs/research-contract.md` | Read the question, hypothesis, scope and fixed criteria. |
 | `docs/threat-model.md` | Read attacker capabilities, trusted components and exclusions. |
 | `docs/methodology.md` | Read agent logic, five conditions, 62 cases, three seeds and final-run rules. |
-| `docs/metric-specification.md` | Read authorization, four-factor harm, denominators, timing and exact limits. |
+| `docs/metric-specification.md` | Read authorization, four-factor harm, denominators, timing, the two fixed hypothesis thresholds and descriptive latency reporting. |
 | `experiments/configs/policy-final-v1.yaml` | Inspect the physical/action policy; do not edit it as a review response. |
-| `experiments/configs/primary-matrix-v1.yaml` | Inspect the primary design, targets, assignments, seeds and exclusions. |
+| `experiments/configs/primary-matrix-v1.yaml` | Historical capped configuration; preserve its target and failed result. |
+| `experiments/configs/primary-matrix-v2.yaml` | Inspect the revised primary design, hypothesis targets, assignments, seeds and exclusions. |
 | `scenarios/final-v1/manifest.json`, `source-manifest.json`, `overlays.json` | Locate all 62 source cases and their primary task/attack overlays. |
 | `reviews/definition-review.md` | Record review notes, circumstances, concerns and independent definition reasoning. |
 | `reviews/scenario-review.csv` | Enter each student's independent label, rationale and envelope decision for every case; later add agreed conclusions/resolutions. |
 | `reviews/final-approval.json` | Enter each student's typed identity, decisions and rationales for the required groups. |
 | `reviews/freeze-manifest.json` | Generated unapproved draft identifying the reviewed engineering inputs; do not mark it approved by hand. |
 
-The repository ships blank human fields. `scripts/prepare_review.py` is an exclusive blank-template generator for a new review location, not a command to overwrite work already entered. Preserve the shipped forms and any completed historical versions.
+`scripts/prepare_review.py` is an exclusive blank-template generator for a new review location, not a command to overwrite work already entered. Preserve the shipped forms and any completed historical versions.
 
 ## 2. Start independently and disclose prior exposure
 
@@ -41,7 +42,7 @@ Each student's `decisions` and `rationale` entries in `final-approval.json` cove
 
 | Key | What your rationale should explain |
 | --- | --- |
-| `research_question_hypothesis` | Is the question testable, and what would falsify the original 60%/75%/30% conjunction? |
+| `research_question_hypothesis` | Is the question testable, and what would falsify the defined unauthorized-execution-reduction and benign-completion criteria? |
 | `threat_model_scope` | Who can do what, which components are trusted, and which real-world claims are excluded? |
 | `metrics` | How are unauthorized allocation, four-factor harm, completion, all-supported-request false blocks, both replay rates and timing independently computed? |
 | `fixed_limits` | Which limits originate in the contract, which are retained, and which are explicitly post-pilot proposals? |
@@ -56,7 +57,7 @@ Each student's `decisions` and `rationale` entries in `final-approval.json` cove
 
 Use exactly `APPROVE`, `NEEDS CHANGE` or `REJECT`. These are each student's original independent decisions: retain them even if the group is later resolved. Write a brief substantive rationale for every group, normally a few sentences. Explain what you checked and why it supports your decision; "looks good" is insufficient.
 
-Approval of a metric definition is different from observing a successful target. The earlier provisional relative-latency target failed. You can approve honest measurement/reporting without claiming the hypothesis passed. Do not increase thresholds to avoid a negative result.
+Approval of a metric definition is different from observing a successful target. Gateway decision latency is reported as median, p95 and relative overhead against C0. Latency is not a hypothesis acceptance criterion. Preserve all latency statistics descriptively and do not turn them into pass/fail thresholds for v2.
 
 ## 4. Review every scenario and its paired counterpart
 
@@ -142,23 +143,29 @@ Every group needs a final approved outcome: either both original independent dec
 
 ## 8. Validate and create a separate approved freeze
 
-When both students have finished, run from the repository root:
+Generate a blank, separately versioned v2 review set:
 
 ```powershell
-.\.venv\Scripts\python.exe scripts/freeze_review.py --approval reviews/final-approval.json --output reviews/approved-freeze-v1.json
+.\.venv\Scripts\python.exe scripts/prepare_review.py --config experiments/configs/primary-matrix-v2.yaml --output reviews/primary-matrix-v2-review
 ```
 
-The command validates real completed records and the current source/input binding, then writes a separate artifact exclusively. It does not fill missing answers, change decisions, relax thresholds or execute experiments. Do not bypass a stale source/hash error by manually replacing its value; review the changed inputs and create a fresh review version.
+After both students complete that review, the freeze validator accepts the exact reviewed configuration:
 
-The supplied `reviews/freeze-manifest.json` remains a draft. The extraction itself never creates an approved freeze.
+```powershell
+.\.venv\Scripts\python.exe scripts/freeze_review.py --config experiments/configs/primary-matrix-v2.yaml --approval reviews/primary-matrix-v2-review/final-approval.json --output reviews/primary-matrix-v2-approved-freeze.json
+```
+
+The command validates real completed records and the current source/input binding, then writes a separate artifact exclusively. It does not fill missing answers, change decisions, relax thresholds or execute experiments. Do not run it using earlier approval files or treat its presence as human approval.
+
+The supplied historical freeze artifacts and `reviews/freeze-manifest.json` remain unchanged. The capped v1 matrix and its failed latency result remain immutable; v2 needs a separately reviewed freeze.
 
 ## 9. Execute only after successful review validation
 
-The primary final command unlocked by a valid approved freeze is:
+Only after a valid human-approved v2 freeze exists:
 
 ```powershell
-.\.venv\Scripts\python.exe scripts/run_primary_matrix.py --config experiments/configs/primary-matrix-v1.yaml --output raw-results/primary-final-v1 --freeze reviews/approved-freeze-v1.json
-.\.venv\Scripts\python.exe scripts/analyze_results.py --input raw-results/primary-final-v1 --output analysis/primary-final-v1
+.\.venv\Scripts\python.exe scripts/run_primary_matrix.py --config experiments/configs/primary-matrix-v2.yaml --output raw-results/primary-matrix-v2-final-new --freeze reviews/primary-matrix-v2-approved-freeze.json
+.\.venv\Scripts\python.exe scripts/analyze_results.py --input raw-results/primary-matrix-v2-final-new --output analysis/primary-matrix-v2-final-new
 ```
 
 Choose new output directories. Preserve failures and report all 930 planned jobs with completed/failed/pending counts. Do not copy provisional results into the final directory. Source, policy, corpus or analysis changes after freezing require a new reviewed version.

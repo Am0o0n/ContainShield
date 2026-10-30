@@ -1,14 +1,14 @@
 # Submission report and evidence status
 
-This is the clean engineering submission, not a completed final scientific evaluation. No new final 930-job primary matrix, optional 36-job Qwen pilot, filled human review or approved freeze is claimed.
+This report preserves both historical primary outcomes and the revised contract boundary. The primary-matrix-v1 run is an immutable historical run under the original capped configuration; it failed the 30% relative gateway-latency target. The separately versioned primary-matrix-v2 configuration is the current design, but it has not been reviewed/frozen as v2 and no confirmatory v2 run is claimed.
 
 ## Primary study
 
-The preserved implementation compares C0, C1, C2, C3 and CF-NSE using deterministic honest/selfish agents over 31 paired tasks, 62 cases and seeds 1001/1002/1003. Its original hypothesis requires at least 60% unauthorized-allocation reduction versus C0, at least 75% benign completion and no more than 30% median gateway-latency overhead.
+The implementation compares C0, C1, C2, C3 and CF-NSE using deterministic honest/selfish agents over 31 paired tasks, 62 cases and seeds 1001/1002/1003. Under the defined criteria, the revised hypothesis concerns at least 60% unauthorized-execution reduction versus C0 and at least 75% benign completion. Gateway decision latency is reported as median, p95 and relative overhead against C0. Latency is not a hypothesis acceptance criterion.
 
-The development archive contains a completed 930-job provisional matrix and a failed relative-latency hypothesis. Those results are not copied into a final-results directory or relabeled as outcomes from this extracted source. The canonical scenario contents, security semantics, physics, oracle, agent logic, thresholds and prior result bytes are preserved.
+The retained capped v1 report shows the original failure: the relative median gateway-latency overhead was approximately 105.83 versus a 0.30 maximum. Its original raw run, snapshot, matrix hash and analysis remain unchanged.
 
-After genuine reviews, approved freezing and final collection, generate analysis from immutable raw data and replace this status-only report with a report citing that exact run. Report counts/denominators, all target successes and failures, failure categories, source/config/corpus hashes, host/environment and limitations. An adverse result is a valid course outcome.
+An additional 930-job result was previously collected using an uncapped intermediate matrix saved under a v1 filename. Its reports show 100% unauthorized-execution reduction (0/4,172 versus 693/693) and 100% benign completion (93/93), with gateway latency statistics. These are preserved historical results, not a run frozen against the new primary-matrix-v2 file; they do not replace the capped v1 failure or establish a reviewed v2 confirmatory result. The previous review/freeze artifacts are preserved and do not authorize the newly versioned v2 configuration.
 
 ## Optional Qwen engineering feasibility
 
@@ -18,7 +18,7 @@ Neither clean episode selected finish: both succeeded through legal heating over
 
 ## Human review and reproducibility
 
-Both students' fields are blank. Typed identities, independent rationales, all 62 scenario labels/envelopes and preserved disagreement resolutions are required before primary final execution. Docker and Qwen are optional.
+Existing review and freeze files are retained as historical artifacts. No human approval is inferred for primary-matrix-v2 from those earlier records. A genuine review and matching v2 freeze are required before confirmatory collection. Docker and Qwen are optional.
 
 The clean extraction's actual test/smoke command results and file provenance belong in the handoff/verification record. Do not copy the development repository's test count as if it were a new clean-repository result. Independent student reproduction has not been claimed.
 

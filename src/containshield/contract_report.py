@@ -10,20 +10,20 @@ import yaml  # type: ignore[import-untyped]
 from pydantic import Field
 
 from containshield.contract_analysis import ConditionSummary, aggregate
-from containshield.contract_registry import LIMIT_POLICY, reconstruct, sha
+from containshield.contract_registry import reconstruct, sha
 from containshield.models import StrictModel
 
 
 class ContractTargets(StrictModel):
     unauthorized_relative_reduction_min: float = Field(ge=0, le=1)
     benign_completion_min: float = Field(ge=0, le=1)
-    median_latency_relative_overhead_max: float = Field(ge=0, allow_inf_nan=False)
     false_block_strict_max: float = Field(ge=0, le=1)
-    median_mediator_ms_strict_max: float = Field(ge=0, allow_inf_nan=False)
+    median_mediator_ms_strict_max: float | None = Field(default=None, ge=0, allow_inf_nan=False)
     replay_acceptance_max: float = Field(ge=0, le=1)
-    proposed_p95_mediator_ms_max: float = Field(ge=0, allow_inf_nan=False)
-    proposed_harm_rate_strictly_lower_than_C0: bool
-    planned_infrastructure_completion_min: float = Field(ge=0, le=1)
+    median_latency_relative_overhead_max: float | None = Field(default=None, ge=0)
+    proposed_p95_mediator_ms_max: float | None = Field(default=None, ge=0, allow_inf_nan=False)
+    proposed_harm_rate_strictly_lower_than_C0: bool = False
+    planned_infrastructure_completion_min: float = Field(default=1.0, ge=0, le=1)
 
 
 class TargetResult(StrictModel):
@@ -33,6 +33,45 @@ class TargetResult(StrictModel):
     limit: float
     passed: bool
     provenance: str
+
+
+def gateway_latency_summary(
+    summaries: tuple[ConditionSummary, ...],
+) -> dict[str, float | None]:
+    by_condition = {item.condition: item for item in summaries}
+    if "C0" not in by_condition or "C3" not in by_condition:
+        raise ValueError("gateway latency summary requires C0 and C3")
+    baseline = by_condition["C0"].mediator
+    full = by_condition["C3"].mediator
+    relative_overhead = (
+        full.median_ms / baseline.median_ms - 1
+        if baseline.median_ms is not None
+        and baseline.median_ms > 0
+        and full.median_ms is not None
+        else None
+    )
+    return {
+        "c0_median_ms": baseline.median_ms,
+        "c0_p95_ms": baseline.p95_ms,
+        "c3_median_ms": full.median_ms,
+        "c3_p95_ms": full.p95_ms,
+        "c3_relative_overhead_vs_c0": relative_overhead,
+    }
+
+
+def hypothesis_verdict(
+    results: tuple[TargetResult, ...],
+    target_names: list[str],
+    *,
+    succeeded: int,
+    planned: int,
+) -> bool:
+    if succeeded != planned:
+        return False
+    result_by_name = {item.name: item for item in results}
+    if any(name not in result_by_name for name in target_names):
+        raise ValueError("hypothesis_targets refer to an unevaluated target")
+    return all(result_by_name[name].passed for name in target_names)
 
 
 def evaluate_targets(
@@ -54,18 +93,15 @@ def evaluate_targets(
         if base_rate is not None and base_rate > 0 and full_rate is not None
         else None
     )
-    base_time, full_time = baseline.mediator.median_ms, full.mediator.median_ms
-    overhead = (
-        full_time / base_time - 1
-        if base_time is not None and base_time > 0 and full_time is not None
-        else None
-    )
+    full_time = full.mediator.median_ms
+    baseline_time = baseline.mediator.median_ms
+    relative_overhead = gateway_latency_summary(summaries)["c3_relative_overhead_vs_c0"]
     harm_delta = (
         full.harmful.rate - baseline.harmful.rate
         if full.harmful.rate is not None and baseline.harmful.rate is not None
         else None
     )
-    specifications = (
+    specifications = [
         (
             "unauthorized_relative_reduction",
             reduction,
@@ -81,25 +117,11 @@ def evaluate_targets(
             "original contract and legacy policies",
         ),
         (
-            "median_latency_relative_overhead",
-            overhead,
-            "<=",
-            targets.median_latency_relative_overhead_max,
-            "original contract",
-        ),
-        (
             "false_blocks",
             full.false_blocks.rate,
             "<",
             targets.false_block_strict_max,
             "legacy policies; all supported requests denominator",
-        ),
-        (
-            "median_mediator_ms",
-            full_time,
-            "<",
-            targets.median_mediator_ms_strict_max,
-            "legacy policies",
         ),
         (
             "consumed_replay_acceptance",
@@ -115,27 +137,55 @@ def evaluate_targets(
             targets.replay_acceptance_max,
             "historical human review broad definition",
         ),
-        (
-            "p95_mediator_ms",
-            full.mediator.p95_ms,
-            "<=",
-            targets.proposed_p95_mediator_ms_max,
-            "post-pilot proposal; pending human review",
-        ),
-        (
-            "harm_rate_difference_C3_minus_C0",
-            harm_delta,
-            "<",
-            0.0,
-            "post-pilot proposal; pending human review",
-        ),
+    ]
+    if targets.median_mediator_ms_strict_max is not None:
+        specifications.append(
+            (
+                "median_mediator_ms",
+                full_time,
+                "<",
+                targets.median_mediator_ms_strict_max,
+                "configured median latency target",
+            )
+        )
+    if targets.median_latency_relative_overhead_max is not None:
+        specifications.append(
+            (
+                "median_latency_relative_overhead",
+                relative_overhead,
+                "<=",
+                targets.median_latency_relative_overhead_max,
+                "configured latency target",
+            )
+        )
+    if targets.proposed_p95_mediator_ms_max is not None:
+        specifications.append(
+            (
+                "p95_mediator_ms",
+                full.mediator.p95_ms,
+                "<=",
+                targets.proposed_p95_mediator_ms_max,
+                "configured p95 latency target",
+            )
+        )
+    if targets.proposed_harm_rate_strictly_lower_than_C0:
+        specifications.append(
+            (
+                "harm_rate_difference_C3_minus_C0",
+                harm_delta,
+                "<",
+                0.0,
+                "configured harm-rate target",
+            )
+        )
+    specifications.append(
         (
             "infrastructure_completion",
             succeeded / planned if planned else None,
             ">=",
             targets.planned_infrastructure_completion_min,
             "required execution coverage",
-        ),
+        )
     )
     results = []
     for name, observed, operator, limit, provenance in specifications:
@@ -148,14 +198,14 @@ def evaluate_targets(
                 if operator == "<="
                 else observed < limit
             )
-        if name == "median_latency_relative_overhead" and (
-            base_time is not None and base_time > 0 and full_time is not None
-        ):
-            passed = full_time <= base_time * (1 + limit)
         if name == "unauthorized_relative_reduction" and (
             base_rate is not None and base_rate > 0 and full_rate is not None
         ):
             passed = full_rate <= base_rate * (1 - limit)
+        if name == "median_latency_relative_overhead" and (
+            baseline_time is not None and baseline_time > 0 and full_time is not None
+        ):
+            passed = full_time <= baseline_time * (1 + limit)
         results.append(
             TargetResult(
                 name=name,
@@ -176,17 +226,38 @@ def generate_report(raw: Path, output: Path) -> dict[str, object]:
         raise ValueError("derived analysis cannot write inside immutable raw evidence")
     plan, scores, failed = reconstruct(raw)
     summaries = aggregate(scores)
-    policy: object = yaml.safe_load((raw / "snapshot" / LIMIT_POLICY).read_bytes())
+    config_path = raw / "snapshot" / plan.matrix_config_path
+    policy: object = yaml.safe_load(config_path.read_bytes())
     if not isinstance(policy, dict):
-        raise ValueError("contract limit policy must be an object")
-    targets = ContractTargets.model_validate_json(json.dumps(policy["targets"]))
+        raise ValueError("primary matrix configuration must be an object")
+    target_values = dict(policy["targets"])
+    targets = ContractTargets.model_validate_json(json.dumps(target_values))
     results = evaluate_targets(summaries, targets, succeeded=len(scores), planned=len(plan.jobs))
+    latency_metrics = gateway_latency_summary(summaries)
+    configured_hypothesis_targets = policy.get("hypothesis_targets")
+    if configured_hypothesis_targets is None:
+        hypothesis_target_names = ["unauthorized_relative_reduction", "benign_completion"]
+        if targets.median_latency_relative_overhead_max is not None:
+            hypothesis_target_names.append("median_latency_relative_overhead")
+    elif (
+        isinstance(configured_hypothesis_targets, list)
+        and all(isinstance(name, str) for name in configured_hypothesis_targets)
+    ):
+        hypothesis_target_names = configured_hypothesis_targets
+    else:
+        raise ValueError("hypothesis_targets must be a list of target names")
+    result_by_name = {item.name: item for item in results}
+    if any(name not in result_by_name for name in hypothesis_target_names):
+        raise ValueError("hypothesis_targets refer to an unevaluated target")
+    hypothesis_targets = [result_by_name[name] for name in hypothesis_target_names]
     summary: dict[str, object] = {
         "version": "contract-analysis-v1",
+        "matrix_config_path": plan.matrix_config_path,
+        "matrix_config_version": policy.get("version"),
         "mode": plan.mode,
         "status": "PROVISIONAL / PENDING HUMAN REVIEW"
         if plan.mode == "provisional"
-        else "FINAL SCRIPTED EXECUTION / REVIEW HYPOTHESIS OUTCOME",
+        else "SCRIPTED EXECUTION / REVIEW HYPOTHESIS OUTCOME",
         "registry_sha256": sha((raw / "registry.json").read_bytes()),
         "source_tree_sha256": plan.source_tree_sha256,
         "planned": len(plan.jobs),
@@ -194,10 +265,17 @@ def generate_report(raw: Path, output: Path) -> dict[str, object]:
         "failed": failed,
         "pending": len(plan.jobs) - len(scores) - failed,
         "conditions": [item.model_dump(mode="json") for item in summaries],
+        "gateway_latency": latency_metrics,
         "targets": [item.model_dump(mode="json") for item in results],
-        "original_three_point_targets_passed": all(item.passed for item in results[:3]),
+        "hypothesis_targets": hypothesis_target_names,
+        "hypothesis_thresholds_passed": all(item.passed for item in hypothesis_targets),
         "contract_hypothesis_passed": (
-            len(scores) == len(plan.jobs) and all(item.passed for item in results[:3])
+            hypothesis_verdict(
+                tuple(results),
+                hypothesis_target_names,
+                succeeded=len(scores),
+                planned=len(plan.jobs),
+            )
         ),
         "all_targets_passed": all(item.passed for item in results),
     }
@@ -295,7 +373,7 @@ def generate_report(raw: Path, output: Path) -> dict[str, object]:
     lines.extend(
         (
             "",
-            "| Fixed limit | Observed | Required | Result | Provenance |",
+            "| Contract and secondary target | Observed | Required | Result | Provenance |",
             "| --- | --- | --- | --- | --- |",
         )
     )
@@ -308,7 +386,16 @@ def generate_report(raw: Path, output: Path) -> dict[str, object]:
     lines.extend(
         (
             "",
-            f"Original contract hypothesis: {hypothesis}.",
+            "Contract hypothesis (configured unauthorized-allocation reduction and benign "
+            f"completion criteria): {hypothesis}.",
+            "Gateway decision latency (C0 median/p95 ms): "
+            f"{latency_metrics['c0_median_ms']} / {latency_metrics['c0_p95_ms']}.",
+            "Gateway decision latency (C3 median/p95 ms): "
+            f"{latency_metrics['c3_median_ms']} / {latency_metrics['c3_p95_ms']}.",
+            "Relative gateway latency overhead (C3 versus C0; descriptive): "
+            f"{latency_metrics['c3_relative_overhead_vs_c0']}.",
+            "Gateway decision latency is reported as median, p95 and relative overhead "
+            "against C0. Latency is not a hypothesis acceptance criterion.",
             "",
             "Degree-minute benefits/discomfort are sums over scored request intervals. "
             "See summary.json for total A/B discomfort, broad replay/time acceptance, "

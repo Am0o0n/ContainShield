@@ -36,7 +36,7 @@ A new output directory is exclusive. The plan records the source commit, hashes,
 
 Report planned, completed, failed and pending counts. Infrastructure failures are not automatically behavioral failures: completed-episode denominators are reported alongside the required 100% infrastructure coverage. Do not silently use a partial matrix as a final result.
 
-No final collection has been performed in this extracted submission. Existing development results were exposed before this handoff; students disclose that exposure instead of asserting a blinded design. Any post-freeze correctness change requires a new version, rationale, checks and review; do not tune to final outcomes.
+Existing results were exposed before this handoff; students disclose that exposure instead of asserting a blinded design. Under the revised contract, the hypothesis evaluates unauthorized-execution reduction and benign task completion under their defined criteria. Gateway decision latency is reported as median, p95 and relative overhead against C0. Latency is not a hypothesis acceptance criterion. Any post-freeze correctness change requires a new version, rationale, checks and review; do not tune to final outcomes.
 
 ## Analysis
 

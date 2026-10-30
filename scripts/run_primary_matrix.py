@@ -26,6 +26,8 @@ def main() -> int:
     args = parser.parse_args()
     root = Path(__file__).resolve().parents[1]
     validate_primary_configuration(root, (root / args.config).resolve())
+    config_path = (root / args.config).resolve()
+    config_relative = config_path.relative_to(root).as_posix()
     output = (root / args.output).resolve()
     mode: Literal["provisional", "confirmatory"] = (
         "provisional" if args.mode == "provisional" else "confirmatory"
@@ -34,12 +36,15 @@ def main() -> int:
         plan = load_plan(output, live_root=root)
         if plan.mode != mode:
             parser.error("resume mode must match the immutable plan")
+        if plan.matrix_config_path != config_relative:
+            parser.error("resume configuration must match the immutable plan")
     else:
         create_plan(
             root,
             output,
             mode=mode,
             freeze_path=(root / args.freeze).resolve() if mode == "confirmatory" else None,
+            config_path=config_path,
         )
     result = run_plan(root, output, max_jobs=args.max_jobs, retry_failed=args.retry_failed)
     print(result.model_dump_json(indent=2))

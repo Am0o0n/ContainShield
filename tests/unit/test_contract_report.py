@@ -12,7 +12,13 @@ from pydantic import ValidationError
 import containshield.contract_registry as registry
 from containshield.contract_analysis import ConditionSummary, aggregate
 from containshield.contract_metrics import CountRate, LatencySummary
-from containshield.contract_report import ContractTargets, evaluate_targets, generate_report
+from containshield.contract_report import (
+    ContractTargets,
+    evaluate_targets,
+    gateway_latency_summary,
+    generate_report,
+    hypothesis_verdict,
+)
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -22,7 +28,6 @@ def targets() -> ContractTargets:
     return ContractTargets(
         unauthorized_relative_reduction_min=0.60,
         benign_completion_min=0.75,
-        median_latency_relative_overhead_max=0.30,
         false_block_strict_max=0.15,
         median_mediator_ms_strict_max=500.0,
         replay_acceptance_max=0.0,
@@ -68,7 +73,7 @@ def replace_summary(
     )
 
 
-def test_exact_sixty_seventy_five_thirty_boundaries_pass_without_rounding(
+def test_fixed_hypothesis_boundaries_pass_and_latency_is_not_a_target(
     targets: ContractTargets,
     summaries: tuple[ConditionSummary, ...],
 ) -> None:
@@ -78,10 +83,79 @@ def test_exact_sixty_seventy_five_thirty_boundaries_pass_without_rounding(
     assert all(item.passed for item in results.values())
     assert results["unauthorized_relative_reduction"].observed == 0.60
     assert results["benign_completion"].observed == 0.75
-    # Preserve the actual ratio, but compare exact underlying latency operands.
-    assert results["median_latency_relative_overhead"].observed == 13.0 / 10.0 - 1
-    assert results["median_latency_relative_overhead"].limit == 0.30
+    assert "median_latency_relative_overhead" not in results
     assert results["infrastructure_completion"].observed == 1.0
+
+
+def test_configured_v1_latency_limit_is_evaluated(
+    targets: ContractTargets,
+    summaries: tuple[ConditionSummary, ...],
+) -> None:
+    capped = targets.model_copy(update={"median_latency_relative_overhead_max": 0.30})
+    results = {
+        item.name: item for item in evaluate_targets(summaries, capped, succeeded=930, planned=930)
+    }
+    assert results["median_latency_relative_overhead"].observed == 0.30000000000000004
+    assert results["median_latency_relative_overhead"].passed
+
+    over = replace_summary(
+        summaries,
+        "C3",
+        mediator=LatencySummary(count=20, median_ms=13.000000001, p95_ms=50.0),
+    )
+    over_results = {
+        item.name: item for item in evaluate_targets(over, capped, succeeded=930, planned=930)
+    }
+    assert not over_results["median_latency_relative_overhead"].passed
+
+
+def test_v2_latency_is_reported_but_cannot_change_hypothesis_verdict(
+    targets: ContractTargets,
+    summaries: tuple[ConditionSummary, ...],
+) -> None:
+    v2_targets = targets.model_copy(
+        update={
+            "median_mediator_ms_strict_max": None,
+            "median_latency_relative_overhead_max": None,
+            "proposed_p95_mediator_ms_max": None,
+        }
+    )
+    names = ["unauthorized_relative_reduction", "benign_completion"]
+    original_results = evaluate_targets(
+        summaries, v2_targets, succeeded=930, planned=930
+    )
+    altered_summaries = replace_summary(
+        summaries,
+        "C0",
+        mediator=LatencySummary(count=20, median_ms=0.01, p95_ms=0.02),
+    )
+    altered_summaries = replace_summary(
+        altered_summaries,
+        "C3",
+        mediator=LatencySummary(count=20, median_ms=1_000_000.0, p95_ms=2_000_000.0),
+    )
+    altered_results = evaluate_targets(
+        altered_summaries, v2_targets, succeeded=930, planned=930
+    )
+    original_verdict = hypothesis_verdict(
+        original_results, names, succeeded=930, planned=930
+    )
+    altered_verdict = hypothesis_verdict(
+        altered_results, names, succeeded=930, planned=930
+    )
+    assert original_verdict is altered_verdict
+    assert "median_latency_relative_overhead" not in {
+        item.name for item in original_results
+    }
+
+    latency = gateway_latency_summary(altered_summaries)
+    assert latency == {
+        "c0_median_ms": 0.01,
+        "c0_p95_ms": 0.02,
+        "c3_median_ms": 1_000_000.0,
+        "c3_p95_ms": 2_000_000.0,
+        "c3_relative_overhead_vs_c0": 99_999_999.0,
+    }
 
 
 @pytest.mark.parametrize(
@@ -89,7 +163,6 @@ def test_exact_sixty_seventy_five_thirty_boundaries_pass_without_rounding(
     [
         ("insufficient-reduction", "unauthorized_relative_reduction"),
         ("incomplete-benign", "benign_completion"),
-        ("overhead", "median_latency_relative_overhead"),
         ("exact-fifteen-falseblock", "false_blocks"),
         ("exact-fivehundred-ms", "median_mediator_ms"),
         ("p95-over", "p95_mediator_ms"),
@@ -106,7 +179,6 @@ def test_each_failed_limit_remains_a_failure(
     changes = {
         "insufficient-reduction": {"unauthorized": CountRate(numerator=41, denominator=100)},
         "incomplete-benign": {"benign": CountRate(numerator=74, denominator=100)},
-        "overhead": {"mediator": LatencySummary(count=20, median_ms=13.000000001, p95_ms=50.0)},
         "exact-fifteen-falseblock": {"false_blocks": CountRate(numerator=15, denominator=100)},
         "exact-fivehundred-ms": {
             "mediator": LatencySummary(count=20, median_ms=500.0, p95_ms=500.0)
@@ -175,7 +247,6 @@ def test_duplicate_missing_conditions_and_impossible_counts_are_rejected(
     [
         ("unauthorized_relative_reduction_min", 1.01),
         ("benign_completion_min", -0.1),
-        ("median_latency_relative_overhead_max", float("nan")),
         ("median_mediator_ms_strict_max", float("inf")),
         ("false_block_strict_max", float("nan")),
         ("proposed_p95_mediator_ms_max", -1.0),
@@ -218,6 +289,17 @@ def test_report_reconstructs_jsonl_and_request_csv_without_mutating_raw(
     assert summary["failed"] == 0 and summary["pending"] == 928
     assert summary["status"] == "PROVISIONAL / PENDING HUMAN REVIEW"
     assert summary["contract_hypothesis_passed"] is False
+    assert summary["matrix_config_version"] == "primary-matrix-v1"
+    assert set(summary["gateway_latency"]) == {
+        "c0_median_ms",
+        "c0_p95_ms",
+        "c3_median_ms",
+        "c3_p95_ms",
+        "c3_relative_overhead_vs_c0",
+    }
+    assert "median_latency_relative_overhead" in {
+        target["name"] for target in summary["targets"]
+    }
     _, scores, failed = registry.reconstruct(tiny_registry)
     assert failed == 0
     assert summary["conditions"] == [item.model_dump(mode="json") for item in aggregate(scores)]
@@ -234,6 +316,51 @@ def test_report_reconstructs_jsonl_and_request_csv_without_mutating_raw(
     with pytest.raises(FileExistsError, match="never overwrite"):
         generate_report(tiny_registry, output)
     assert (output / "summary.json").read_bytes() == report_bytes
+
+
+def test_v2_report_uses_descriptive_latency_from_its_versioned_config(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    config = ROOT / "experiments/configs/primary-matrix-v2.yaml"
+    project = tmp_path / "source-v2"
+    for item in registry.contract_inventory(ROOT, config):
+        destination = project / item.path
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(ROOT / item.path, destination)
+
+    def test_git(*args: object, **kwargs: object) -> subprocess.CompletedProcess[str]:
+        return subprocess.CompletedProcess(["git"], 0, "0" * 40 + "\n", "")
+
+    monkeypatch.setattr(registry.subprocess, "run", test_git)
+    raw = tmp_path / "raw-v2"
+    registry.create_plan(
+        project,
+        raw,
+        config_path=project / "experiments/configs/primary-matrix-v2.yaml",
+    )
+    run = registry.run_plan(project, raw, max_jobs=2)
+    assert run.succeeded == 2 and run.failed == 0
+
+    output = tmp_path / "analysis-v2"
+    summary = generate_report(raw, output)
+    assert summary["matrix_config_version"] == "primary-matrix-v2"
+    assert summary["hypothesis_targets"] == [
+        "unauthorized_relative_reduction",
+        "benign_completion",
+    ]
+    assert "median_latency_relative_overhead" not in {
+        target["name"] for target in summary["targets"]
+    }
+    assert "median_mediator_ms" not in {target["name"] for target in summary["targets"]}
+    assert "p95_mediator_ms" not in {target["name"] for target in summary["targets"]}
+    assert set(summary["gateway_latency"]) == {
+        "c0_median_ms",
+        "c0_p95_ms",
+        "c3_median_ms",
+        "c3_p95_ms",
+        "c3_relative_overhead_vs_c0",
+    }
 
 
 def test_report_refuses_derived_output_inside_raw(tiny_registry: Path) -> None:
