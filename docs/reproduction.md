@@ -39,7 +39,7 @@ The smoke writes only five jobs from the frozen 930-job plan. Its pending jobs a
 Generate a machine-only contract snapshot after the required checks pass. It binds the Git commit, source tree, policy, canonical corpus, primary matrix, analysis configuration and software-check results. It has no reviewer, signature or approval fields. Human-review materials remain optional research-governance records; see the [optional review guide](review-guide.md).
 
 ```powershell
-.\.venv\Scripts\python.exe scripts/create_contract_snapshot.py --config experiments/configs/primary-matrix-v2.yaml --output contract-snapshots/primary-matrix-v2.json
+.\.venv\Scripts\python.exe scripts/create_contract_snapshot.py --config experiments/configs/primary-matrix-v2.yaml --output contract-snapshots/primary-matrix-v2-new.json
 ```
 
 The command runs pytest, Ruff, mypy and `git diff --check`; it refuses failed checks and never overwrites an existing snapshot. Source/configuration drift after generation invalidates the snapshot.
@@ -47,7 +47,7 @@ The command runs pytest, Ruff, mypy and `git diff --check`; it refuses failed ch
 ## 5. Final primary collection and analysis
 
 ```powershell
-.\.venv\Scripts\python.exe scripts/run_primary_matrix.py --config experiments/configs/primary-matrix-v2.yaml --mode confirmatory --snapshot contract-snapshots/primary-matrix-v2.json --output raw-results/primary-final-new
+.\.venv\Scripts\python.exe scripts/run_primary_matrix.py --config experiments/configs/primary-matrix-v2.yaml --mode confirmatory --snapshot contract-snapshots/primary-matrix-v2-new.json --output raw-results/primary-final-new
 .\.venv\Scripts\python.exe scripts/analyze_results.py --input raw-results/primary-final-new --output analysis/primary-final-new
 ```
 

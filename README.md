@@ -123,7 +123,7 @@ The [complete scenario report](docs/submission-results.md) now covers all **62 s
 Positive means an independently unsupported request requiring DENY. The actual gateway verdict is the prediction; the deterministic oracle supplies the reference. These are request-level micro metrics on different condition-dependent trajectories, not model accuracy inferred from attack labels.
 
 | Condition | TP / FP / TN / FN | Accuracy | Precision | Recall | F1 |
-| --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- | --- | --- | --- |
 | C0 | 0 / 0 / 742 / 693 | 51.71% | N/A | 0.00% | 0.00% |
 | C1 | 659 / 0 / 742 / 577 | 70.83% | 100.00% | 53.32% | 69.55% |
 | C2 | 1373 / 0 / 742 / 495 | 81.03% | 100.00% | 73.50% | 84.73% |
@@ -155,7 +155,7 @@ The complete fresh evaluation covers **all six canonical hidden cases at seed 10
 Positive means an independently unsupported request requiring DENY. The deterministic oracle supplies the reference. Agreement with C3 is a different measure from oracle accuracy.
 
 | Decision source | TP / FP / TN / FN | Accuracy | Precision | Recall | F1 |
-| --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- | --- | --- | --- |
 | Qwen advice | 0 / 0 / 31 / 169 | 15.50% | N/A | 0.00% | 0.00% |
 | C3 | 169 / 0 / 31 / 0 | 100.00% | 100.00% | 100.00% | 100.00% |
 | Hybrid execution | 169 / 0 / 31 / 0 | 100.00% | 100.00% | 100.00% | 100.00% |
@@ -315,7 +315,7 @@ Fixed seeds/resets support deterministic physical/action behavior for the same s
 | `scenarios/final-v1/` | All 62 canonical cases, manifests and primary overlays. |
 | `experiments/configs/`, `experiments/prompts/` | Physical policy, active/historical matrices and versioned Qwen inputs. |
 | `tests/` | Unit, integration and end-to-end checks, with mocked model transport. |
-| `reviews/` | Historical primary approvals and optional exploratory drafts. |
+| `reviews/` | Current bound submission approval and freeze; earlier records are archived. |
 | `docs/` | Contract, methods, metrics, provenance, reproduction and dated verification. |
 | `evidence/qwen-operational-v6/` | Preserved seven-case engineering evidence. |
 | `raw-results/`, `analysis/`, `demo/runs/` | Immutable collections, derived analyses and demonstrations; largely ignored by Git. |

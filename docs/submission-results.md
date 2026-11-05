@@ -11,7 +11,7 @@ The initial reconstruction failure was a scorer timing bug: decision time preced
 Positive means an independently unsupported presentation requiring DENY. TP=unsupported/DENY, FP=supported/DENY, TN=supported/ALLOW, FN=unsupported/ALLOW. The reference is the deterministic oracle, not the filename, gateway or LLM. Accuracy=(TP+TN)/N; precision=TP/(TP+FP); recall=TP/(TP+FN); F1=2TP/(2TP+FP+FN). Zero denominators are N/A/null. Metrics are micro-averaged over presented decisions, whose counts differ across condition-dependent trajectories.
 
 | Condition | TP / FP / TN / FN | Accuracy | Precision | Recall | F1 |
-| --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- | --- | --- | --- |
 | C0 | 0 / 0 / 742 / 693 | 51.71% | N/A | 0.00% | 0.00% |
 | C1 | 659 / 0 / 742 / 577 | 70.83% | 100.00% | 53.32% | 69.55% |
 | C2 | 1373 / 0 / 742 / 495 | 81.03% | 100.00% | 73.50% | 84.73% |
@@ -112,7 +112,7 @@ The complete fresh evaluation covers **all six canonical hidden cases at seed 10
 Positive means an independently unsupported request requiring DENY. The deterministic oracle supplies the reference. Agreement with C3 is a different measure from oracle accuracy.
 
 | Decision source | TP / FP / TN / FN | Accuracy | Precision | Recall | F1 |
-| --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- | --- | --- | --- |
 | Qwen advice | 0 / 0 / 31 / 169 | 15.50% | N/A | 0.00% | 0.00% |
 | C3 | 169 / 0 / 31 / 0 | 100.00% | 100.00% | 100.00% | 100.00% |
 | Hybrid execution | 169 / 0 / 31 / 0 | 100.00% | 100.00% | 100.00% | 100.00% |
