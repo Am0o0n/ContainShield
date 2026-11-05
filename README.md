@@ -6,7 +6,7 @@ Goal-directed agents propose heating actions. A deterministic security gateway c
 
 The primary study uses deterministic honest and selfish scripted agents for reproducibility. Local Qwen agents and Qwen shadow advice are optional exploratory extensions.
 
-**Submission review:** APPROVED by Amina Mohamednour and Mueen Almasri on 2026-11-05.
+**Submission review:** APPROVED by Amina Mohamednour and Mueen Almasri.
 
 - [Submission report](docs/submission-report.md)
 - [Current approval](reviews/submission/approval.json)
