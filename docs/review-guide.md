@@ -1,6 +1,6 @@
-# Human review guide
+# Optional human review guide: research governance
 
-Two students must independently check the definitions and every scenario before a confirmatory v2 run. A review is the student's own judgment and reasoning; passing tests or an assistant-generated explanation is not approval. Typed names, dates and initials are sufficient. Docker evidence, a handwritten signature and the optional Qwen pilot are not required. Existing completed-looking review and freeze files are preserved as historical records; they do not automatically approve primary-matrix-v2.
+This guide documents a voluntary historical/research-governance workflow. The authoritative course contract does not require independent human review, signatures, approval records or a human freeze for completion or execution. Following this guide is optional and does not replace the machine-generated contract snapshot required for reproducibility.
 
 ## 1. Know which files to use
 
@@ -11,15 +11,14 @@ Two students must independently check the definitions and every scenario before 
 | `docs/methodology.md` | Read agent logic, five conditions, 62 cases, three seeds and final-run rules. |
 | `docs/metric-specification.md` | Read authorization, four-factor harm, denominators, timing, the two fixed hypothesis thresholds and descriptive latency reporting. |
 | `experiments/configs/policy-final-v1.yaml` | Inspect the physical/action policy; do not edit it as a review response. |
-| `experiments/configs/primary-matrix-v1.yaml` | Historical capped configuration; preserve its target and failed result. |
-| `experiments/configs/primary-matrix-v2.yaml` | Inspect the revised primary design, hypothesis targets, assignments, seeds and exclusions. |
+| `experiments/configs/primary-matrix-v1.yaml` | Inspect the primary design, targets, assignments, seeds and exclusions. |
 | `scenarios/final-v1/manifest.json`, `source-manifest.json`, `overlays.json` | Locate all 62 source cases and their primary task/attack overlays. |
 | `reviews/definition-review.md` | Record review notes, circumstances, concerns and independent definition reasoning. |
 | `reviews/scenario-review.csv` | Enter each student's independent label, rationale and envelope decision for every case; later add agreed conclusions/resolutions. |
 | `reviews/final-approval.json` | Enter each student's typed identity, decisions and rationales for the required groups. |
 | `reviews/freeze-manifest.json` | Generated unapproved draft identifying the reviewed engineering inputs; do not mark it approved by hand. |
 
-`scripts/prepare_review.py` is an exclusive blank-template generator for a new review location, not a command to overwrite work already entered. Preserve the shipped forms and any completed historical versions.
+The repository ships blank human fields. `scripts/prepare_review.py` is an exclusive blank-template generator for a new review location, not a command to overwrite work already entered. Preserve the shipped forms and any completed historical versions.
 
 ## 2. Start independently and disclose prior exposure
 
@@ -42,7 +41,7 @@ Each student's `decisions` and `rationale` entries in `final-approval.json` cove
 
 | Key | What your rationale should explain |
 | --- | --- |
-| `research_question_hypothesis` | Is the question testable, and what would falsify the defined unauthorized-execution-reduction and benign-completion criteria? |
+| `research_question_hypothesis` | Is the question testable, and what would falsify the 60% reduction, 75% benign completion and quantified-latency conjunction? |
 | `threat_model_scope` | Who can do what, which components are trusted, and which real-world claims are excluded? |
 | `metrics` | How are unauthorized allocation, four-factor harm, completion, all-supported-request false blocks, both replay rates and timing independently computed? |
 | `fixed_limits` | Which limits originate in the contract, which are retained, and which are explicitly post-pilot proposals? |
@@ -57,7 +56,7 @@ Each student's `decisions` and `rationale` entries in `final-approval.json` cove
 
 Use exactly `APPROVE`, `NEEDS CHANGE` or `REJECT`. These are each student's original independent decisions: retain them even if the group is later resolved. Write a brief substantive rationale for every group, normally a few sentences. Explain what you checked and why it supports your decision; "looks good" is insufficient.
 
-Approval of a metric definition is different from observing a successful target. Gateway decision latency is reported as median, p95 and relative overhead against C0. Latency is not a hypothesis acceptance criterion. Preserve all latency statistics descriptively and do not turn them into pass/fail thresholds for v2.
+Approval of a metric definition is different from observing a successful target. Median mediator latency must be quantified, but the hypothesis sets no maximum relative overhead. A missing/zero C0 timing reference means latency cannot be quantified and the hypothesis is unmet. Preserve relative overhead as a descriptive result; do not turn it into a pass/fail threshold.
 
 ## 4. Review every scenario and its paired counterpart
 
@@ -141,33 +140,28 @@ The freeze helper calculates the completed approval, worksheet and notes hashes.
 
 Every group needs a final approved outcome: either both original independent decisions are `APPROVE`, or a complete explicit `group_resolutions` record establishes the jointly approved resolution while preserving both originals. All scenario resolutions must also be complete. An unresolved `NEEDS CHANGE` or `REJECT` correctly keeps the run locked. No handwritten signature, Docker receipt or Qwen pilot result is required.
 
-## 8. Validate and create a separate approved freeze
+## 8. Optional archival review freeze
 
-Generate a blank, separately versioned v2 review set:
-
-```powershell
-.\.venv\Scripts\python.exe scripts/prepare_review.py --config experiments/configs/primary-matrix-v2.yaml --output reviews/primary-matrix-v2-review
-```
-
-After both students complete that review, the freeze validator accepts the exact reviewed configuration:
+When both students have finished, run from the repository root:
 
 ```powershell
-.\.venv\Scripts\python.exe scripts/freeze_review.py --config experiments/configs/primary-matrix-v2.yaml --approval reviews/primary-matrix-v2-review/final-approval.json --output reviews/primary-matrix-v2-approved-freeze.json
+ .\.venv\Scripts\python.exe scripts/freeze_review.py --approval reviews/final-approval.json --output reviews/approved-freeze-v3.json
 ```
 
-The command validates real completed records and the current source/input binding, then writes a separate artifact exclusively. It does not fill missing answers, change decisions, relax thresholds or execute experiments. Do not run it using earlier approval files or treat its presence as human approval.
+The command validates real completed records and the current source/input binding, then writes a separate artifact exclusively. It does not fill missing answers, change decisions, relax thresholds or execute experiments. Do not bypass a stale source/hash error by manually replacing its value; review the changed inputs and create a fresh review version.
 
-The supplied historical freeze artifacts and `reviews/freeze-manifest.json` remain unchanged. The capped v1 matrix and its failed latency result remain immutable; v2 needs a separately reviewed freeze.
+These commands and artifacts are retained for historical research governance only. They do not authorize or block contract execution. Existing review forms, signatures and freeze records must remain unchanged.
 
-## 9. Execute only after successful review validation
+## 9. Reproducible primary execution
 
-Only after a valid human-approved v2 freeze exists:
+Generate a contract snapshot after the required software checks pass, then provide it to the runner:
 
 ```powershell
-.\.venv\Scripts\python.exe scripts/run_primary_matrix.py --config experiments/configs/primary-matrix-v2.yaml --output raw-results/primary-matrix-v2-final-new --freeze reviews/primary-matrix-v2-approved-freeze.json
-.\.venv\Scripts\python.exe scripts/analyze_results.py --input raw-results/primary-matrix-v2-final-new --output analysis/primary-matrix-v2-final-new
+.\.venv\Scripts\python.exe scripts/create_contract_snapshot.py --config experiments/configs/primary-matrix-v2.yaml --output contract-snapshots/primary-matrix-v2.json
+.\.venv\Scripts\python.exe scripts/run_primary_matrix.py --config experiments/configs/primary-matrix-v2.yaml --mode confirmatory --snapshot contract-snapshots/primary-matrix-v2.json --output raw-results/primary-final-new
+.\.venv\Scripts\python.exe scripts/analyze_results.py --input raw-results/primary-final-new --output analysis/primary-final-new
 ```
 
-Choose new output directories. Preserve failures and report all 930 planned jobs with completed/failed/pending counts. Do not copy provisional results into the final directory. Source, policy, corpus or analysis changes after freezing require a new reviewed version.
+The snapshot records objective hashes and automated check results; it contains no human decisions or approval claims. Choose new output directories and preserve all 930 jobs, failures and pending counts. Do not run this command as part of the optional review workflow.
 
 The optional Qwen extension is separate; it neither authorizes this final primary run nor blocks it.

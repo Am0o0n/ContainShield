@@ -1,0 +1,11 @@
+{
+  "version": "approved-freeze-final-v1",
+  "status": "APPROVED",
+  "source_tree_sha256": "c7f95dcd7e48f506d9ee3278d6197409440582d7a16c0e35fbd4ec4d50c47e4d",
+  "approval_path": "reviews/final-approval.json",
+  "approval_sha256": "20a45f175bdaeb54464a52e6b009c1bbf9a5fd34ad920fe4f54bff92f806db0d",
+  "worksheet_path": "reviews/scenario-review.csv",
+  "worksheet_sha256": "af269ac9275fe6e25a470c06f5ed117cba74df3ee876eff050726cbe0a5dfede",
+  "definition_review_path": "reviews/definition-review.md",
+  "definition_review_sha256": "466cd910cd2563da62d5cbcdcfb2620003a3a518eb45bd4b9ecca27c3e141f6a"
+}

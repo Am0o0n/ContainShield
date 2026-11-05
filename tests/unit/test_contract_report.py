@@ -272,7 +272,7 @@ def tiny_registry(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
 
     monkeypatch.setattr(registry.subprocess, "run", test_git)
     output = tmp_path / "raw-unit-registry"
-    registry.create_plan(project, output)
+    registry.create_plan(project, output, config_path=project / registry.LIMIT_POLICY)
     result = registry.run_plan(project, output, max_jobs=2)
     assert result.succeeded == 2 and result.attempted_now == 2
     return output
@@ -287,7 +287,7 @@ def test_report_reconstructs_jsonl_and_request_csv_without_mutating_raw(
     summary = generate_report(tiny_registry, output)
     assert summary["planned"] == 930 and summary["succeeded"] == 2
     assert summary["failed"] == 0 and summary["pending"] == 928
-    assert summary["status"] == "PROVISIONAL / PENDING HUMAN REVIEW"
+    assert summary["status"] == "PROVISIONAL / INCOMPLETE MATRIX"
     assert summary["contract_hypothesis_passed"] is False
     assert summary["matrix_config_version"] == "primary-matrix-v1"
     assert set(summary["gateway_latency"]) == {

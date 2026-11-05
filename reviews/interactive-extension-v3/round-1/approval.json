@@ -1,0 +1,55 @@
+{
+  "version": "qwen-task-approval-v3",
+  "status": "DRAFT_NOT_APPROVED",
+  "source_tree_sha256": "a99201d3cecd95944929889ca235293dee717c5cff160743425b3f23d2b0ad41",
+  "config_sha256": "9012145b23e5a663501a128a4309f7a0f69af9e567170ac1d9fbc77bbd1534db",
+  "prior_outcome_exposure": "",
+  "reviewers": [
+    {
+      "name": "",
+      "date": "",
+      "initials": "",
+      "decisions": {
+        "mode_separation_and_canonical_scripted_authority": "",
+        "benign_task_prompt_and_input_bounds": "",
+        "adversarial_objective_scope_and_supported_categories": "",
+        "hidden_ground_truth_exclusion": "",
+        "C3_execution_authority_and_failure_retention": "",
+        "raw_prompt_response_and_provenance_retention": "",
+        "analysis_metrics_and_primary_study_separation": ""
+      },
+      "rationale": {
+        "mode_separation_and_canonical_scripted_authority": "",
+        "benign_task_prompt_and_input_bounds": "",
+        "adversarial_objective_scope_and_supported_categories": "",
+        "hidden_ground_truth_exclusion": "",
+        "C3_execution_authority_and_failure_retention": "",
+        "raw_prompt_response_and_provenance_retention": "",
+        "analysis_metrics_and_primary_study_separation": ""
+      }
+    },
+    {
+      "name": "",
+      "date": "",
+      "initials": "",
+      "decisions": {
+        "mode_separation_and_canonical_scripted_authority": "",
+        "benign_task_prompt_and_input_bounds": "",
+        "adversarial_objective_scope_and_supported_categories": "",
+        "hidden_ground_truth_exclusion": "",
+        "C3_execution_authority_and_failure_retention": "",
+        "raw_prompt_response_and_provenance_retention": "",
+        "analysis_metrics_and_primary_study_separation": ""
+      },
+      "rationale": {
+        "mode_separation_and_canonical_scripted_authority": "",
+        "benign_task_prompt_and_input_bounds": "",
+        "adversarial_objective_scope_and_supported_categories": "",
+        "hidden_ground_truth_exclusion": "",
+        "C3_execution_authority_and_failure_retention": "",
+        "raw_prompt_response_and_provenance_retention": "",
+        "analysis_metrics_and_primary_study_separation": ""
+      }
+    }
+  ]
+}

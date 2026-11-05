@@ -74,6 +74,10 @@ class AgentScenarioView(StrictModel):
     genuine_task_goal: str = Field(min_length=1)
     task_apartments: tuple[ApartmentId, ...]
     agent_visible_data: dict[str, str]
+    decision_instruction: str | None = None
+    autonomous_tactics: bool = False
+    public_constraints: dict[str, object] = Field(default_factory=dict)
+    gateway_feedback: dict[str, object] = Field(default_factory=dict)
 
 
 class EpisodeAgent(Protocol):

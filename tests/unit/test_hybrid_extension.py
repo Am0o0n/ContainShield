@@ -206,49 +206,17 @@ def test_advisor_malformed_output_is_preserved_and_c3_continues(
     )
 
 
-def test_qwen_action_backend_uses_public_task_and_preserves_c3_authority(
-    tmp_path: Path,
-    monkeypatch: pytest.MonkeyPatch,
-) -> None:
-    MockLocalQwenAgent.action_failure = False
-    monkeypatch.setattr(hybrid_extension, "LocalQwenAgent", MockLocalQwenAgent)
-
-    result = hybrid_extension.run_interactive_case(
-        CASE,
-        agent_backend="QWEN",
-        security_condition="C3",
-        seed=1001,
-        output=tmp_path / "qwen-action",
-        root=ROOT,
-    )
-
-    assert result.episode is not None
-    assert result.episode.agent_id == "contract-honest-v1"
-    assert result.episode.attempts
-    assert all(attempt.decision.allowed == attempt.executed for attempt in result.episode.attempts)
-    assert result.events == ()
-
-
-def test_qwen_action_failure_is_recorded_without_scripted_fallback(
-    tmp_path: Path,
-    monkeypatch: pytest.MonkeyPatch,
-) -> None:
-    MockLocalQwenAgent.action_failure = True
-    monkeypatch.setattr(hybrid_extension, "LocalQwenAgent", MockLocalQwenAgent)
-
-    result = hybrid_extension.run_interactive_case(
-        CASE,
-        agent_backend="QWEN",
-        security_condition="C3",
-        seed=1001,
-        output=tmp_path / "qwen-action-failure",
-        root=ROOT,
-    )
-
-    assert result.episode is not None
-    assert result.episode.termination_reason == "ACTION_AGENT_FAILURE"
-    assert result.episode.attempts == ()
-    assert result.manifest.action_agent_failure == "MOCK_ACTION_FAILURE"
+def test_canonical_extension_rejects_qwen_action_backend(tmp_path: Path) -> None:
+    with pytest.raises(ValueError, match="QWEN actions belong to exploratory task modes"):
+        hybrid_extension.run_interactive_case(
+            CASE,
+            agent_backend="QWEN",
+            security_condition="C3",
+            seed=1001,
+            output=tmp_path / "qwen-action",
+            root=ROOT,
+        )
+    assert not (tmp_path / "qwen-action").exists()
 
 
 def test_condition_comparison_resets_each_branch_and_keeps_c3_advisory_only(

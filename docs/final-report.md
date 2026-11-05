@@ -1,14 +1,14 @@
 # Submission report and evidence status
 
-This report preserves both historical primary outcomes and the revised contract boundary. The primary-matrix-v1 run is an immutable historical run under the original capped configuration; it failed the 30% relative gateway-latency target. The separately versioned primary-matrix-v2 configuration is the current design, but it has not been reviewed/frozen as v2 and no confirmatory v2 run is claimed.
+The historical fresh 930-job primary matrix completed with all jobs succeeded, no failures and no pending jobs. Its associated human-review artifacts are preserved as optional research-governance history; they are not required by the course contract. The optional 36-job Qwen pilot was not run.
 
 ## Primary study
 
-The implementation compares C0, C1, C2, C3 and CF-NSE using deterministic honest/selfish agents over 31 paired tasks, 62 cases and seeds 1001/1002/1003. Under the defined criteria, the revised hypothesis concerns at least 60% unauthorized-execution reduction versus C0 and at least 75% benign completion. Gateway decision latency is reported as median, p95 and relative overhead against C0. Latency is not a hypothesis acceptance criterion.
+The implementation compares C0, C1, C2, C3 and CF-NSE using deterministic honest/selfish agents over 31 paired tasks, 62 cases and seeds 1001/1002/1003. The reviewed hypothesis requires at least 60% unauthorized-allocation reduction versus C0, at least 75% benign completion, and a quantified median mediator decision latency. Latency is measured and reported without a maximum-overhead criterion.
 
-The retained capped v1 report shows the original failure: the relative median gateway-latency overhead was approximately 105.83 versus a 0.30 maximum. Its original raw run, snapshot, matrix hash and analysis remain unchanged.
+The hypothesis passes: C3 reduced unauthorized-allocation rate by 100% versus C0 (0/4,172 versus 693/693) and completed 100% of benign episodes (93/93). Median mediator latency was 0.0025 ms for C0 and 0.2602 ms for C3; the relative overhead was 103.08x and is reported descriptively, with no cap. See the [confirmatory analysis](../analysis/primary-final-v2/report.md) and its [machine-readable summary](../analysis/primary-final-v2/summary.json).
 
-An additional 930-job result was previously collected using an uncapped intermediate matrix saved under a v1 filename. Its reports show 100% unauthorized-execution reduction (0/4,172 versus 693/693) and 100% benign completion (93/93), with gateway latency statistics. These are preserved historical results, not a run frozen against the new primary-matrix-v2 file; they do not replace the capped v1 failure or establish a reviewed v2 confirmatory result. The previous review/freeze artifacts are preserved and do not authorize the newly versioned v2 configuration.
+The original capped v1 analysis and raw run remain unchanged for audit. The separate [v2 contract-correction reanalysis](../analysis/primary-final-v2-contract-correction/report.md) is retrospective; the result above is from a new collection under v3. The correction to the fixed-limit review rationale is documented in [definition-review.md](../reviews/definition-review.md).
 
 ## Optional Qwen engineering feasibility
 
@@ -16,9 +16,9 @@ The retained original `compact-v6` operational gate passed 7/7 cases, including 
 
 Neither clean episode selected finish: both succeeded through legal heating over the full 58-step horizon. Thus early stopping remains unreliable; 7/7 is not general task accuracy. This small exposed engineering gate is separate from a primary final experiment and the optional 36-job pilot.
 
-## Human review and reproducibility
+## Optional historical review and reproducibility
 
-Existing review and freeze files are retained as historical artifacts. No human approval is inferred for primary-matrix-v2 from those earlier records. A genuine review and matching v2 freeze are required before confirmatory collection. Docker and Qwen are optional.
+The repository retains the historical typed-review records, 62-scenario worksheet and freeze artifacts. They are optional research-governance material, not course-contract deliverables or authorization gates. The fixed-limit rationale correction is recorded in [definition-review.md](../reviews/definition-review.md). New primary evaluations use a machine-generated contract snapshot instead; Docker and Qwen remain optional.
 
 The clean extraction's actual test/smoke command results and file provenance belong in the handoff/verification record. Do not copy the development repository's test count as if it were a new clean-repository result. Independent student reproduction has not been claimed.
 

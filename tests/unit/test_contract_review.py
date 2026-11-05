@@ -2,10 +2,12 @@
 
 import csv
 import shutil
+import subprocess
 from pathlib import Path
 
 import pytest
 
+import containshield.contract_registry as registry
 from containshield.contract_registry import (
     contract_inventory,
     create_plan,
@@ -36,6 +38,9 @@ def project(tmp_path: Path) -> Path:
         path = root / item.path
         path.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(ROOT / item.path, path)
+    matrix_v2 = root / registry.V2_MATRIX_CONFIG
+    matrix_v2.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copyfile(ROOT / registry.V2_MATRIX_CONFIG, matrix_v2)
     create_review_template(root, root / "reviews")
     return root
 
@@ -328,17 +333,57 @@ def test_frozen_review_tampering_rejects(
         validate_approved_freeze(root, freeze_path, approval.source_tree_sha256)
 
 
-def test_final_plan_requires_freeze_and_snapshots_review_without_executing(
-    reviewed: tuple[Path, ContractApproval], tmp_path: Path
+def test_final_plan_requires_snapshot_and_does_not_require_human_review(
+    project: Path,
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    root, _approval = reviewed
+    from containshield import contract_snapshot
+    from containshield.contract_snapshot import ContractCheckResult, create_contract_snapshot
+
+    root = project
+    revision = "a" * 40
+
+    def test_revision(*args: object, **kwargs: object) -> subprocess.CompletedProcess[str]:
+        return subprocess.CompletedProcess(["git", "rev-parse", "HEAD"], 0, revision + "\n", "")
+
+    monkeypatch.setattr(contract_snapshot, "git_revision", lambda _root: revision)
+    monkeypatch.setattr(registry.subprocess, "run", test_revision)
+    snapshot_path = root / "contract-snapshots/primary-matrix-v2.json"
+    create_contract_snapshot(
+        root,
+        snapshot_path,
+        matrix_path=root / registry.V2_MATRIX_CONFIG,
+        test_results=tuple(
+            ContractCheckResult(
+                command=command,
+                exit_code=0,
+                output_sha256="b" * 64,
+                summary="check passed",
+            )
+            for command in (
+                "python -m pytest -q",
+                "python -m ruff check .",
+                "python -m mypy src scripts",
+                "git diff --check",
+            )
+        ),
+    )
     output = tmp_path / "synthetic-final-plan"
-    with pytest.raises(ValueError, match="approved freeze"):
-        create_plan(root, output, mode="confirmatory")
+    with pytest.raises(ValueError, match="contract snapshot"):
+        create_plan(root, output, mode="confirmatory", config_path=root / registry.V2_MATRIX_CONFIG)
     assert not output.exists()
-    frozen = root / "reviews/approved.json"
-    create_approved_freeze(root, root / "reviews/final-approval.json", frozen)
-    plan = create_plan(root, output, mode="confirmatory", freeze_path=frozen)
+    plan = create_plan(
+        root,
+        output,
+        mode="confirmatory",
+        config_path=root / registry.V2_MATRIX_CONFIG,
+        contract_snapshot_path=snapshot_path,
+    )
     assert len(plan.jobs) == 930 and not (output / "attempts.jsonl").exists()
     assert load_plan(output, live_root=root) == plan
-    assert plan.source_tree_sha256 == tree_hash(contract_inventory(root))
+    assert plan.source_tree_sha256 == tree_hash(
+        contract_inventory(root, root / registry.V2_MATRIX_CONFIG)
+    )
+    assert plan.contract_snapshot_path == "contract-snapshots/primary-matrix-v2.json"
+    assert plan.freeze_path is None and plan.approval_sha256 is None

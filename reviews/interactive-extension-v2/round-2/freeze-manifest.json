@@ -1,0 +1,9 @@
+{
+  "version": "interactive-extension-freeze-v2",
+  "status": "DRAFT_NOT_APPROVED",
+  "source_tree_sha256": "bac7a7c260e924c2ad2f0fbd46fe9590895731218b6096be2185f76c26d6c193",
+  "extension_config_sha256": "228e54bfa523df9faebaf1506cff14ed6698265a011310fc46c0becdda3b7c4a",
+  "approval_path": "reviews/interactive-extension-v2/round-2/approval.json",
+  "approval_sha256": "3e7d9b995afb977d5b74b5bfca9f9f3c55a6ef31e763d3a33e9f97629d2f5e68",
+  "human_approved": false
+}

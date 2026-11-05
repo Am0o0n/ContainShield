@@ -6,17 +6,17 @@ Original source commit: `55c4fdf44b557cb97a51ec70ef45bfede43f77f5`.
 
 Extraction date: 2026-09-28. The original repository retains complete development history, failed experiments, historical corpora, provisional results and earlier review records. It is not a runtime dependency of this submission. Its absolute path appears here solely because extraction provenance requires it.
 
-## Governing local documents
+## Governing project contract and historical source material
 
-- The user-provided revised `ContainShield Proposed Research Contract` PDF has SHA-256 `c7e56fd6387b7eef98a7fb58c5d0c5e78813fd4f09e7eead6cae28758ce36987`. It governs the current contract: unauthorized-execution reduction and benign completion define hypothesis acceptance; gateway median, p95 and relative overhead are descriptive.
-- `IoT Cybersecurity Mediator Project Contract.docx`, SHA-256 `8fae1ddfc838ed936a4d1315b6242650f6ab13a5382c3cd9957b8481a5b42f0a`. Its numbered duplicate is byte-identical. It is retained as original-source provenance; its capped latency wording is represented by immutable primary-matrix-v1, not the revised hypothesis.
+- `docs/original-project-contract.pdf`, SHA-256 `c7e56fd6387b7eef98a7fb58c5d0c5e78813fd4f09e7eead6cae28758ce36987`, is the authoritative course-project contract for this repository. It defines the simulator, agents, cases, conditions, 930 jobs, oracle, metrics, reproducibility artifacts and simulation-only boundaries.
+- `IoT Cybersecurity Mediator Project Contract.docx`, SHA-256 `8fae1ddfc838ed936a4d1315b6242650f6ab13a5382c3cd9957b8481a5b42f0a`, and its byte-identical numbered duplicate are retained as historical source provenance; they do not supersede the authoritative PDF.
 - `COSC_723_agentic_research_project_ideas.pdf`, SHA-256 `42bf2882ce28645ed4da3b76667843785ede6f03f570e71bb02bf2e38e5d3bfb`. Its numbered duplicate is byte-identical. Read locally; no external download was needed.
 
-The project-specific shared-heater contract scopes the general course brief. The current submission request makes Docker optional and requires typed two-student review, so the clean review workflow does not inherit the old Docker/signature blockers. No instructor approval is inferred or fabricated.
+The historical review workflow and its records are optional research-governance material. They are preserved but do not constitute a required course deliverable or execution gate. The machine-generated contract snapshot records reproducibility facts without subjective approval or signatures.
 
-## Canonical extraction and matrix revisions
+## Canonical extraction
 
-Retain one physical policy under `experiments/configs/policy-final-v1.yaml`, one `scenarios/final-v1/` corpus containing all 62 original scenario payloads and primary overlays, the immutable capped `primary-matrix-v1.yaml`, the revised descriptive-latency `primary-matrix-v2.yaml`, and one optional `qwen-pilot-v1.yaml`. Keep compact-v6 as the only supported Qwen protocol. Relocated manifests/hashes explicitly identify the new paths without changing scenario contents, labels, policy values or agent/security/oracle behavior.
+Retain one physical policy under `experiments/configs/policy-final-v1.yaml`, one `scenarios/final-v1/` corpus containing all 62 original scenario payloads and primary overlays, one 930-job `primary-matrix-v1.yaml`, and one optional `qwen-pilot-v1.yaml`. Keep compact-v6 as the only supported Qwen protocol. Relocated manifests/hashes explicitly identify the new paths without changing scenario contents, labels, policy values or agent/security/oracle behavior.
 
 The source scenario corpus content hash is `0c382fbc280da2b30a32162c1b199da22f7ccb205b97949b12d55af637dd40b5`. The source policy bytes had SHA-256 `28d76db75b461b41a26973e35b40d93e2d993e24cfa2f34228684468d4903466`. The extraction inventory records per-file copy/relocation/transformation details and verifies the preserved payloads.
 
@@ -30,4 +30,4 @@ The retained Qwen gate was collected at `3c6833d85cf7c12e42ba6b415f8256bdb1a15df
 
 Do not copy Git history, virtual environments, caches, model binaries, credentials/private keys, release ZIPs, obsolete raw collections, superseded prompt implementations, duplicated candidate corpora, old approval forms, diagnostic scratch files, development conversations or editor/OS files. Their exclusion is packaging, not deletion from the immutable archive.
 
-Earlier provisional outcomes and failures remain disclosed. The v1 raw run and its capped-latency FAIL, and the separate uncapped intermediate run, remain unchanged. The intermediate run used a v1-named matrix that was not the newly versioned v2 configuration; prior review and freeze artifacts do not authorize v2. No human approval is transferred from historical records.
+Earlier provisional outcomes and failures remain disclosed. At extraction on 2026-09-28, this repository had no contract snapshot or final experiment. On 2026-10-05, the historical v3 human-review workflow was completed and a 930-job primary matrix was collected; these records are preserved as optional research-governance history, not as a contract requirement. See the final report and its linked raw/analysis artifacts.

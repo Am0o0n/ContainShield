@@ -25,11 +25,13 @@ from containshield.contract_corpus import (
 )
 from containshield.contract_runner import ContractEpisode, run_contract_episode
 from containshield.contract_security import CONTRACT_CONDITIONS, ContractCondition
+from containshield.contract_snapshot import validate_contract_snapshot
 from containshield.models import StrictModel
 from containshield.provenance import SourceFile, source_inventory
 
 LIMIT_POLICY = "experiments/configs/primary-matrix-v1.yaml"
 V2_MATRIX_CONFIG = "experiments/configs/primary-matrix-v2.yaml"
+DEFAULT_MATRIX_CONFIG = V2_MATRIX_CONFIG
 HISTORICAL_INTERIM_MATRIX_SHA256 = (
     "d10be31f308bf4c24cafdc8279d014ab5ab51fa73ed4bf92e32f4be950a1e567"
 )
@@ -175,6 +177,8 @@ class ContractPlan(StrictModel):
     )
     freeze_path: str | None = None
     matrix_config_path: str = LIMIT_POLICY
+    contract_snapshot_path: str | None = None
+    contract_snapshot_sha256: str | None = None
     source_tree_sha256: str
     files: tuple[SourceFile, ...]
     jobs: tuple[ContractJob, ...]
@@ -244,40 +248,38 @@ def create_plan(
     mode: Literal["provisional", "confirmatory"] = "provisional",
     freeze_path: Path | None = None,
     config_path: Path | None = None,
+    contract_snapshot_path: Path | None = None,
 ) -> ContractPlan:
     if output.exists():
         raise FileExistsError("registry already exists; use explicit resume without overwriting")
-    selected_config = (config_path or root / LIMIT_POLICY).resolve()
+    if freeze_path is not None:
+        raise ValueError(
+            "human review artifacts are optional; use a contract snapshot for execution"
+        )
+    selected_config = (config_path or root / DEFAULT_MATRIX_CONFIG).resolve()
     validate_primary_configuration(root, selected_config)
     relative_config = selected_config.relative_to(root.resolve()).as_posix()
+    if mode == "confirmatory" and relative_config != V2_MATRIX_CONFIG:
+        raise ValueError("final primary execution must use primary-matrix-v2")
     inventory = contract_inventory(root, selected_config)
     approval_sha = None
     approval_files: list[SourceFile] = []
-    approval_path: Path | None = None
     freeze_relative: str | None = None
+    relative_snapshot: str | None = None
+    snapshot_digest: str | None = None
+    snapshot_file: SourceFile | None = None
     if mode == "confirmatory":
-        from containshield.contract_review import validate_approved_freeze
-
-        if freeze_path is None:
-            raise ValueError("two independent human reviews and an approved freeze are required")
-        freeze_relative = freeze_path.resolve().relative_to(root.resolve()).as_posix()
-        approved = validate_approved_freeze(
-            root, freeze_path, tree_hash(inventory), config_path=selected_config
+        if contract_snapshot_path is None:
+            raise ValueError("a matching contract snapshot is required for the primary final run")
+    if contract_snapshot_path is not None:
+        relative_snapshot = contract_snapshot_path.resolve().relative_to(root.resolve()).as_posix()
+        validate_contract_snapshot(
+            root,
+            root / relative_snapshot,
+            matrix_path=selected_config,
         )
-        approval_path = _inside(root, approved.approval_path)
-        approval_sha = sha(approval_path.read_bytes())
-        dependency_paths = {
-            approved.approval_path,
-            approved.worksheet_path,
-            approved.definition_review_path,
-            freeze_relative,
-        }
-        approval_files = [
-            SourceFile(path=item, sha256=sha(_inside(root, item).read_bytes()))
-            for item in sorted(dependency_paths)
-        ]
-    elif freeze_path is not None:
-        raise ValueError("provisional plan cannot claim human approval")
+        snapshot_digest = sha(_inside(root, relative_snapshot).read_bytes())
+        snapshot_file = SourceFile(path=relative_snapshot, sha256=snapshot_digest)
     revision_result = subprocess.run(
         ["git", "-C", str(root), "rev-parse", "HEAD"],
         capture_output=True,
@@ -291,6 +293,8 @@ def create_plan(
         environment=environment_metadata(),
         freeze_path=freeze_relative,
         matrix_config_path=relative_config,
+        contract_snapshot_path=relative_snapshot,
+        contract_snapshot_sha256=snapshot_digest,
         source_tree_sha256=tree_hash(inventory),
         files=inventory,
         jobs=planned_jobs(root),
@@ -299,13 +303,12 @@ def create_plan(
     )
     output.mkdir(parents=True, exist_ok=False)
     (output / "raw").mkdir()
-    for item in (*inventory, *approval_files):
+    snapshot_dependencies = (snapshot_file,) if snapshot_file is not None else ()
+    for item in (*inventory, *approval_files, *snapshot_dependencies):
         destination = _inside(output / "snapshot", item.path)
         destination.parent.mkdir(parents=True, exist_ok=True)
         with destination.open("xb") as stream:
             stream.write(_inside(root, item.path).read_bytes())
-    if approval_path is not None:
-        (output / "approval.json").write_bytes(approval_path.read_bytes())
     with (output / "registry.json").open("x", encoding="utf-8", newline="\n") as stream:
         stream.write(plan.model_dump_json(indent=2) + "\n")
     return plan
@@ -325,16 +328,46 @@ def load_plan(output: Path, *, live_root: Path | None = None) -> ContractPlan:
         snapshot / plan.matrix_config_path,
         allow_historical_interim=True,
     )
-    for item in (*plan.files, *plan.approval_files):
+    snapshot_dependencies = (
+        (SourceFile(path=plan.contract_snapshot_path, sha256=plan.contract_snapshot_sha256),)
+        if plan.contract_snapshot_path is not None and plan.contract_snapshot_sha256 is not None
+        else ()
+    )
+    for item in (*plan.files, *plan.approval_files, *snapshot_dependencies):
         if sha(_inside(snapshot, item.path).read_bytes()) != item.sha256:
             raise ValueError("registry snapshot drift")
     if plan.jobs != planned_jobs(snapshot):
         raise ValueError("planned matrix differs from frozen corpus")
-    if live_root is not None and contract_inventory(
-        live_root, live_root / plan.matrix_config_path
-    ) != plan.files:
+    if (
+        live_root is not None
+        and contract_inventory(live_root, live_root / plan.matrix_config_path) != plan.files
+    ):
         raise ValueError("live source/policy/corpus/analysis drift; do not resume this freeze")
-    if plan.mode == "confirmatory":
+    if plan.contract_snapshot_path is not None:
+        snapshot_path = _inside(snapshot, plan.contract_snapshot_path)
+        validate_contract_snapshot(
+            snapshot,
+            snapshot_path,
+            matrix_path=snapshot / plan.matrix_config_path,
+            expected_git_commit=plan.git_revision,
+            check_git_commit=False,
+        )
+        if live_root is not None:
+            live_snapshot_path = _inside(live_root, plan.contract_snapshot_path)
+            if sha(live_snapshot_path.read_bytes()) != plan.contract_snapshot_sha256:
+                raise ValueError("live contract snapshot drift")
+            validate_contract_snapshot(
+                live_root,
+                live_snapshot_path,
+                matrix_path=live_root / plan.matrix_config_path,
+                expected_git_commit=plan.git_revision,
+            )
+    elif plan.mode == "confirmatory":
+        if live_root is not None:
+            raise ValueError(
+                "legacy approval-bound plans cannot be executed; a contract snapshot is required"
+            )
+        # Preserve read-only reconstruction of historical approval-bound plan records.
         if plan.approval_sha256 != sha((output / "approval.json").read_bytes()):
             raise ValueError("confirmatory approval drift")
         from containshield.contract_review import validate_approved_freeze

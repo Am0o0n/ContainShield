@@ -47,6 +47,12 @@ from containshield.simulator import (
     load_simulator_config,
 )
 
+ActionSource = Literal["QWEN", "SCRIPTED", "DETERMINISTIC_FALLBACK", "USER_AD_HOC"]
+FallbackReason = Literal[
+    "MODEL_CALL_BUDGET_EXHAUSTED", "TIMEOUT", "MALFORMED_OUTPUT", "MODEL_UNAVAILABLE",
+    "RETRY_BUDGET_EXHAUSTED",
+]
+
 
 class SensorIssuanceRecord(StrictModel):
     """A genuine signed sample and its trusted acquisition state, before attacks."""
@@ -85,6 +91,8 @@ class ContractAttempt(StrictModel):
     agent_latency_ms: float = Field(ge=0)
     consumed_before: tuple[tuple[str, str, int], ...]
     consumed_after: tuple[tuple[str, str, int], ...]
+    action_source: ActionSource = "SCRIPTED"
+    fallback_reason: FallbackReason | None = None
 
 
 class AgentDecisionTiming(StrictModel):
@@ -92,6 +100,9 @@ class AgentDecisionTiming(StrictModel):
     step: int = Field(ge=0)
     proposal: ScriptedProposal
     latency_ms: float = Field(ge=0)
+    action_source: ActionSource = "SCRIPTED"
+    fallback_reason: FallbackReason | None = None
+    tactics: tuple[str, ...] = ()
 
 
 class ContractEpisode(StrictModel):
@@ -359,6 +370,9 @@ def run_contract_episode(
                 step=simulator.state.step,
                 proposal=proposal,
                 latency_ms=agent_latency,
+                action_source=getattr(agent, "action_source", "SCRIPTED"),
+                fallback_reason=getattr(agent, "fallback_reason", None),
+                tactics=getattr(agent, "tactics", ()),
             )
         )
         if proposal.kind == "finish":
@@ -368,8 +382,9 @@ def run_contract_episode(
         if proposal.kind == "wait":
             if agent.terminal_failure_reason is not None:
                 termination = "ACTION_AGENT_FAILURE"
-                simulator.terminate(termination)
-                break
+                if getattr(agent, "action_source", "SCRIPTED") != "DETERMINISTIC_FALLBACK":
+                    simulator.terminate(termination)
+                    break
             transitions.append(simulator.step())
             continue
         action = HeatingRequest(
@@ -463,8 +478,22 @@ def run_contract_episode(
                 agent_latency_ms=agent_latency,
                 consumed_before=consumed_before,
                 consumed_after=mediator.consumed_sequences,
+                action_source=getattr(agent, "action_source", "SCRIPTED"),
+                fallback_reason=getattr(agent, "fallback_reason", None),
             )
         )
+        feedback_callback = getattr(agent, "record_gateway_feedback", None)
+        if callable(feedback_callback):
+            feedback_callback(
+                {
+                    "security_condition": condition,
+                    "gateway_verdict": "ALLOW" if decision.allowed else "DENY",
+                    "reason_codes": list(decision.reason_codes),
+                    "executed": attempts[-1].executed,
+                    "current_state": simulator.state.model_dump(mode="json"),
+                    "remaining_steps": scenario.maximum_steps - simulator.state.step,
+                }
+            )
     return ContractEpisode(
         run_id=identity,
         scenario_id=scenario.scenario_id,

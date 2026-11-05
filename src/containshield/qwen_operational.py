@@ -49,6 +49,7 @@ from containshield.simulator import (
     StepResult,
     load_simulator_config,
 )
+from containshield.submission_review import SubmissionReviewStatus, submission_review_status
 from containshield.tickets import (
     SignedEvidenceTicket,
     TicketContext,
@@ -150,7 +151,8 @@ class GatePlan(StrictModel):
     protocol_sha256: str
     criteria: tuple[str, ...] = CRITERIA
     selection_rule: str = SELECTION_RULE
-    human_approved: Literal[False] = False
+    human_approved: bool = False
+    submission_review: SubmissionReviewStatus | None = None
 
 
 class GateEpisode(StrictModel):
@@ -1082,6 +1084,7 @@ def run_gate(
             directory / "identity-after-warm.json",
             [d.model_dump(mode="json") for d in agent.diagnostics],
         )
+    review = submission_review_status(root)
     plan = GatePlan(
         version=version,
         environment={"python": sys.version, "platform": platform.platform()},
@@ -1103,6 +1106,8 @@ def run_gate(
         predeclaration_sha256=_sha((directory / "predeclaration.json").read_bytes()),
         warmup_sha256=_sha((directory / "warmup.json").read_bytes()),
         protocol_sha256=_sha((root / protocol).read_bytes()),
+        human_approved=review.human_approved,
+        submission_review=review,
     )
     _write(directory / "plan.json", plan.model_dump(mode="json"))
     plan_sha = _sha((directory / "plan.json").read_bytes())

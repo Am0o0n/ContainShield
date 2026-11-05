@@ -1,0 +1,55 @@
+{
+  "version": "interactive-extension-review-v2",
+  "status": "DRAFT_NOT_APPROVED",
+  "source_tree_sha256": "bac7a7c260e924c2ad2f0fbd46fe9590895731218b6096be2185f76c26d6c193",
+  "extension_config_sha256": "228e54bfa523df9faebaf1506cff14ed6698265a011310fc46c0becdda3b7c4a",
+  "prior_outcome_exposure": "",
+  "reviewers": [
+    {
+      "name": "",
+      "date": "",
+      "initials": "",
+      "decisions": {
+        "action_backend_and_model_identity": "",
+        "advisor_non_authority_and_public_information_scope": "",
+        "C3_execution_and_failure_behavior": "",
+        "agreement_classes_and_metric_denominators": "",
+        "raw_event_and_failure_retention": "",
+        "exploratory_status_and_primary_study_separation": "",
+        "configuration_prompt_schema_and_provenance": ""
+      },
+      "rationale": {
+        "action_backend_and_model_identity": "",
+        "advisor_non_authority_and_public_information_scope": "",
+        "C3_execution_and_failure_behavior": "",
+        "agreement_classes_and_metric_denominators": "",
+        "raw_event_and_failure_retention": "",
+        "exploratory_status_and_primary_study_separation": "",
+        "configuration_prompt_schema_and_provenance": ""
+      }
+    },
+    {
+      "name": "",
+      "date": "",
+      "initials": "",
+      "decisions": {
+        "action_backend_and_model_identity": "",
+        "advisor_non_authority_and_public_information_scope": "",
+        "C3_execution_and_failure_behavior": "",
+        "agreement_classes_and_metric_denominators": "",
+        "raw_event_and_failure_retention": "",
+        "exploratory_status_and_primary_study_separation": "",
+        "configuration_prompt_schema_and_provenance": ""
+      },
+      "rationale": {
+        "action_backend_and_model_identity": "",
+        "advisor_non_authority_and_public_information_scope": "",
+        "C3_execution_and_failure_behavior": "",
+        "agreement_classes_and_metric_denominators": "",
+        "raw_event_and_failure_retention": "",
+        "exploratory_status_and_primary_study_separation": "",
+        "configuration_prompt_schema_and_provenance": ""
+      }
+    }
+  ]
+}

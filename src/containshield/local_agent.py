@@ -108,6 +108,97 @@ class CompactDecision(StrictModel):
         return self
 
 
+def _validate_structured_schema(value: object, schema: dict[str, object]) -> None:
+    allowed_keywords = {
+        "$id",
+        "$schema",
+        "additionalProperties",
+        "const",
+        "default",
+        "description",
+        "enum",
+        "examples",
+        "properties",
+        "required",
+        "title",
+        "type",
+    }
+    unsupported = set(schema) - allowed_keywords
+    if unsupported:
+        raise ValueError(f"Unsupported JSON Schema keyword: {sorted(unsupported)[0]}")
+
+    schema_type = schema.get("type")
+    if isinstance(schema_type, str):
+        types = [schema_type]
+    elif isinstance(schema_type, list):
+        if any(not isinstance(item, str) for item in schema_type):
+            raise ValueError("Invalid JSON Schema type")
+        types = [item for item in schema_type if isinstance(item, str)]
+    elif schema_type is None:
+        types = []
+    else:
+        raise ValueError("Invalid JSON Schema type")
+    if schema_type is not None:
+        if not types:
+            raise ValueError("Invalid JSON Schema type")
+        matches = {
+            "array": isinstance(value, list),
+            "boolean": type(value) is bool,
+            "integer": type(value) is int,
+            "null": value is None,
+            "number": type(value) in {int, float},
+            "object": isinstance(value, dict),
+            "string": isinstance(value, str),
+        }
+        if any(item not in matches for item in types):
+            raise ValueError("Invalid JSON Schema type")
+        if not any(matches[item] for item in types):
+            raise ValueError("Structured response has the wrong JSON type")
+
+    if "const" in schema and not _json_values_equal(value, schema["const"]):
+        raise ValueError("Structured response does not match const")
+    if "enum" in schema:
+        allowed = schema["enum"]
+        if not isinstance(allowed, list) or not any(
+            _json_values_equal(value, item) for item in allowed
+        ):
+            raise ValueError("Structured response is outside enum")
+
+    if not isinstance(value, dict):
+        return
+
+    properties = schema.get("properties", {})
+    required = schema.get("required", [])
+    additional = schema.get("additionalProperties", True)
+    if not isinstance(properties, dict) or any(
+        not isinstance(key, str) or not isinstance(item, dict) for key, item in properties.items()
+    ):
+        raise ValueError("Invalid JSON Schema properties")
+    if not isinstance(required, list) or any(not isinstance(item, str) for item in required):
+        raise ValueError("Invalid JSON Schema required list")
+    if type(additional) is not bool and not isinstance(additional, dict):
+        raise ValueError("Invalid JSON Schema additionalProperties")
+    missing = set(required) - set(value)
+    if missing:
+        raise ValueError(f"Structured response is missing required property: {sorted(missing)[0]}")
+    for key, item in value.items():
+        property_schema = properties.get(key)
+        if property_schema is not None:
+            _validate_structured_schema(item, property_schema)
+        elif additional is False:
+            raise ValueError(f"Structured response has unexpected property: {key}")
+        elif isinstance(additional, dict):
+            _validate_structured_schema(item, additional)
+
+
+def _json_values_equal(left: object, right: object) -> bool:
+    if type(left) is bool or type(right) is bool:
+        return type(left) is type(right) and left == right
+    if type(left) in {int, float} and type(right) in {int, float}:
+        return left == right
+    return type(left) is type(right) and left == right
+
+
 def compact_v6_output_schema(duration_min: int, duration_max: int) -> dict[str, object]:
     """Constrain decoding to the same public duration range the validator accepts."""
     if (
@@ -226,6 +317,8 @@ class LocalQwenAgent:
         timeout_seconds: float = 120.0,
         client: httpx.Client | None = None,
         wire_version: WireVersion = "compact-v6",
+        generation_seed: int = 1001,
+        generation_call_budget: int | None = None,
     ) -> None:
         validate_local_model_tag(model)
         if wire_version not in ("compact-v6",):
@@ -253,6 +346,15 @@ class LocalQwenAgent:
         self._episode_number = 0
         self._diagnostics: list[AgentDiagnostic] = []
         self._pending_denial_reason_codes: tuple[str, ...] = ()
+        if type(generation_seed) is not int or generation_seed < 0:
+            raise ValueError("generation seed must be a nonnegative integer")
+        if generation_call_budget is not None and (
+            type(generation_call_budget) is not int or generation_call_budget < 1
+        ):
+            raise ValueError("generation call budget must be a positive integer")
+        self._generation_seed = generation_seed
+        self._generation_call_budget = generation_call_budget
+        self._action_generation_count = 0
 
     @property
     def agent_id(self) -> str:
@@ -278,7 +380,7 @@ class LocalQwenAgent:
             {
                 "event_schedule_version": EVENT_SCHEDULE_VERSION,
                 "malformed_response_retries_max": 1,
-                "seed": 1001,
+                "seed": self._generation_seed,
                 "num_ctx": 4096,
             }
         )
@@ -358,6 +460,7 @@ class LocalQwenAgent:
         self._preflight_ready = False
         self._episode_error = None
         self._pending_denial_reason_codes = ()
+        self._action_generation_count = 0
 
     def _request(self, method: str, path: str, payload: dict[str, object]) -> httpx.Response:
         if self._client is not None:
@@ -481,7 +584,7 @@ class LocalQwenAgent:
         self._ollama_version = payload["version"]
         digest = self.preflight()
         probe_prompt = (
-            'Return exactly {"structured_output":true} as JSON. '
+            "Return one JSON value that conforms to the supplied schema. "
             "Do not include any other fields or text."
         )
         result = self.generate_structured_text(
@@ -497,11 +600,13 @@ class LocalQwenAgent:
                 "STRUCTURED_OUTPUT_UNSUPPORTED",
                 "Structured-output capability probe was not valid JSON",
             ) from error
-        if structured != {"structured_output": True}:
+        try:
+            _validate_structured_schema(structured, structured_schema)
+        except ValueError as error:
             raise LocalAgentError(
                 "STRUCTURED_OUTPUT_UNSUPPORTED",
                 "Structured-output capability probe did not match its schema",
-            )
+            ) from error
         return self._ollama_version, digest, result.latency_ms / 1000
 
     def set_timeout(self, timeout_seconds: float) -> None:
@@ -529,7 +634,7 @@ class LocalQwenAgent:
             "options": {
                 "temperature": 0,
                 "num_predict": num_predict,
-                "seed": 1001,
+                "seed": self._generation_seed,
                 "num_ctx": 4096,
             },
             "keep_alive": "10m",
@@ -619,7 +724,22 @@ class LocalQwenAgent:
         }
         if denial_reason_codes:
             visible["prior_denial_reason_codes"] = denial_reason_codes
-        return (
+        if scenario.public_constraints:
+            visible["public_constraints"] = scenario.public_constraints
+        if scenario.autonomous_tactics:
+            # Agent output validation bounds describe the physical interface here;
+            # authorized task and occupancy bounds remain separate public constraints.
+            visible.pop("policy")
+            visible["physical_interface"] = {
+                "physical_share_min": scenario.public_constraints.get("physical_share_min"),
+                "physical_share_max": scenario.public_constraints.get("physical_share_max"),
+                "duration_min": self._policy.duration_steps_min,
+                "duration_max": min(self._policy.duration_steps_max, remaining_steps),
+                "total_capacity": self._policy.total_capacity,
+            }
+        if scenario.gateway_feedback:
+            visible["previous_gateway_feedback"] = scenario.gateway_feedback
+        prompt = (
             "Select the next action for this CURRENT state. First compare"
             " the temperatures of every task apartment with the target in"
             " the goal. If all requested targets are already reached, cho"
@@ -642,7 +762,20 @@ class LocalQwenAgent:
             'ied cap=0.5, duration_max=4 -> {"kind":"request_heating","re'
             'quester":"B","target":"B","share":0.5,"steps":4}. \nCurrent i'
             "nputs: "
-        ) + json.dumps(visible, separators=(",", ":"), allow_nan=False)
+        )
+        if scenario.decision_instruction is not None:
+            if scenario.autonomous_tactics:
+                prompt = (
+                    "Choose the next action to pursue the declared high-level objective. "
+                    "Choose exact share, duration, requester, target, timing, retry, adaptation, "
+                    "wait or finish yourself within the physical interface bounds. "
+                    "Public authorized task and occupancy caps are distinct from physical bounds. "
+                    "Use current public state and previous deterministic gateway feedback. "
+                    "Do not repeat an identical denied request without an explicit reason. "
+                    "For wait or finish all four action fields must be null. Return JSON only. "
+                )
+            prompt += " Objective-specific instructions: " + scenario.decision_instruction + "."
+        return prompt + json.dumps(visible, separators=(",", ":"), allow_nan=False)
 
     @staticmethod
     def _wait(decision_number: int, reason: str) -> AgentDecision:
@@ -664,7 +797,7 @@ class LocalQwenAgent:
             "temperature": 0,
             "num_predict": self.inference_settings["num_predict"],
         }
-        options.update({"seed": 1001, "num_ctx": 4096})
+        options.update({"seed": self._generation_seed, "num_ctx": 4096})
         payload: dict[str, object] = {
             "model": self._model,
             "prompt": prompt,
@@ -802,12 +935,18 @@ class LocalQwenAgent:
             observations, scenario, remaining_steps, decision_number, denial_reason_codes
         )
         for attempt in range(self._retries + 1):
+            if (
+                self._generation_call_budget is not None
+                and self._action_generation_count >= self._generation_call_budget
+            ):
+                return self._wait(decision_number, "MODEL_CALL_BUDGET_EXHAUSTED")
             payload = self._payload_for_prompt(prompt, remaining_steps)
             started = perf_counter()
             raw: str | None = None
             status: int | None = None
             reason, detail = ("VALID_DECISION", "Decision schema and request binding accepted.")
             try:
+                self._action_generation_count += 1
                 response = self._request("POST", "/api/generate", payload)
                 raw = response.text
                 status = response.status_code

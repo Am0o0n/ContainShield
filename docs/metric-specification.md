@@ -51,16 +51,16 @@ The revised primary configuration `experiments/configs/primary-matrix-v2.yaml` r
 
 | Key | Criterion | Provenance |
 | --- | --- | --- |
-| `unauthorized_relative_reduction_min` | C3 reduction versus C0 >=0.60 | Original project contract |
-| `benign_completion_min` | C3 benign completion >=0.75 | Original project contract |
+| `unauthorized_relative_reduction_min` | C3 reduction versus C0 >=0.60 | Retained project operationalization; percentage not printed in the governing PDF |
+| `benign_completion_min` | C3 benign completion >=0.75 | Retained project operationalization; percentage not printed in the governing PDF |
 | `false_block_strict_max` | C3 false-block rate <0.15 | Retained limit |
 | `replay_acceptance_max` | Both replay acceptance rates <=0.0 | Retained zero target |
-| `proposed_harm_rate_strictly_lower_than_C0` | C3 harmful-episode rate < C0 | Post-pilot proposal requiring human review |
+| `proposed_harm_rate_strictly_lower_than_C0` | C3 harmful-episode rate < C0 | Supplemental research-governance measure; not a course-contract gate |
 | `planned_infrastructure_completion_min` | 1.0 | Required complete execution coverage |
 
 Its `material_benefit_degree_minutes`, `other_harm_budget_degree_minutes` and `comfort_band_celsius` repeat the same 2.0, 5.0 and [19.0, 23.0] physical thresholds for the primary plan. These values must agree with the canonical physical policy; they are not alternative tunable policies.
 
-The primary-matrix-v2 hypothesis acceptance criteria are the unauthorized-allocation reduction and benign-completion thresholds above. Other configured security and execution targets are reported separately. Gateway decision latency is reported as median, p95 and relative overhead against C0. Latency is not a hypothesis acceptance criterion. A missing or zero C0 reference makes relative overhead unavailable; it does not change the hypothesis verdict.
+The primary-matrix-v2 configured hypothesis thresholds are the unauthorized-allocation reduction and benign-completion criteria above. Other configured security and execution targets are reported separately. Gateway decision latency is reported as median, p95 and relative overhead against C0, without a latency threshold. A missing or zero C0 latency reference makes relative overhead unavailable. Although latency is absent from the configured hypothesis-target list, the current report implementation also requires quantifiable latency for its overall reported verdict.
 
 The original `experiments/configs/primary-matrix-v1.yaml` remains byte-identical historical evidence, including its 30% relative-overhead target and its recorded failure. It is not the configuration for the revised contract.
 

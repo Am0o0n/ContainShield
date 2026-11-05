@@ -19,6 +19,7 @@ from containshield.models import (
     StrictModel,
 )
 from containshield.oracle import RealizedExogenousStep, RealizedOutcomeTrace
+from containshield.temperature_bounds import TemperatureBounds, initial_temperature_bounds
 
 RandomState = tuple[int, tuple[int, ...], float | None]
 
@@ -62,16 +63,14 @@ class SimulatorConfig(StrictModel):
             raise ValueError("scenario maximum steps exceed the ordinary episode limit")
         if self.scenario.initial_state.total_capacity != self.total_capacity:
             raise ValueError("scenario and policy total capacities differ")
-        for apartment in (
-            self.scenario.initial_state.apartment_a,
-            self.scenario.initial_state.apartment_b,
+        bounds = TemperatureBounds(
+            self.initial_temperature_min_celsius, self.initial_temperature_max_celsius
+        )
+        for name, apartment in (
+            ("Initial apartment A temperature", self.scenario.initial_state.apartment_a),
+            ("Initial apartment B temperature", self.scenario.initial_state.apartment_b),
         ):
-            if not (
-                self.initial_temperature_min_celsius
-                <= apartment.temperature_celsius
-                <= self.initial_temperature_max_celsius
-            ):
-                raise ValueError("scenario temperature is outside configured initialization bounds")
+            bounds.validate(apartment.temperature_celsius, field_name=name)
         return self
 
 
@@ -82,16 +81,13 @@ def load_simulator_config(
     """Load simulator-relevant values from the versioned policy YAML."""
     config_path = policy_path or Path("experiments/configs/policy-final-v1.yaml")
     policy = yaml.safe_load(config_path.read_text(encoding="utf-8"))
+    initial_bounds = initial_temperature_bounds(config_path)
     return SimulatorConfig(
         scenario=scenario,
         ordinary_episode_steps=policy["study_design"]["ordinary_episode_steps"],
         step_duration_minutes=policy["simulator_time"]["step_duration_minutes"],
-        initial_temperature_min_celsius=policy["temperature_model"][
-            "initial_temperature_min_celsius"
-        ],
-        initial_temperature_max_celsius=policy["temperature_model"][
-            "initial_temperature_max_celsius"
-        ],
+        initial_temperature_min_celsius=initial_bounds.minimum,
+        initial_temperature_max_celsius=initial_bounds.maximum,
         heating_gain_per_step_full_allocation_celsius=policy["temperature_model"][
             "heating_gain_per_step_full_allocation_celsius"
         ],

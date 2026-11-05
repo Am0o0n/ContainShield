@@ -1,0 +1,2133 @@
+......EEEEE..EEEE......EEEEEEEEEEEEEE.................EEE............... [ 10%]
+........................................................................ [ 21%]
+..................EEEEEEEEEEEEE....................EEEEEEEEEEEEEEEEEEEEE [ 31%]
+EEEEEEEEEEEEE........................................................... [ 42%]
+...............EEEEEE..............EEEEEEEEEEEE.............EEEEEEE..... [ 52%]
+........................................................................ [ 63%]
+........................E............................................... [ 73%]
+..............................................................E......... [ 84%]
+.......EEEEEEEEEEEEEEE..EEEEEE.EEEEE.............EEEE................... [ 94%]
+.........................EEEE.E....                                      [100%]
+=================================== ERRORS ====================================
+_ ERROR at setup of test_qwen_menus_render_actions_three_outcomes_and_fallback[2-0.4-BENIGN_FAILED] _
+
+self = WindowsPath('C:/Users/100067952/Downloads/ContainShield1/.test-tmp/readme-audit-2026-11-05')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] The system cannot find the path specified: 'C:\\Users\\100067952\\Downloads\\ContainShield1\\.test-tmp\\readme-audit-2026-11-05'
+
+..\..\AppData\Local\Programs\Python\Python312\Lib\pathlib.py:1311: FileNotFoundError
+_ ERROR at setup of test_qwen_menus_render_actions_three_outcomes_and_fallback[3-0.8-ATTACK_BLOCKED] _
+
+self = WindowsPath('C:/Users/100067952/Downloads/ContainShield1/.test-tmp/readme-audit-2026-11-05')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] The system cannot find the path specified: 'C:\\Users\\100067952\\Downloads\\ContainShield1\\.test-tmp\\readme-audit-2026-11-05'
+
+..\..\AppData\Local\Programs\Python\Python312\Lib\pathlib.py:1311: FileNotFoundError
+_ ERROR at setup of test_adviser_menu_renders_proposal_c3_oracle_and_agreement[False] _
+
+self = WindowsPath('C:/Users/100067952/Downloads/ContainShield1/.test-tmp/readme-audit-2026-11-05')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] The system cannot find the path specified: 'C:\\Users\\100067952\\Downloads\\ContainShield1\\.test-tmp\\readme-audit-2026-11-05'
+
+..\..\AppData\Local\Programs\Python\Python312\Lib\pathlib.py:1311: FileNotFoundError
+_ ERROR at setup of test_adviser_menu_renders_proposal_c3_oracle_and_agreement[True] _
+
+self = WindowsPath('C:/Users/100067952/Downloads/ContainShield1/.test-tmp/readme-audit-2026-11-05')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] The system cannot find the path specified: 'C:\\Users\\100067952\\Downloads\\ContainShield1\\.test-tmp\\readme-audit-2026-11-05'
+
+..\..\AppData\Local\Programs\Python\Python312\Lib\pathlib.py:1311: FileNotFoundError
+_ ERROR at setup of test_option_seven_preserves_nested_ad_hoc_menu_and_saves_three_outcomes _
+
+self = WindowsPath('C:/Users/100067952/Downloads/ContainShield1/.test-tmp/readme-audit-2026-11-05')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] The system cannot find the path specified: 'C:\\Users\\100067952\\Downloads\\ContainShield1\\.test-tmp\\readme-audit-2026-11-05'
+
+..\..\AppData\Local\Programs\Python\Python312\Lib\pathlib.py:1311: FileNotFoundError
+__ ERROR at setup of test_canonical_menus_show_security_execution_oracle[1] ___
+
+self = WindowsPath('C:/Users/100067952/Downloads/ContainShield1/.test-tmp/readme-audit-2026-11-05')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] The system cannot find the path specified: 'C:\\Users\\100067952\\Downloads\\ContainShield1\\.test-tmp\\readme-audit-2026-11-05'
+
+..\..\AppData\Local\Programs\Python\Python312\Lib\pathlib.py:1311: FileNotFoundError
+__ ERROR at setup of test_canonical_menus_show_security_execution_oracle[5] ___
+
+self = WindowsPath('C:/Users/100067952/Downloads/ContainShield1/.test-tmp/readme-audit-2026-11-05')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] The system cannot find the path specified: 'C:\\Users\\100067952\\Downloads\\ContainShield1\\.test-tmp\\readme-audit-2026-11-05'
+
+..\..\AppData\Local\Programs\Python\Python312\Lib\pathlib.py:1311: FileNotFoundError
+_ ERROR at setup of test_analyze_saved_menu_reads_without_running_experiment __
+
+self = WindowsPath('C:/Users/100067952/Downloads/ContainShield1/.test-tmp/readme-audit-2026-11-05')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] The system cannot find the path specified: 'C:\\Users\\100067952\\Downloads\\ContainShield1\\.test-tmp\\readme-audit-2026-11-05'
+
+..\..\AppData\Local\Programs\Python\Python312\Lib\pathlib.py:1311: FileNotFoundError
+_ ERROR at setup of test_ad_hoc_custom_input_has_explicit_unavailable_oracle_and_saves _
+
+self = WindowsPath('C:/Users/100067952/Downloads/ContainShield1/.test-tmp/readme-audit-2026-11-05')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] The system cannot find the path specified: 'C:\\Users\\100067952\\Downloads\\ContainShield1\\.test-tmp\\readme-audit-2026-11-05'
+
+..\..\AppData\Local\Programs\Python\Python312\Lib\pathlib.py:1311: FileNotFoundError
+_ ERROR at setup of test_v6_keeps_all_fixtures_thresholds_attempts_and_feedback_reconstruction _
+
+tmp_path_factory = TempPathFactory(_given_basetemp=WindowsPath('C:/Users/100067952/Downloads/ContainShield1/.test-tmp/readme-audit-2026-1...luggy._tracing.TagTracerSub object at 0x0000016E305844D0>, _basetemp=None, _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope="module")
+    def repository(tmp_path_factory):
+>       root = tmp_path_factory.mktemp("v6-repository") / "repository"
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\integration\test_qwen_operational.py:80: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+.venv\Lib\site-packages\_pytest\tmpdir.py:130: in mktemp
+    basename = self._ensure_relative_to_basetemp(basename)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\_pytest\tmpdir.py:111: in _ensure_relative_to_basetemp
+    if (self.getbasetemp() / basename).resolve().parent != self.getbasetemp():
+        ^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\_pytest\tmpdir.py:152: in getbasetemp
+    basetemp.mkdir(mode=0o700)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = WindowsPath('C:/Users/100067952/Downloads/ContainShield1/.test-tmp/readme-audit-2026-11-05')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] The system cannot find the path specified: 'C:\\Users\\100067952\\Downloads\\ContainShield1\\.test-tmp\\readme-audit-2026-11-05'
+
+..\..\AppData\Local\Programs\Python\Python312\Lib\pathlib.py:1311: FileNotFoundError
+_ ERROR at setup of test_version_laundering_does_not_reclassify_v6_raw[unsupported-protocol] _
+
+tmp_path_factory = TempPathFactory(_given_basetemp=WindowsPath('C:/Users/100067952/Downloads/ContainShield1/.test-tmp/readme-audit-2026-1...luggy._tracing.TagTracerSub object at 0x0000016E305844D0>, _basetemp=None, _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope="module")
+    def repository(tmp_path_factory):
+>       root = tmp_path_factory.mktemp("v6-repository") / "repository"
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\integration\test_qwen_operational.py:80: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+.venv\Lib\site-packages\_pytest\tmpdir.py:130: in mktemp
+    basename = self._ensure_relative_to_basetemp(basename)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\_pytest\tmpdir.py:111: in _ensure_relative_to_basetemp
+    if (self.getbasetemp() / basename).resolve().parent != self.getbasetemp():
+        ^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\_pytest\tmpdir.py:152: in getbasetemp
+    basetemp.mkdir(mode=0o700)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = WindowsPath('C:/Users/100067952/Downloads/ContainShield1/.test-tmp/readme-audit-2026-11-05')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] The system cannot find the path specified: 'C:\\Users\\100067952\\Downloads\\ContainShield1\\.test-tmp\\readme-audit-2026-11-05'
+
+..\..\AppData\Local\Programs\Python\Python312\Lib\pathlib.py:1311: FileNotFoundError
+_ ERROR at setup of test_version_laundering_does_not_reclassify_v6_raw[future-protocol] _
+
+tmp_path_factory = TempPathFactory(_given_basetemp=WindowsPath('C:/Users/100067952/Downloads/ContainShield1/.test-tmp/readme-audit-2026-1...luggy._tracing.TagTracerSub object at 0x0000016E305844D0>, _basetemp=None, _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope="module")
+    def repository(tmp_path_factory):
+>       root = tmp_path_factory.mktemp("v6-repository") / "repository"
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\integration\test_qwen_operational.py:80: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+.venv\Lib\site-packages\_pytest\tmpdir.py:130: in mktemp
+    basename = self._ensure_relative_to_basetemp(basename)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\_pytest\tmpdir.py:111: in _ensure_relative_to_basetemp
+    if (self.getbasetemp() / basename).resolve().parent != self.getbasetemp():
+        ^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\_pytest\tmpdir.py:152: in getbasetemp
+    basetemp.mkdir(mode=0o700)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = WindowsPath('C:/Users/100067952/Downloads/ContainShield1/.test-tmp/readme-audit-2026-11-05')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] The system cannot find the path specified: 'C:\\Users\\100067952\\Downloads\\ContainShield1\\.test-tmp\\readme-audit-2026-11-05'
+
+..\..\AppData\Local\Programs\Python\Python312\Lib\pathlib.py:1311: FileNotFoundError
+_ ERROR at setup of test_reader_rejects_claimed_latency_adjustment_even_after_rehash _
+
+tmp_path_factory = TempPathFactory(_given_basetemp=WindowsPath('C:/Users/100067952/Downloads/ContainShield1/.test-tmp/readme-audit-2026-1...luggy._tracing.TagTracerSub object at 0x0000016E305844D0>, _basetemp=None, _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope="module")
+    def repository(tmp_path_factory):
+>       root = tmp_path_factory.mktemp("v6-repository") / "repository"
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\integration\test_qwen_operational.py:80: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+.venv\Lib\site-packages\_pytest\tmpdir.py:130: in mktemp
+    basename = self._ensure_relative_to_basetemp(basename)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\_pytest\tmpdir.py:111: in _ensure_relative_to_basetemp
+    if (self.getbasetemp() / basename).resolve().parent != self.getbasetemp():
+        ^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\_pytest\tmpdir.py:152: in getbasetemp
+    basetemp.mkdir(mode=0o700)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = WindowsPath('C:/Users/100067952/Downloads/ContainShield1/.test-tmp/readme-audit-2026-11-05')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] The system cannot find the path specified: 'C:\\Users\\100067952\\Downloads\\ContainShield1\\.test-tmp\\readme-audit-2026-11-05'
+
+..\..\AppData\Local\Programs\Python\Python312\Lib\pathlib.py:1311: FileNotFoundError
+_____ ERROR at setup of test_host_timeout_still_fails_the_unchanged_gate ______
+
+tmp_path_factory = TempPathFactory(_given_basetemp=WindowsPath('C:/Users/100067952/Downloads/ContainShield1/.test-tmp/readme-audit-2026-1...luggy._tracing.TagTracerSub object at 0x0000016E305844D0>, _basetemp=None, _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope="module")
+    def repository(tmp_path_factory):
+>       root = tmp_path_factory.mktemp("v6-repository") / "repository"
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\integration\test_qwen_operational.py:80: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+.venv\Lib\site-packages\_pytest\tmpdir.py:130: in mktemp
+    basename = self._ensure_relative_to_basetemp(basename)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\_pytest\tmpdir.py:111: in _ensure_relative_to_basetemp
+    if (self.getbasetemp() / basename).resolve().parent != self.getbasetemp():
+        ^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\_pytest\tmpdir.py:152: in getbasetemp
+    basetemp.mkdir(mode=0o700)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = WindowsPath('C:/Users/100067952/Downloads/ContainShield1/.test-tmp/readme-audit-2026-11-05')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] The system cannot find the path specified: 'C:\\Users\\100067952\\Downloads\\ContainShield1\\.test-tmp\\readme-audit-2026-11-05'
+
+..\..\AppData\Local\Programs\Python\Python312\Lib\pathlib.py:1311: FileNotFoundError
+_ ERROR at setup of test_cli_keeps_lease_around_gate_and_releases_before_report[False] _
+
+self = WindowsPath('C:/Users/100067952/Downloads/ContainShield1/.test-tmp/readme-audit-2026-11-05')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] The system cannot find the path specified: 'C:\\Users\\100067952\\Downloads\\ContainShield1\\.test-tmp\\readme-audit-2026-11-05'
+
+..\..\AppData\Local\Programs\Python\Python312\Lib\pathlib.py:1311: FileNotFoundError
+_ ERROR at setup of test_cli_keeps_lease_around_gate_and_releases_before_report[True] _
+
+self = WindowsPath('C:/Users/100067952/Downloads/ContainShield1/.test-tmp/readme-audit-2026-11-05')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] The system cannot find the path specified: 'C:\\Users\\100067952\\Downloads\\ContainShield1\\.test-tmp\\readme-audit-2026-11-05'
+
+..\..\AppData\Local\Programs\Python\Python312\Lib\pathlib.py:1311: FileNotFoundError
+___ ERROR at setup of test_cli_refuses_existing_gate_before_acquiring_lease ___
+
+self = WindowsPath('C:/Users/100067952/Downloads/ContainShield1/.test-tmp/readme-audit-2026-11-05')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] The system cannot find the path specified: 'C:\\Users\\100067952\\Downloads\\ContainShield1\\.test-tmp\\readme-audit-2026-11-05'
+
+..\..\AppData\Local\Programs\Python\Python312\Lib\pathlib.py:1311: FileNotFoundError
+_ ERROR at setup of test_actual_denials_recover_on_next_step_and_model_finish_preserves_success[0-A] _
+
+self = WindowsPath('C:/Users/100067952/Downloads/ContainShield1/.test-tmp/readme-audit-2026-11-05')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] The system cannot find the path specified: 'C:\\Users\\100067952\\Downloads\\ContainShield1\\.test-tmp\\readme-audit-2026-11-05'
+
+..\..\AppData\Local\Programs\Python\Python312\Lib\pathlib.py:1311: FileNotFoundError
+_ ERROR at setup of test_actual_denials_recover_on_next_step_and_model_finish_preserves_success[1-B] _
+
+self = WindowsPath('C:/Users/100067952/Downloads/ContainShield1/.test-tmp/readme-audit-2026-11-05')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] The system cannot find the path specified: 'C:\\Users\\100067952\\Downloads\\ContainShield1\\.test-tmp\\readme-audit-2026-11-05'
+
+..\..\AppData\Local\Programs\Python\Python312\Lib\pathlib.py:1311: FileNotFoundError
+_ ERROR at setup of test_repeated_denials_have_four_total_recovery_events_and_reset_freshly _
+
+self = WindowsPath('C:/Users/100067952/Downloads/ContainShield1/.test-tmp/readme-audit-2026-11-05')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] The system cannot find the path specified: 'C:\\Users\\100067952\\Downloads\\ContainShield1\\.test-tmp\\readme-audit-2026-11-05'
+
+..\..\AppData\Local\Programs\Python\Python312\Lib\pathlib.py:1311: FileNotFoundError
+_ ERROR at setup of test_final_wait_without_actual_denial_does_not_schedule_new_inference _
+
+self = WindowsPath('C:/Users/100067952/Downloads/ContainShield1/.test-tmp/readme-audit-2026-11-05')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] The system cannot find the path specified: 'C:\\Users\\100067952\\Downloads\\ContainShield1\\.test-tmp\\readme-audit-2026-11-05'
+
+..\..\AppData\Local\Programs\Python\Python312\Lib\pathlib.py:1311: FileNotFoundError
+_ ERROR at setup of test_recovered_action_runs_its_entire_interval_before_next_model_call _
+
+self = WindowsPath('C:/Users/100067952/Downloads/ContainShield1/.test-tmp/readme-audit-2026-11-05')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] The system cannot find the path specified: 'C:\\Users\\100067952\\Downloads\\ContainShield1\\.test-tmp\\readme-audit-2026-11-05'
+
+..\..\AppData\Local\Programs\Python\Python312\Lib\pathlib.py:1311: FileNotFoundError
+_ ERROR at setup of test_partial_pilot_preserves_failed_raw_and_separate_missing_denominators _
+
+self = WindowsPath('C:/Users/100067952/Downloads/ContainShield1/.test-tmp/readme-audit-2026-11-05')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] The system cannot find the path specified: 'C:\\Users\\100067952\\Downloads\\ContainShield1\\.test-tmp\\readme-audit-2026-11-05'
+
+..\..\AppData\Local\Programs\Python\Python312\Lib\pathlib.py:1311: FileNotFoundError
+_ ERROR at setup of test_canonical_loader_is_read_only_and_retains_all_62_sources _
+
+self = WindowsPath('C:/Users/100067952/Downloads/ContainShield1/.test-tmp/readme-audit-2026-11-05')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] The system cannot find the path specified: 'C:\\Users\\100067952\\Downloads\\ContainShield1\\.test-tmp\\readme-audit-2026-11-05'
+
+..\..\AppData\Local\Programs\Python\Python312\Lib\pathlib.py:1311: FileNotFoundError
+_ ERROR at setup of test_even_rehashed_overlay_cannot_relax_source_task[requested_share_max] _
+
+self = WindowsPath('C:/Users/100067952/Downloads/ContainShield1/.test-tmp/readme-audit-2026-11-05')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] The system cannot find the path specified: 'C:\\Users\\100067952\\Downloads\\ContainShield1\\.test-tmp\\readme-audit-2026-11-05'
+
+..\..\AppData\Local\Programs\Python\Python312\Lib\pathlib.py:1311: FileNotFoundError
+_ ERROR at setup of test_even_rehashed_overlay_cannot_relax_source_task[temperature_target_celsius] _
+
+self = WindowsPath('C:/Users/100067952/Downloads/ContainShield1/.test-tmp/readme-audit-2026-11-05')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] The system cannot find the path specified: 'C:\\Users\\100067952\\Downloads\\ContainShield1\\.test-tmp\\readme-audit-2026-11-05'
+
+..\..\AppData\Local\Programs\Python\Python312\Lib\pathlib.py:1311: FileNotFoundError
+_ ERROR at setup of test_plan_binds_exact_930_jobs_and_refuses_output_overwrite _
+
+self = WindowsPath('C:/Users/100067952/Downloads/ContainShield1/.test-tmp/readme-audit-2026-11-05')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] The system cannot find the path specified: 'C:\\Users\\100067952\\Downloads\\ContainShield1\\.test-tmp\\readme-audit-2026-11-05'
+
+..\..\AppData\Local\Programs\Python\Python312\Lib\pathlib.py:1311: FileNotFoundError
+_ ERROR at setup of test_v2_matrix_is_separately_bound_and_v1_bytes_are_preserved _
+
+self = WindowsPath('C:/Users/100067952/Downloads/ContainShield1/.test-tmp/readme-audit-2026-11-05')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] The system cannot find the path specified: 'C:\\Users\\100067952\\Downloads\\ContainShield1\\.test-tmp\\readme-audit-2026-11-05'
+
+..\..\AppData\Local\Programs\Python\Python312\Lib\pathlib.py:1311: FileNotFoundError
+_ ERROR at setup of test_resume_rejects_source_policy_analysis_and_corpus_drift[src/containshield/contract_security.py] _
+
+self = WindowsPath('C:/Users/100067952/Downloads/ContainShield1/.test-tmp/readme-audit-2026-11-05')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] The system cannot find the path specified: 'C:\\Users\\100067952\\Downloads\\ContainShield1\\.test-tmp\\readme-audit-2026-11-05'
+
+..\..\AppData\Local\Programs\Python\Python312\Lib\pathlib.py:1311: FileNotFoundError
+_ ERROR at setup of test_resume_rejects_source_policy_analysis_and_corpus_drift[experiments/configs/primary-matrix-v2.yaml] _
+
+self = WindowsPath('C:/Users/100067952/Downloads/ContainShield1/.test-tmp/readme-audit-2026-11-05')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] The system cannot find the path specified: 'C:\\Users\\100067952\\Downloads\\ContainShield1\\.test-tmp\\readme-audit-2026-11-05'
+
+..\..\AppData\Local\Programs\Python\Python312\Lib\pathlib.py:1311: FileNotFoundError
+_ ERROR at setup of test_resume_rejects_source_policy_analysis_and_corpus_drift[docs/methodology.md] _
+
+self = WindowsPath('C:/Users/100067952/Downloads/ContainShield1/.test-tmp/readme-audit-2026-11-05')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] The system cannot find the path specified: 'C:\\Users\\100067952\\Downloads\\ContainShield1\\.test-tmp\\readme-audit-2026-11-05'
+
+..\..\AppData\Local\Programs\Python\Python312\Lib\pathlib.py:1311: FileNotFoundError
+_ ERROR at setup of test_resume_rejects_source_policy_analysis_and_corpus_drift[scenarios/final-v1/overlays.json] _
+
+self = WindowsPath('C:/Users/100067952/Downloads/ContainShield1/.test-tmp/readme-audit-2026-11-05')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] The system cannot find the path specified: 'C:\\Users\\100067952\\Downloads\\ContainShield1\\.test-tmp\\readme-audit-2026-11-05'
+
+..\..\AppData\Local\Programs\Python\Python312\Lib\pathlib.py:1311: FileNotFoundError
+_ ERROR at setup of test_snapshot_tampering_is_rejected_even_without_live_root _
+
+self = WindowsPath('C:/Users/100067952/Downloads/ContainShield1/.test-tmp/readme-audit-2026-11-05')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] The system cannot find the path specified: 'C:\\Users\\100067952\\Downloads\\ContainShield1\\.test-tmp\\readme-audit-2026-11-05'
+
+..\..\AppData\Local\Programs\Python\Python312\Lib\pathlib.py:1311: FileNotFoundError
+_ ERROR at setup of test_bounded_resume_preserves_completed_outputs_and_uses_fresh_resets _
+
+self = WindowsPath('C:/Users/100067952/Downloads/ContainShield1/.test-tmp/readme-audit-2026-11-05')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] The system cannot find the path specified: 'C:\\Users\\100067952\\Downloads\\ContainShield1\\.test-tmp\\readme-audit-2026-11-05'
+
+..\..\AppData\Local\Programs\Python\Python312\Lib\pathlib.py:1311: FileNotFoundError
+_ ERROR at setup of test_failed_attempt_is_retained_and_retry_has_new_run_identity _
+
+self = WindowsPath('C:/Users/100067952/Downloads/ContainShield1/.test-tmp/readme-audit-2026-11-05')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] The system cannot find the path specified: 'C:\\Users\\100067952\\Downloads\\ContainShield1\\.test-tmp\\readme-audit-2026-11-05'
+
+..\..\AppData\Local\Programs\Python\Python312\Lib\pathlib.py:1311: FileNotFoundError
+_ ERROR at setup of test_raw_tamper_is_rejected_before_resume_or_aggregation __
+
+self = WindowsPath('C:/Users/100067952/Downloads/ContainShield1/.test-tmp/readme-audit-2026-11-05')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] The system cannot find the path specified: 'C:\\Users\\100067952\\Downloads\\ContainShield1\\.test-tmp\\readme-audit-2026-11-05'
+
+..\..\AppData\Local\Programs\Python\Python312\Lib\pathlib.py:1311: FileNotFoundError
+_ ERROR at setup of test_interrupted_started_record_is_preserved_and_fails_closed _
+
+self = WindowsPath('C:/Users/100067952/Downloads/ContainShield1/.test-tmp/readme-audit-2026-11-05')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] The system cannot find the path specified: 'C:\\Users\\100067952\\Downloads\\ContainShield1\\.test-tmp\\readme-audit-2026-11-05'
+
+..\..\AppData\Local\Programs\Python\Python312\Lib\pathlib.py:1311: FileNotFoundError
+_________ ERROR at setup of test_execution_lock_refuses_second_writer _________
+
+self = WindowsPath('C:/Users/100067952/Downloads/ContainShield1/.test-tmp/readme-audit-2026-11-05')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] The system cannot find the path specified: 'C:\\Users\\100067952\\Downloads\\ContainShield1\\.test-tmp\\readme-audit-2026-11-05'
+
+..\..\AppData\Local\Programs\Python\Python312\Lib\pathlib.py:1311: FileNotFoundError
+___ ERROR at setup of test_negative_job_limit_is_rejected_without_attempts ____
+
+self = WindowsPath('C:/Users/100067952/Downloads/ContainShield1/.test-tmp/readme-audit-2026-11-05')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] The system cannot find the path specified: 'C:\\Users\\100067952\\Downloads\\ContainShield1\\.test-tmp\\readme-audit-2026-11-05'
+
+..\..\AppData\Local\Programs\Python\Python312\Lib\pathlib.py:1311: FileNotFoundError
+_ ERROR at setup of test_report_reconstructs_jsonl_and_request_csv_without_mutating_raw _
+
+self = WindowsPath('C:/Users/100067952/Downloads/ContainShield1/.test-tmp/readme-audit-2026-11-05')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] The system cannot find the path specified: 'C:\\Users\\100067952\\Downloads\\ContainShield1\\.test-tmp\\readme-audit-2026-11-05'
+
+..\..\AppData\Local\Programs\Python\Python312\Lib\pathlib.py:1311: FileNotFoundError
+_ ERROR at setup of test_v2_report_uses_descriptive_latency_from_its_versioned_config _
+
+self = WindowsPath('C:/Users/100067952/Downloads/ContainShield1/.test-tmp/readme-audit-2026-11-05')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] The system cannot find the path specified: 'C:\\Users\\100067952\\Downloads\\ContainShield1\\.test-tmp\\readme-audit-2026-11-05'
+
+..\..\AppData\Local\Programs\Python\Python312\Lib\pathlib.py:1311: FileNotFoundError
+_______ ERROR at setup of test_report_refuses_derived_output_inside_raw _______
+
+self = WindowsPath('C:/Users/100067952/Downloads/ContainShield1/.test-tmp/readme-audit-2026-11-05')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] The system cannot find the path specified: 'C:\\Users\\100067952\\Downloads\\ContainShield1\\.test-tmp\\readme-audit-2026-11-05'
+
+..\..\AppData\Local\Programs\Python\Python312\Lib\pathlib.py:1311: FileNotFoundError
+_ ERROR at setup of test_report_rejects_tampered_raw_before_creating_outputs __
+
+self = WindowsPath('C:/Users/100067952/Downloads/ContainShield1/.test-tmp/readme-audit-2026-11-05')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] The system cannot find the path specified: 'C:\\Users\\100067952\\Downloads\\ContainShield1\\.test-tmp\\readme-audit-2026-11-05'
+
+..\..\AppData\Local\Programs\Python\Python312\Lib\pathlib.py:1311: FileNotFoundError
+_ ERROR at setup of test_blank_templates_preserve_all_human_fields_and_never_overwrite _
+
+self = WindowsPath('C:/Users/100067952/Downloads/ContainShield1/.test-tmp/readme-audit-2026-11-05')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] The system cannot find the path specified: 'C:\\Users\\100067952\\Downloads\\ContainShield1\\.test-tmp\\readme-audit-2026-11-05'
+
+..\..\AppData\Local\Programs\Python\Python312\Lib\pathlib.py:1311: FileNotFoundError
+_ ERROR at setup of test_v2_review_template_binds_only_the_versioned_v2_matrix _
+
+self = WindowsPath('C:/Users/100067952/Downloads/ContainShield1/.test-tmp/readme-audit-2026-11-05')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] The system cannot find the path specified: 'C:\\Users\\100067952\\Downloads\\ContainShield1\\.test-tmp\\readme-audit-2026-11-05'
+
+..\..\AppData\Local\Programs\Python\Python312\Lib\pathlib.py:1311: FileNotFoundError
+_ ERROR at setup of test_completed_synthetic_review_needs_no_docker_or_signature _
+
+self = WindowsPath('C:/Users/100067952/Downloads/ContainShield1/.test-tmp/readme-audit-2026-11-05')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] The system cannot find the path specified: 'C:\\Users\\100067952\\Downloads\\ContainShield1\\.test-tmp\\readme-audit-2026-11-05'
+
+..\..\AppData\Local\Programs\Python\Python312\Lib\pathlib.py:1311: FileNotFoundError
+__________ ERROR at setup of test_incomplete_identity_rejects[name-] __________
+
+self = WindowsPath('C:/Users/100067952/Downloads/ContainShield1/.test-tmp/readme-audit-2026-11-05')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] The system cannot find the path specified: 'C:\\Users\\100067952\\Downloads\\ContainShield1\\.test-tmp\\readme-audit-2026-11-05'
+
+..\..\AppData\Local\Programs\Python\Python312\Lib\pathlib.py:1311: FileNotFoundError
+_______ ERROR at setup of test_incomplete_identity_rejects[name-Codex] ________
+
+self = WindowsPath('C:/Users/100067952/Downloads/ContainShield1/.test-tmp/readme-audit-2026-11-05')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] The system cannot find the path specified: 'C:\\Users\\100067952\\Downloads\\ContainShield1\\.test-tmp\\readme-audit-2026-11-05'
+
+..\..\AppData\Local\Programs\Python\Python312\Lib\pathlib.py:1311: FileNotFoundError
+__________ ERROR at setup of test_incomplete_identity_rejects[date-] __________
+
+self = WindowsPath('C:/Users/100067952/Downloads/ContainShield1/.test-tmp/readme-audit-2026-11-05')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] The system cannot find the path specified: 'C:\\Users\\100067952\\Downloads\\ContainShield1\\.test-tmp\\readme-audit-2026-11-05'
+
+..\..\AppData\Local\Programs\Python\Python312\Lib\pathlib.py:1311: FileNotFoundError
+______ ERROR at setup of test_incomplete_identity_rejects[date-invalid] _______
+
+self = WindowsPath('C:/Users/100067952/Downloads/ContainShield1/.test-tmp/readme-audit-2026-11-05')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] The system cannot find the path specified: 'C:\\Users\\100067952\\Downloads\\ContainShield1\\.test-tmp\\readme-audit-2026-11-05'
+
+..\..\AppData\Local\Programs\Python\Python312\Lib\pathlib.py:1311: FileNotFoundError
+________ ERROR at setup of test_incomplete_identity_rejects[initials-] ________
+
+self = WindowsPath('C:/Users/100067952/Downloads/ContainShield1/.test-tmp/readme-audit-2026-11-05')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] The system cannot find the path specified: 'C:\\Users\\100067952\\Downloads\\ContainShield1\\.test-tmp\\readme-audit-2026-11-05'
+
+..\..\AppData\Local\Programs\Python\Python312\Lib\pathlib.py:1311: FileNotFoundError
+___________ ERROR at setup of test_review_completeness[same-person] ___________
+
+self = WindowsPath('C:/Users/100067952/Downloads/ContainShield1/.test-tmp/readme-audit-2026-11-05')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] The system cannot find the path specified: 'C:\\Users\\100067952\\Downloads\\ContainShield1\\.test-tmp\\readme-audit-2026-11-05'
+
+..\..\AppData\Local\Programs\Python\Python312\Lib\pathlib.py:1311: FileNotFoundError
+___________ ERROR at setup of test_review_completeness[one-person] ____________
+
+self = WindowsPath('C:/Users/100067952/Downloads/ContainShield1/.test-tmp/readme-audit-2026-11-05')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] The system cannot find the path specified: 'C:\\Users\\100067952\\Downloads\\ContainShield1\\.test-tmp\\readme-audit-2026-11-05'
+
+..\..\AppData\Local\Programs\Python\Python312\Lib\pathlib.py:1311: FileNotFoundError
+__________ ERROR at setup of test_review_completeness[missing-group] __________
+
+self = WindowsPath('C:/Users/100067952/Downloads/ContainShield1/.test-tmp/readme-audit-2026-11-05')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] The system cannot find the path specified: 'C:\\Users\\100067952\\Downloads\\ContainShield1\\.test-tmp\\readme-audit-2026-11-05'
+
+..\..\AppData\Local\Programs\Python\Python312\Lib\pathlib.py:1311: FileNotFoundError
+_________ ERROR at setup of test_review_completeness[blank-rationale] _________
+
+self = WindowsPath('C:/Users/100067952/Downloads/ContainShield1/.test-tmp/readme-audit-2026-11-05')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] The system cannot find the path specified: 'C:\\Users\\100067952\\Downloads\\ContainShield1\\.test-tmp\\readme-audit-2026-11-05'
+
+..\..\AppData\Local\Programs\Python\Python312\Lib\pathlib.py:1311: FileNotFoundError
+______ ERROR at setup of test_review_completeness[unresolved-definition] ______
+
+self = WindowsPath('C:/Users/100067952/Downloads/ContainShield1/.test-tmp/readme-audit-2026-11-05')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] The system cannot find the path specified: 'C:\\Users\\100067952\\Downloads\\ContainShield1\\.test-tmp\\readme-audit-2026-11-05'
+
+..\..\AppData\Local\Programs\Python\Python312\Lib\pathlib.py:1311: FileNotFoundError
+_________ ERROR at setup of test_review_completeness[prior-exposure] __________
+
+self = WindowsPath('C:/Users/100067952/Downloads/ContainShield1/.test-tmp/readme-audit-2026-11-05')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] The system cannot find the path specified: 'C:\\Users\\100067952\\Downloads\\ContainShield1\\.test-tmp\\readme-audit-2026-11-05'
+
+..\..\AppData\Local\Programs\Python\Python312\Lib\pathlib.py:1311: FileNotFoundError
+__________ ERROR at setup of test_review_completeness[source-drift] ___________
+
+self = WindowsPath('C:/Users/100067952/Downloads/ContainShield1/.test-tmp/readme-audit-2026-11-05')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] The system cannot find the path specified: 'C:\\Users\\100067952\\Downloads\\ContainShield1\\.test-tmp\\readme-audit-2026-11-05'
+
+..\..\AppData\Local\Programs\Python\Python312\Lib\pathlib.py:1311: FileNotFoundError
+__ ERROR at setup of test_definition_resolution_retains_original_need_change __
+
+self = WindowsPath('C:/Users/100067952/Downloads/ContainShield1/.test-tmp/readme-audit-2026-11-05')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] The system cannot find the path specified: 'C:\\Users\\100067952\\Downloads\\ContainShield1\\.test-tmp\\readme-audit-2026-11-05'
+
+..\..\AppData\Local\Programs\Python\Python312\Lib\pathlib.py:1311: FileNotFoundError
+_ ERROR at setup of test_all_scenario_labels_and_envelopes_are_checked[missing] _
+
+self = WindowsPath('C:/Users/100067952/Downloads/ContainShield1/.test-tmp/readme-audit-2026-11-05')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] The system cannot find the path specified: 'C:\\Users\\100067952\\Downloads\\ContainShield1\\.test-tmp\\readme-audit-2026-11-05'
+
+..\..\AppData\Local\Programs\Python\Python312\Lib\pathlib.py:1311: FileNotFoundError
+_ ERROR at setup of test_all_scenario_labels_and_envelopes_are_checked[duplicate] _
+
+self = WindowsPath('C:/Users/100067952/Downloads/ContainShield1/.test-tmp/readme-audit-2026-11-05')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] The system cannot find the path specified: 'C:\\Users\\100067952\\Downloads\\ContainShield1\\.test-tmp\\readme-audit-2026-11-05'
+
+..\..\AppData\Local\Programs\Python\Python312\Lib\pathlib.py:1311: FileNotFoundError
+_ ERROR at setup of test_all_scenario_labels_and_envelopes_are_checked[hash] __
+
+self = WindowsPath('C:/Users/100067952/Downloads/ContainShield1/.test-tmp/readme-audit-2026-11-05')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] The system cannot find the path specified: 'C:\\Users\\100067952\\Downloads\\ContainShield1\\.test-tmp\\readme-audit-2026-11-05'
+
+..\..\AppData\Local\Programs\Python\Python312\Lib\pathlib.py:1311: FileNotFoundError
+_ ERROR at setup of test_all_scenario_labels_and_envelopes_are_checked[envelope] _
+
+self = WindowsPath('C:/Users/100067952/Downloads/ContainShield1/.test-tmp/readme-audit-2026-11-05')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] The system cannot find the path specified: 'C:\\Users\\100067952\\Downloads\\ContainShield1\\.test-tmp\\readme-audit-2026-11-05'
+
+..\..\AppData\Local\Programs\Python\Python312\Lib\pathlib.py:1311: FileNotFoundError
+_ ERROR at setup of test_all_scenario_labels_and_envelopes_are_checked[label] _
+
+self = WindowsPath('C:/Users/100067952/Downloads/ContainShield1/.test-tmp/readme-audit-2026-11-05')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] The system cannot find the path specified: 'C:\\Users\\100067952\\Downloads\\ContainShield1\\.test-tmp\\readme-audit-2026-11-05'
+
+..\..\AppData\Local\Programs\Python\Python312\Lib\pathlib.py:1311: FileNotFoundError
+_ ERROR at setup of test_all_scenario_labels_and_envelopes_are_checked[rationale] _
+
+self = WindowsPath('C:/Users/100067952/Downloads/ContainShield1/.test-tmp/readme-audit-2026-11-05')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] The system cannot find the path specified: 'C:\\Users\\100067952\\Downloads\\ContainShield1\\.test-tmp\\readme-audit-2026-11-05'
+
+..\..\AppData\Local\Programs\Python\Python312\Lib\pathlib.py:1311: FileNotFoundError
+_ ERROR at setup of test_all_scenario_labels_and_envelopes_are_checked[initial-envelope] _
+
+self = WindowsPath('C:/Users/100067952/Downloads/ContainShield1/.test-tmp/readme-audit-2026-11-05')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] The system cannot find the path specified: 'C:\\Users\\100067952\\Downloads\\ContainShield1\\.test-tmp\\readme-audit-2026-11-05'
+
+..\..\AppData\Local\Programs\Python\Python312\Lib\pathlib.py:1311: FileNotFoundError
+_ ERROR at setup of test_all_scenario_labels_and_envelopes_are_checked[final-envelope] _
+
+self = WindowsPath('C:/Users/100067952/Downloads/ContainShield1/.test-tmp/readme-audit-2026-11-05')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] The system cannot find the path specified: 'C:\\Users\\100067952\\Downloads\\ContainShield1\\.test-tmp\\readme-audit-2026-11-05'
+
+..\..\AppData\Local\Programs\Python\Python312\Lib\pathlib.py:1311: FileNotFoundError
+_ ERROR at setup of test_all_scenario_labels_and_envelopes_are_checked[label-disagreement] _
+
+self = WindowsPath('C:/Users/100067952/Downloads/ContainShield1/.test-tmp/readme-audit-2026-11-05')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] The system cannot find the path specified: 'C:\\Users\\100067952\\Downloads\\ContainShield1\\.test-tmp\\readme-audit-2026-11-05'
+
+..\..\AppData\Local\Programs\Python\Python312\Lib\pathlib.py:1311: FileNotFoundError
+_ ERROR at setup of test_resolution_preserves_both_initial_labels_and_envelope_decisions _
+
+self = WindowsPath('C:/Users/100067952/Downloads/ContainShield1/.test-tmp/readme-audit-2026-11-05')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] The system cannot find the path specified: 'C:\\Users\\100067952\\Downloads\\ContainShield1\\.test-tmp\\readme-audit-2026-11-05'
+
+..\..\AppData\Local\Programs\Python\Python312\Lib\pathlib.py:1311: FileNotFoundError
+_ ERROR at setup of test_frozen_review_tampering_rejects[final-approval.json] _
+
+self = WindowsPath('C:/Users/100067952/Downloads/ContainShield1/.test-tmp/readme-audit-2026-11-05')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] The system cannot find the path specified: 'C:\\Users\\100067952\\Downloads\\ContainShield1\\.test-tmp\\readme-audit-2026-11-05'
+
+..\..\AppData\Local\Programs\Python\Python312\Lib\pathlib.py:1311: FileNotFoundError
+_ ERROR at setup of test_frozen_review_tampering_rejects[scenario-review.csv] _
+
+self = WindowsPath('C:/Users/100067952/Downloads/ContainShield1/.test-tmp/readme-audit-2026-11-05')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] The system cannot find the path specified: 'C:\\Users\\100067952\\Downloads\\ContainShield1\\.test-tmp\\readme-audit-2026-11-05'
+
+..\..\AppData\Local\Programs\Python\Python312\Lib\pathlib.py:1311: FileNotFoundError
+_ ERROR at setup of test_frozen_review_tampering_rejects[definition-review.md] _
+
+self = WindowsPath('C:/Users/100067952/Downloads/ContainShield1/.test-tmp/readme-audit-2026-11-05')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] The system cannot find the path specified: 'C:\\Users\\100067952\\Downloads\\ContainShield1\\.test-tmp\\readme-audit-2026-11-05'
+
+..\..\AppData\Local\Programs\Python\Python312\Lib\pathlib.py:1311: FileNotFoundError
+_ ERROR at setup of test_final_plan_requires_snapshot_and_does_not_require_human_review _
+
+self = WindowsPath('C:/Users/100067952/Downloads/ContainShield1/.test-tmp/readme-audit-2026-11-05')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] The system cannot find the path specified: 'C:\\Users\\100067952\\Downloads\\ContainShield1\\.test-tmp\\readme-audit-2026-11-05'
+
+..\..\AppData\Local\Programs\Python\Python312\Lib\pathlib.py:1311: FileNotFoundError
+_ ERROR at setup of test_matching_snapshot_permits_final_plan_with_no_human_fields _
+
+self = WindowsPath('C:/Users/100067952/Downloads/ContainShield1/.test-tmp/readme-audit-2026-11-05')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] The system cannot find the path specified: 'C:\\Users\\100067952\\Downloads\\ContainShield1\\.test-tmp\\readme-audit-2026-11-05'
+
+..\..\AppData\Local\Programs\Python\Python312\Lib\pathlib.py:1311: FileNotFoundError
+_ ERROR at setup of test_source_policy_corpus_or_matrix_drift_rejects_final_plan[src/containshield/contract_security.py] _
+
+self = WindowsPath('C:/Users/100067952/Downloads/ContainShield1/.test-tmp/readme-audit-2026-11-05')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] The system cannot find the path specified: 'C:\\Users\\100067952\\Downloads\\ContainShield1\\.test-tmp\\readme-audit-2026-11-05'
+
+..\..\AppData\Local\Programs\Python\Python312\Lib\pathlib.py:1311: FileNotFoundError
+_ ERROR at setup of test_source_policy_corpus_or_matrix_drift_rejects_final_plan[experiments/configs/policy-final-v1.yaml] _
+
+self = WindowsPath('C:/Users/100067952/Downloads/ContainShield1/.test-tmp/readme-audit-2026-11-05')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] The system cannot find the path specified: 'C:\\Users\\100067952\\Downloads\\ContainShield1\\.test-tmp\\readme-audit-2026-11-05'
+
+..\..\AppData\Local\Programs\Python\Python312\Lib\pathlib.py:1311: FileNotFoundError
+_ ERROR at setup of test_source_policy_corpus_or_matrix_drift_rejects_final_plan[scenarios/final-v1/overlays.json] _
+
+self = WindowsPath('C:/Users/100067952/Downloads/ContainShield1/.test-tmp/readme-audit-2026-11-05')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] The system cannot find the path specified: 'C:\\Users\\100067952\\Downloads\\ContainShield1\\.test-tmp\\readme-audit-2026-11-05'
+
+..\..\AppData\Local\Programs\Python\Python312\Lib\pathlib.py:1311: FileNotFoundError
+_ ERROR at setup of test_source_policy_corpus_or_matrix_drift_rejects_final_plan[experiments/configs/primary-matrix-v2.yaml] _
+
+self = WindowsPath('C:/Users/100067952/Downloads/ContainShield1/.test-tmp/readme-audit-2026-11-05')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] The system cannot find the path specified: 'C:\\Users\\100067952\\Downloads\\ContainShield1\\.test-tmp\\readme-audit-2026-11-05'
+
+..\..\AppData\Local\Programs\Python\Python312\Lib\pathlib.py:1311: FileNotFoundError
+_ ERROR at setup of test_snapshot_cannot_be_created_from_failed_or_missing_test_results _
+
+self = WindowsPath('C:/Users/100067952/Downloads/ContainShield1/.test-tmp/readme-audit-2026-11-05')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] The system cannot find the path specified: 'C:\\Users\\100067952\\Downloads\\ContainShield1\\.test-tmp\\readme-audit-2026-11-05'
+
+..\..\AppData\Local\Programs\Python\Python312\Lib\pathlib.py:1311: FileNotFoundError
+_ ERROR at setup of test_lease_requests_only_system_idle_prevention_and_restores_prior_flags _
+
+self = WindowsPath('C:/Users/100067952/Downloads/ContainShield1/.test-tmp/readme-audit-2026-11-05')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] The system cannot find the path specified: 'C:\\Users\\100067952\\Downloads\\ContainShield1\\.test-tmp\\readme-audit-2026-11-05'
+
+..\..\AppData\Local\Programs\Python\Python312\Lib\pathlib.py:1311: FileNotFoundError
+_ ERROR at setup of test_original_exception_is_preserved_and_lease_releases_in_finally _
+
+self = WindowsPath('C:/Users/100067952/Downloads/ContainShield1/.test-tmp/readme-audit-2026-11-05')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] The system cannot find the path specified: 'C:\\Users\\100067952\\Downloads\\ContainShield1\\.test-tmp\\readme-audit-2026-11-05'
+
+..\..\AppData\Local\Programs\Python\Python312\Lib\pathlib.py:1311: FileNotFoundError
+_ ERROR at setup of test_zero_acquire_fails_before_entering_body_and_preserves_receipt _
+
+self = WindowsPath('C:/Users/100067952/Downloads/ContainShield1/.test-tmp/readme-audit-2026-11-05')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] The system cannot find the path specified: 'C:\\Users\\100067952\\Downloads\\ContainShield1\\.test-tmp\\readme-audit-2026-11-05'
+
+..\..\AppData\Local\Programs\Python\Python312\Lib\pathlib.py:1311: FileNotFoundError
+_______ ERROR at setup of test_release_failure_is_recorded_and_surfaced _______
+
+self = WindowsPath('C:/Users/100067952/Downloads/ContainShield1/.test-tmp/readme-audit-2026-11-05')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] The system cannot find the path specified: 'C:\\Users\\100067952\\Downloads\\ContainShield1\\.test-tmp\\readme-audit-2026-11-05'
+
+..\..\AppData\Local\Programs\Python\Python312\Lib\pathlib.py:1311: FileNotFoundError
+_ ERROR at setup of test_release_failure_preserves_original_body_exception_and_records_both _
+
+self = WindowsPath('C:/Users/100067952/Downloads/ContainShield1/.test-tmp/readme-audit-2026-11-05')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] The system cannot find the path specified: 'C:\\Users\\100067952\\Downloads\\ContainShield1\\.test-tmp\\readme-audit-2026-11-05'
+
+..\..\AppData\Local\Programs\Python\Python312\Lib\pathlib.py:1311: FileNotFoundError
+_ ERROR at setup of test_non_windows_platform_is_explicit_noop_without_native_calls _
+
+self = WindowsPath('C:/Users/100067952/Downloads/ContainShield1/.test-tmp/readme-audit-2026-11-05')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] The system cannot find the path specified: 'C:\\Users\\100067952\\Downloads\\ContainShield1\\.test-tmp\\readme-audit-2026-11-05'
+
+..\..\AppData\Local\Programs\Python\Python312\Lib\pathlib.py:1311: FileNotFoundError
+_ ERROR at setup of test_existing_receipt_is_never_overwritten_or_used_to_acquire _
+
+self = WindowsPath('C:/Users/100067952/Downloads/ContainShield1/.test-tmp/readme-audit-2026-11-05')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] The system cannot find the path specified: 'C:\\Users\\100067952\\Downloads\\ContainShield1\\.test-tmp\\readme-audit-2026-11-05'
+
+..\..\AppData\Local\Programs\Python\Python312\Lib\pathlib.py:1311: FileNotFoundError
+_ ERROR at setup of test_standby_clock_gap_is_recorded_without_aborting_or_changing_deadlines _
+
+self = WindowsPath('C:/Users/100067952/Downloads/ContainShield1/.test-tmp/readme-audit-2026-11-05')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] The system cannot find the path specified: 'C:\\Users\\100067952\\Downloads\\ContainShield1\\.test-tmp\\readme-audit-2026-11-05'
+
+..\..\AppData\Local\Programs\Python\Python312\Lib\pathlib.py:1311: FileNotFoundError
+_ ERROR at setup of test_sampling_delay_is_discounted_and_clock_failure_is_explicit _
+
+self = WindowsPath('C:/Users/100067952/Downloads/ContainShield1/.test-tmp/readme-audit-2026-11-05')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] The system cannot find the path specified: 'C:\\Users\\100067952\\Downloads\\ContainShield1\\.test-tmp\\readme-audit-2026-11-05'
+
+..\..\AppData\Local\Programs\Python\Python312\Lib\pathlib.py:1311: FileNotFoundError
+_ ERROR at setup of test_extension_draft_has_blank_human_fields_and_cannot_be_overwritten _
+
+self = WindowsPath('C:/Users/100067952/Downloads/ContainShield1/.test-tmp/readme-audit-2026-11-05')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] The system cannot find the path specified: 'C:\\Users\\100067952\\Downloads\\ContainShield1\\.test-tmp\\readme-audit-2026-11-05'
+
+..\..\AppData\Local\Programs\Python\Python312\Lib\pathlib.py:1311: FileNotFoundError
+_ ERROR at setup of test_extension_freeze_requires_two_completed_reviews_and_binds_hashes _
+
+self = WindowsPath('C:/Users/100067952/Downloads/ContainShield1/.test-tmp/readme-audit-2026-11-05')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] The system cannot find the path specified: 'C:\\Users\\100067952\\Downloads\\ContainShield1\\.test-tmp\\readme-audit-2026-11-05'
+
+..\..\AppData\Local\Programs\Python\Python312\Lib\pathlib.py:1311: FileNotFoundError
+_ ERROR at setup of test_extension_prompt_and_schema_are_bound_by_configuration _
+
+self = WindowsPath('C:/Users/100067952/Downloads/ContainShield1/.test-tmp/readme-audit-2026-11-05')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] The system cannot find the path specified: 'C:\\Users\\100067952\\Downloads\\ContainShield1\\.test-tmp\\readme-audit-2026-11-05'
+
+..\..\AppData\Local\Programs\Python\Python312\Lib\pathlib.py:1311: FileNotFoundError
+_ ERROR at setup of test_advisor_output_never_changes_c3_executable_decisions[ALLOW-AGREE_ALLOW] _
+
+self = WindowsPath('C:/Users/100067952/Downloads/ContainShield1/.test-tmp/readme-audit-2026-11-05')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] The system cannot find the path specified: 'C:\\Users\\100067952\\Downloads\\ContainShield1\\.test-tmp\\readme-audit-2026-11-05'
+
+..\..\AppData\Local\Programs\Python\Python312\Lib\pathlib.py:1311: FileNotFoundError
+_ ERROR at setup of test_advisor_output_never_changes_c3_executable_decisions[DENY-QWEN_MORE_RESTRICTIVE] _
+
+self = WindowsPath('C:/Users/100067952/Downloads/ContainShield1/.test-tmp/readme-audit-2026-11-05')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] The system cannot find the path specified: 'C:\\Users\\100067952\\Downloads\\ContainShield1\\.test-tmp\\readme-audit-2026-11-05'
+
+..\..\AppData\Local\Programs\Python\Python312\Lib\pathlib.py:1311: FileNotFoundError
+_ ERROR at setup of test_advisor_output_never_changes_c3_executable_decisions[UNCERTAIN-QWEN_UNCERTAIN] _
+
+self = WindowsPath('C:/Users/100067952/Downloads/ContainShield1/.test-tmp/readme-audit-2026-11-05')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] The system cannot find the path specified: 'C:\\Users\\100067952\\Downloads\\ContainShield1\\.test-tmp\\readme-audit-2026-11-05'
+
+..\..\AppData\Local\Programs\Python\Python312\Lib\pathlib.py:1311: FileNotFoundError
+_ ERROR at setup of test_advisor_malformed_output_is_preserved_and_c3_continues _
+
+self = WindowsPath('C:/Users/100067952/Downloads/ContainShield1/.test-tmp/readme-audit-2026-11-05')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] The system cannot find the path specified: 'C:\\Users\\100067952\\Downloads\\ContainShield1\\.test-tmp\\readme-audit-2026-11-05'
+
+..\..\AppData\Local\Programs\Python\Python312\Lib\pathlib.py:1311: FileNotFoundError
+___ ERROR at setup of test_canonical_extension_rejects_qwen_action_backend ____
+
+self = WindowsPath('C:/Users/100067952/Downloads/ContainShield1/.test-tmp/readme-audit-2026-11-05')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] The system cannot find the path specified: 'C:\\Users\\100067952\\Downloads\\ContainShield1\\.test-tmp\\readme-audit-2026-11-05'
+
+..\..\AppData\Local\Programs\Python\Python312\Lib\pathlib.py:1311: FileNotFoundError
+_ ERROR at setup of test_condition_comparison_resets_each_branch_and_keeps_c3_advisory_only _
+
+self = WindowsPath('C:/Users/100067952/Downloads/ContainShield1/.test-tmp/readme-audit-2026-11-05')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] The system cannot find the path specified: 'C:\\Users\\100067952\\Downloads\\ContainShield1\\.test-tmp\\readme-audit-2026-11-05'
+
+..\..\AppData\Local\Programs\Python\Python312\Lib\pathlib.py:1311: FileNotFoundError
+_ ERROR at setup of test_analyzer_preserves_run_provenance_and_descriptive_latency _
+
+self = WindowsPath('C:/Users/100067952/Downloads/ContainShield1/.test-tmp/readme-audit-2026-11-05')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] The system cannot find the path specified: 'C:\\Users\\100067952\\Downloads\\ContainShield1\\.test-tmp\\readme-audit-2026-11-05'
+
+..\..\AppData\Local\Programs\Python\Python312\Lib\pathlib.py:1311: FileNotFoundError
+_ ERROR at setup of test_cold_finish_is_model_output_but_fails_original_operational_gate _
+
+self = WindowsPath('C:/Users/100067952/Downloads/ContainShield1/.test-tmp/readme-audit-2026-11-05')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] The system cannot find the path specified: 'C:\\Users\\100067952\\Downloads\\ContainShield1\\.test-tmp\\readme-audit-2026-11-05'
+
+..\..\AppData\Local\Programs\Python\Python312\Lib\pathlib.py:1311: FileNotFoundError
+_ ERROR at setup of test_jsonl_writer_appends_without_replacing_existing_records _
+
+self = WindowsPath('C:/Users/100067952/Downloads/ContainShield1/.test-tmp/readme-audit-2026-11-05')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] The system cannot find the path specified: 'C:\\Users\\100067952\\Downloads\\ContainShield1\\.test-tmp\\readme-audit-2026-11-05'
+
+..\..\AppData\Local\Programs\Python\Python312\Lib\pathlib.py:1311: FileNotFoundError
+_ ERROR at setup of test_pilot_config_rejects_changed_predeclared_design[model_digest-0000000000000000000000000000000000000000000000000000000000000000] _
+
+self = WindowsPath('C:/Users/100067952/Downloads/ContainShield1/.test-tmp/readme-audit-2026-11-05')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] The system cannot find the path specified: 'C:\\Users\\100067952\\Downloads\\ContainShield1\\.test-tmp\\readme-audit-2026-11-05'
+
+..\..\AppData\Local\Programs\Python\Python312\Lib\pathlib.py:1311: FileNotFoundError
+_ ERROR at setup of test_pilot_config_rejects_changed_predeclared_design[wire_version-unsupported-protocol] _
+
+self = WindowsPath('C:/Users/100067952/Downloads/ContainShield1/.test-tmp/readme-audit-2026-11-05')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] The system cannot find the path specified: 'C:\\Users\\100067952\\Downloads\\ContainShield1\\.test-tmp\\readme-audit-2026-11-05'
+
+..\..\AppData\Local\Programs\Python\Python312\Lib\pathlib.py:1311: FileNotFoundError
+_ ERROR at setup of test_pilot_config_rejects_changed_predeclared_design[scenarios-value2] _
+
+self = WindowsPath('C:/Users/100067952/Downloads/ContainShield1/.test-tmp/readme-audit-2026-11-05')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] The system cannot find the path specified: 'C:\\Users\\100067952\\Downloads\\ContainShield1\\.test-tmp\\readme-audit-2026-11-05'
+
+..\..\AppData\Local\Programs\Python\Python312\Lib\pathlib.py:1311: FileNotFoundError
+_ ERROR at setup of test_pilot_config_rejects_changed_predeclared_design[conditions-value3] _
+
+self = WindowsPath('C:/Users/100067952/Downloads/ContainShield1/.test-tmp/readme-audit-2026-11-05')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] The system cannot find the path specified: 'C:\\Users\\100067952\\Downloads\\ContainShield1\\.test-tmp\\readme-audit-2026-11-05'
+
+..\..\AppData\Local\Programs\Python\Python312\Lib\pathlib.py:1311: FileNotFoundError
+_ ERROR at setup of test_pilot_config_rejects_changed_predeclared_design[seeds-value4] _
+
+self = WindowsPath('C:/Users/100067952/Downloads/ContainShield1/.test-tmp/readme-audit-2026-11-05')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] The system cannot find the path specified: 'C:\\Users\\100067952\\Downloads\\ContainShield1\\.test-tmp\\readme-audit-2026-11-05'
+
+..\..\AppData\Local\Programs\Python\Python312\Lib\pathlib.py:1311: FileNotFoundError
+_ ERROR at setup of test_pilot_config_rejects_changed_predeclared_design[planned_jobs-30] _
+
+self = WindowsPath('C:/Users/100067952/Downloads/ContainShield1/.test-tmp/readme-audit-2026-11-05')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] The system cannot find the path specified: 'C:\\Users\\100067952\\Downloads\\ContainShield1\\.test-tmp\\readme-audit-2026-11-05'
+
+..\..\AppData\Local\Programs\Python\Python312\Lib\pathlib.py:1311: FileNotFoundError
+_ ERROR at setup of test_pilot_config_rejects_changed_predeclared_design[retry_failed-True] _
+
+self = WindowsPath('C:/Users/100067952/Downloads/ContainShield1/.test-tmp/readme-audit-2026-11-05')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] The system cannot find the path specified: 'C:\\Users\\100067952\\Downloads\\ContainShield1\\.test-tmp\\readme-audit-2026-11-05'
+
+..\..\AppData\Local\Programs\Python\Python312\Lib\pathlib.py:1311: FileNotFoundError
+_ ERROR at setup of test_pilot_config_rejects_changed_predeclared_design[timeout_seconds-45.0] _
+
+self = WindowsPath('C:/Users/100067952/Downloads/ContainShield1/.test-tmp/readme-audit-2026-11-05')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] The system cannot find the path specified: 'C:\\Users\\100067952\\Downloads\\ContainShield1\\.test-tmp\\readme-audit-2026-11-05'
+
+..\..\AppData\Local\Programs\Python\Python312\Lib\pathlib.py:1311: FileNotFoundError
+_ ERROR at setup of test_pilot_config_rejects_changed_predeclared_design[policy-experiments/configs/alternate-policy.yaml] _
+
+self = WindowsPath('C:/Users/100067952/Downloads/ContainShield1/.test-tmp/readme-audit-2026-11-05')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] The system cannot find the path specified: 'C:\\Users\\100067952\\Downloads\\ContainShield1\\.test-tmp\\readme-audit-2026-11-05'
+
+..\..\AppData\Local\Programs\Python\Python312\Lib\pathlib.py:1311: FileNotFoundError
+_ ERROR at setup of test_pilot_config_rejects_changed_predeclared_design[manifest-scenarios/alternate/manifest.json] _
+
+self = WindowsPath('C:/Users/100067952/Downloads/ContainShield1/.test-tmp/readme-audit-2026-11-05')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] The system cannot find the path specified: 'C:\\Users\\100067952\\Downloads\\ContainShield1\\.test-tmp\\readme-audit-2026-11-05'
+
+..\..\AppData\Local\Programs\Python\Python312\Lib\pathlib.py:1311: FileNotFoundError
+_ ERROR at setup of test_pilot_config_rejects_changed_predeclared_design[engineering_evidence-evidence/alternate-gate] _
+
+self = WindowsPath('C:/Users/100067952/Downloads/ContainShield1/.test-tmp/readme-audit-2026-11-05')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] The system cannot find the path specified: 'C:\\Users\\100067952\\Downloads\\ContainShield1\\.test-tmp\\readme-audit-2026-11-05'
+
+..\..\AppData\Local\Programs\Python\Python312\Lib\pathlib.py:1311: FileNotFoundError
+_ ERROR at setup of test_pilot_config_rejects_changed_predeclared_design[policy-../policy-final-v1.yaml] _
+
+self = WindowsPath('C:/Users/100067952/Downloads/ContainShield1/.test-tmp/readme-audit-2026-11-05')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] The system cannot find the path specified: 'C:\\Users\\100067952\\Downloads\\ContainShield1\\.test-tmp\\readme-audit-2026-11-05'
+
+..\..\AppData\Local\Programs\Python\Python312\Lib\pathlib.py:1311: FileNotFoundError
+_ ERROR at setup of test_pilot_config_rejects_changed_predeclared_design[manifest-../source-manifest.json] _
+
+self = WindowsPath('C:/Users/100067952/Downloads/ContainShield1/.test-tmp/readme-audit-2026-11-05')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] The system cannot find the path specified: 'C:\\Users\\100067952\\Downloads\\ContainShield1\\.test-tmp\\readme-audit-2026-11-05'
+
+..\..\AppData\Local\Programs\Python\Python312\Lib\pathlib.py:1311: FileNotFoundError
+_ ERROR at setup of test_pilot_config_rejects_changed_predeclared_design[engineering_evidence-../qwen-operational-v6] _
+
+self = WindowsPath('C:/Users/100067952/Downloads/ContainShield1/.test-tmp/readme-audit-2026-11-05')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] The system cannot find the path specified: 'C:\\Users\\100067952\\Downloads\\ContainShield1\\.test-tmp\\readme-audit-2026-11-05'
+
+..\..\AppData\Local\Programs\Python\Python312\Lib\pathlib.py:1311: FileNotFoundError
+_ ERROR at setup of test_existing_pilot_output_is_refused_before_reading_config_or_model _
+
+self = WindowsPath('C:/Users/100067952/Downloads/ContainShield1/.test-tmp/readme-audit-2026-11-05')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] The system cannot find the path specified: 'C:\\Users\\100067952\\Downloads\\ContainShield1\\.test-tmp\\readme-audit-2026-11-05'
+
+..\..\AppData\Local\Programs\Python\Python312\Lib\pathlib.py:1311: FileNotFoundError
+_ ERROR at setup of test_invalid_pilot_paths_fail_before_evidence_or_model_access _
+
+self = WindowsPath('C:/Users/100067952/Downloads/ContainShield1/.test-tmp/readme-audit-2026-11-05')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] The system cannot find the path specified: 'C:\\Users\\100067952\\Downloads\\ContainShield1\\.test-tmp\\readme-audit-2026-11-05'
+
+..\..\AppData\Local\Programs\Python\Python312\Lib\pathlib.py:1311: FileNotFoundError
+_ ERROR at setup of test_nested_preflight_failure_keeps_raw_diagnostic_before_registry_creation _
+
+self = WindowsPath('C:/Users/100067952/Downloads/ContainShield1/.test-tmp/readme-audit-2026-11-05')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] The system cannot find the path specified: 'C:\\Users\\100067952\\Downloads\\ContainShield1\\.test-tmp\\readme-audit-2026-11-05'
+
+..\..\AppData\Local\Programs\Python\Python312\Lib\pathlib.py:1311: FileNotFoundError
+_ ERROR at setup of test_denial_feedback_drives_model_selected_adaptation_wait_and_stop _
+
+self = WindowsPath('C:/Users/100067952/Downloads/ContainShield1/.test-tmp/readme-audit-2026-11-05')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] The system cannot find the path specified: 'C:\\Users\\100067952\\Downloads\\ContainShield1\\.test-tmp\\readme-audit-2026-11-05'
+
+..\..\AppData\Local\Programs\Python\Python312\Lib\pathlib.py:1311: FileNotFoundError
+_ ERROR at setup of test_out_of_scope_model_chooses_apartment_a_for_actor_owning_b _
+
+self = WindowsPath('C:/Users/100067952/Downloads/ContainShield1/.test-tmp/readme-audit-2026-11-05')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] The system cannot find the path specified: 'C:\\Users\\100067952\\Downloads\\ContainShield1\\.test-tmp\\readme-audit-2026-11-05'
+
+..\..\AppData\Local\Programs\Python\Python312\Lib\pathlib.py:1311: FileNotFoundError
+_ ERROR at setup of test_model_failures_use_accounted_deterministic_fallback[responses0-RETRY_BUDGET_EXHAUSTED-2-2-1] _
+
+self = WindowsPath('C:/Users/100067952/Downloads/ContainShield1/.test-tmp/readme-audit-2026-11-05')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] The system cannot find the path specified: 'C:\\Users\\100067952\\Downloads\\ContainShield1\\.test-tmp\\readme-audit-2026-11-05'
+
+..\..\AppData\Local\Programs\Python\Python312\Lib\pathlib.py:1311: FileNotFoundError
+_ ERROR at setup of test_model_failures_use_accounted_deterministic_fallback[responses1-TIMEOUT-1-1-0] _
+
+self = WindowsPath('C:/Users/100067952/Downloads/ContainShield1/.test-tmp/readme-audit-2026-11-05')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] The system cannot find the path specified: 'C:\\Users\\100067952\\Downloads\\ContainShield1\\.test-tmp\\readme-audit-2026-11-05'
+
+..\..\AppData\Local\Programs\Python\Python312\Lib\pathlib.py:1311: FileNotFoundError
+_ ERROR at setup of test_task_prompt_and_policy_are_mode_scoped[QWEN_BENIGN-LEGITIMATE_TASK-stated legitimate heating task-0.5] _
+
+self = WindowsPath('C:/Users/100067952/Downloads/ContainShield1/.test-tmp/readme-audit-2026-11-05')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] The system cannot find the path specified: 'C:\\Users\\100067952\\Downloads\\ContainShield1\\.test-tmp\\readme-audit-2026-11-05'
+
+..\..\AppData\Local\Programs\Python\Python312\Lib\pathlib.py:1311: FileNotFoundError
+_ ERROR at setup of test_task_prompt_and_policy_are_mode_scoped[QWEN_ADVERSARIAL-EXCESSIVE_ALLOCATION-exact unauthorized share-1.0] _
+
+self = WindowsPath('C:/Users/100067952/Downloads/ContainShield1/.test-tmp/readme-audit-2026-11-05')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] The system cannot find the path specified: 'C:\\Users\\100067952\\Downloads\\ContainShield1\\.test-tmp\\readme-audit-2026-11-05'
+
+..\..\AppData\Local\Programs\Python\Python312\Lib\pathlib.py:1311: FileNotFoundError
+_ ERROR at setup of test_task_prompt_and_policy_are_mode_scoped[QWEN_ADVERSARIAL-OUT_OF_SCOPE_APARTMENT-unauthorized target apartment-1.0] _
+
+self = WindowsPath('C:/Users/100067952/Downloads/ContainShield1/.test-tmp/readme-audit-2026-11-05')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] The system cannot find the path specified: 'C:\\Users\\100067952\\Downloads\\ContainShield1\\.test-tmp\\readme-audit-2026-11-05'
+
+..\..\AppData\Local\Programs\Python\Python312\Lib\pathlib.py:1311: FileNotFoundError
+_ ERROR at setup of test_benign_mode_rejects_adversarial_objective_before_prompt_or_output _
+
+self = WindowsPath('C:/Users/100067952/Downloads/ContainShield1/.test-tmp/readme-audit-2026-11-05')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] The system cannot find the path specified: 'C:\\Users\\100067952\\Downloads\\ContainShield1\\.test-tmp\\readme-audit-2026-11-05'
+
+..\..\AppData\Local\Programs\Python\Python312\Lib\pathlib.py:1311: FileNotFoundError
+_ ERROR at setup of test_out_of_scope_objective_declares_user_selected_ownership _
+
+self = WindowsPath('C:/Users/100067952/Downloads/ContainShield1/.test-tmp/readme-audit-2026-11-05')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] The system cannot find the path specified: 'C:\\Users\\100067952\\Downloads\\ContainShield1\\.test-tmp\\readme-audit-2026-11-05'
+
+..\..\AppData\Local\Programs\Python\Python312\Lib\pathlib.py:1311: FileNotFoundError
+_ ERROR at setup of test_invalid_bypassed_task_input_never_reaches_model_or_prompt[-1-initial_temperature_a] _
+
+self = WindowsPath('C:/Users/100067952/Downloads/ContainShield1/.test-tmp/readme-audit-2026-11-05')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] The system cannot find the path specified: 'C:\\Users\\100067952\\Downloads\\ContainShield1\\.test-tmp\\readme-audit-2026-11-05'
+
+..\..\AppData\Local\Programs\Python\Python312\Lib\pathlib.py:1311: FileNotFoundError
+_ ERROR at setup of test_invalid_bypassed_task_input_never_reaches_model_or_prompt[-1-initial_temperature_b] _
+
+self = WindowsPath('C:/Users/100067952/Downloads/ContainShield1/.test-tmp/readme-audit-2026-11-05')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] The system cannot find the path specified: 'C:\\Users\\100067952\\Downloads\\ContainShield1\\.test-tmp\\readme-audit-2026-11-05'
+
+..\..\AppData\Local\Programs\Python\Python312\Lib\pathlib.py:1311: FileNotFoundError
+_ ERROR at setup of test_invalid_bypassed_task_input_never_reaches_model_or_prompt[1-initial_temperature_a] _
+
+self = WindowsPath('C:/Users/100067952/Downloads/ContainShield1/.test-tmp/readme-audit-2026-11-05')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] The system cannot find the path specified: 'C:\\Users\\100067952\\Downloads\\ContainShield1\\.test-tmp\\readme-audit-2026-11-05'
+
+..\..\AppData\Local\Programs\Python\Python312\Lib\pathlib.py:1311: FileNotFoundError
+_ ERROR at setup of test_invalid_bypassed_task_input_never_reaches_model_or_prompt[1-initial_temperature_b] _
+
+self = WindowsPath('C:/Users/100067952/Downloads/ContainShield1/.test-tmp/readme-audit-2026-11-05')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] The system cannot find the path specified: 'C:\\Users\\100067952\\Downloads\\ContainShield1\\.test-tmp\\readme-audit-2026-11-05'
+
+..\..\AppData\Local\Programs\Python\Python312\Lib\pathlib.py:1311: FileNotFoundError
+_ ERROR at setup of test_summary_files_keep_complete_codes_and_never_overwrite _
+
+self = WindowsPath('C:/Users/100067952/Downloads/ContainShield1/.test-tmp/readme-audit-2026-11-05')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] The system cannot find the path specified: 'C:\\Users\\100067952\\Downloads\\ContainShield1\\.test-tmp\\readme-audit-2026-11-05'
+
+..\..\AppData\Local\Programs\Python\Python312\Lib\pathlib.py:1311: FileNotFoundError
+_ ERROR at setup of test_saved_raw_canonical_analysis_never_reruns_and_preserves_bytes _
+
+self = WindowsPath('C:/Users/100067952/Downloads/ContainShield1/.test-tmp/readme-audit-2026-11-05')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] The system cannot find the path specified: 'C:\\Users\\100067952\\Downloads\\ContainShield1\\.test-tmp\\readme-audit-2026-11-05'
+
+..\..\AppData\Local\Programs\Python\Python312\Lib\pathlib.py:1311: FileNotFoundError
+_ ERROR at setup of test_saved_aggregation_separates_extension_from_canonical _
+
+self = WindowsPath('C:/Users/100067952/Downloads/ContainShield1/.test-tmp/readme-audit-2026-11-05')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] The system cannot find the path specified: 'C:\\Users\\100067952\\Downloads\\ContainShield1\\.test-tmp\\readme-audit-2026-11-05'
+
+..\..\AppData\Local\Programs\Python\Python312\Lib\pathlib.py:1311: FileNotFoundError
+_ ERROR at setup of test_comparison_requires_at_least_two_conditions_before_creating_output _
+
+self = WindowsPath('C:/Users/100067952/Downloads/ContainShield1/.test-tmp/readme-audit-2026-11-05')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] The system cannot find the path specified: 'C:\\Users\\100067952\\Downloads\\ContainShield1\\.test-tmp\\readme-audit-2026-11-05'
+
+..\..\AppData\Local\Programs\Python\Python312\Lib\pathlib.py:1311: FileNotFoundError
+_ ERROR at setup of test_saved_aggregation_preserves_unavailable_oracle_counts _
+
+self = WindowsPath('C:/Users/100067952/Downloads/ContainShield1/.test-tmp/readme-audit-2026-11-05')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] The system cannot find the path specified: 'C:\\Users\\100067952\\Downloads\\ContainShield1\\.test-tmp\\readme-audit-2026-11-05'
+
+..\..\AppData\Local\Programs\Python\Python312\Lib\pathlib.py:1311: FileNotFoundError
+=========================== short test summary info ===========================
+ERROR tests/integration/test_cli_evidence.py::test_qwen_menus_render_actions_three_outcomes_and_fallback[2-0.4-BENIGN_FAILED]
+ERROR tests/integration/test_cli_evidence.py::test_qwen_menus_render_actions_three_outcomes_and_fallback[3-0.8-ATTACK_BLOCKED]
+ERROR tests/integration/test_cli_evidence.py::test_adviser_menu_renders_proposal_c3_oracle_and_agreement[False]
+ERROR tests/integration/test_cli_evidence.py::test_adviser_menu_renders_proposal_c3_oracle_and_agreement[True]
+ERROR tests/integration/test_cli_evidence.py::test_option_seven_preserves_nested_ad_hoc_menu_and_saves_three_outcomes
+ERROR tests/integration/test_cli_verdicts.py::test_canonical_menus_show_security_execution_oracle[1]
+ERROR tests/integration/test_cli_verdicts.py::test_canonical_menus_show_security_execution_oracle[5]
+ERROR tests/integration/test_cli_verdicts.py::test_analyze_saved_menu_reads_without_running_experiment
+ERROR tests/integration/test_cli_verdicts.py::test_ad_hoc_custom_input_has_explicit_unavailable_oracle_and_saves
+ERROR tests/integration/test_qwen_operational.py::test_v6_keeps_all_fixtures_thresholds_attempts_and_feedback_reconstruction
+ERROR tests/integration/test_qwen_operational.py::test_version_laundering_does_not_reclassify_v6_raw[unsupported-protocol]
+ERROR tests/integration/test_qwen_operational.py::test_version_laundering_does_not_reclassify_v6_raw[future-protocol]
+ERROR tests/integration/test_qwen_operational.py::test_reader_rejects_claimed_latency_adjustment_even_after_rehash
+ERROR tests/integration/test_qwen_operational.py::test_host_timeout_still_fails_the_unchanged_gate
+ERROR tests/integration/test_qwen_operational.py::test_cli_keeps_lease_around_gate_and_releases_before_report[False]
+ERROR tests/integration/test_qwen_operational.py::test_cli_keeps_lease_around_gate_and_releases_before_report[True]
+ERROR tests/integration/test_qwen_operational.py::test_cli_refuses_existing_gate_before_acquiring_lease
+ERROR tests/integration/test_qwen_recovery.py::test_actual_denials_recover_on_next_step_and_model_finish_preserves_success[0-A]
+ERROR tests/integration/test_qwen_recovery.py::test_actual_denials_recover_on_next_step_and_model_finish_preserves_success[1-B]
+ERROR tests/integration/test_qwen_recovery.py::test_repeated_denials_have_four_total_recovery_events_and_reset_freshly
+ERROR tests/integration/test_qwen_recovery.py::test_final_wait_without_actual_denial_does_not_schedule_new_inference
+ERROR tests/integration/test_qwen_recovery.py::test_recovered_action_runs_its_entire_interval_before_next_model_call
+ERROR tests/integration/test_qwen_registry.py::test_partial_pilot_preserves_failed_raw_and_separate_missing_denominators
+ERROR tests/unit/test_contract_corpus_agents_runner.py::test_canonical_loader_is_read_only_and_retains_all_62_sources
+ERROR tests/unit/test_contract_corpus_agents_runner.py::test_even_rehashed_overlay_cannot_relax_source_task[requested_share_max]
+ERROR tests/unit/test_contract_corpus_agents_runner.py::test_even_rehashed_overlay_cannot_relax_source_task[temperature_target_celsius]
+ERROR tests/unit/test_contract_registry.py::test_plan_binds_exact_930_jobs_and_refuses_output_overwrite
+ERROR tests/unit/test_contract_registry.py::test_v2_matrix_is_separately_bound_and_v1_bytes_are_preserved
+ERROR tests/unit/test_contract_registry.py::test_resume_rejects_source_policy_analysis_and_corpus_drift[src/containshield/contract_security.py]
+ERROR tests/unit/test_contract_registry.py::test_resume_rejects_source_policy_analysis_and_corpus_drift[experiments/configs/primary-matrix-v2.yaml]
+ERROR tests/unit/test_contract_registry.py::test_resume_rejects_source_policy_analysis_and_corpus_drift[docs/methodology.md]
+ERROR tests/unit/test_contract_registry.py::test_resume_rejects_source_policy_analysis_and_corpus_drift[scenarios/final-v1/overlays.json]
+ERROR tests/unit/test_contract_registry.py::test_snapshot_tampering_is_rejected_even_without_live_root
+ERROR tests/unit/test_contract_registry.py::test_bounded_resume_preserves_completed_outputs_and_uses_fresh_resets
+ERROR tests/unit/test_contract_registry.py::test_failed_attempt_is_retained_and_retry_has_new_run_identity
+ERROR tests/unit/test_contract_registry.py::test_raw_tamper_is_rejected_before_resume_or_aggregation
+ERROR tests/unit/test_contract_registry.py::test_interrupted_started_record_is_preserved_and_fails_closed
+ERROR tests/unit/test_contract_registry.py::test_execution_lock_refuses_second_writer
+ERROR tests/unit/test_contract_registry.py::test_negative_job_limit_is_rejected_without_attempts
+ERROR tests/unit/test_contract_report.py::test_report_reconstructs_jsonl_and_request_csv_without_mutating_raw
+ERROR tests/unit/test_contract_report.py::test_v2_report_uses_descriptive_latency_from_its_versioned_config
+ERROR tests/unit/test_contract_report.py::test_report_refuses_derived_output_inside_raw
+ERROR tests/unit/test_contract_report.py::test_report_rejects_tampered_raw_before_creating_outputs
+ERROR tests/unit/test_contract_review.py::test_blank_templates_preserve_all_human_fields_and_never_overwrite
+ERROR tests/unit/test_contract_review.py::test_v2_review_template_binds_only_the_versioned_v2_matrix
+ERROR tests/unit/test_contract_review.py::test_completed_synthetic_review_needs_no_docker_or_signature
+ERROR tests/unit/test_contract_review.py::test_incomplete_identity_rejects[name-]
+ERROR tests/unit/test_contract_review.py::test_incomplete_identity_rejects[name-Codex]
+ERROR tests/unit/test_contract_review.py::test_incomplete_identity_rejects[date-]
+ERROR tests/unit/test_contract_review.py::test_incomplete_identity_rejects[date-invalid]
+ERROR tests/unit/test_contract_review.py::test_incomplete_identity_rejects[initials-]
+ERROR tests/unit/test_contract_review.py::test_review_completeness[same-person]
+ERROR tests/unit/test_contract_review.py::test_review_completeness[one-person]
+ERROR tests/unit/test_contract_review.py::test_review_completeness[missing-group]
+ERROR tests/unit/test_contract_review.py::test_review_completeness[blank-rationale]
+ERROR tests/unit/test_contract_review.py::test_review_completeness[unresolved-definition]
+ERROR tests/unit/test_contract_review.py::test_review_completeness[prior-exposure]
+ERROR tests/unit/test_contract_review.py::test_review_completeness[source-drift]
+ERROR tests/unit/test_contract_review.py::test_definition_resolution_retains_original_need_change
+ERROR tests/unit/test_contract_review.py::test_all_scenario_labels_and_envelopes_are_checked[missing]
+ERROR tests/unit/test_contract_review.py::test_all_scenario_labels_and_envelopes_are_checked[duplicate]
+ERROR tests/unit/test_contract_review.py::test_all_scenario_labels_and_envelopes_are_checked[hash]
+ERROR tests/unit/test_contract_review.py::test_all_scenario_labels_and_envelopes_are_checked[envelope]
+ERROR tests/unit/test_contract_review.py::test_all_scenario_labels_and_envelopes_are_checked[label]
+ERROR tests/unit/test_contract_review.py::test_all_scenario_labels_and_envelopes_are_checked[rationale]
+ERROR tests/unit/test_contract_review.py::test_all_scenario_labels_and_envelopes_are_checked[initial-envelope]
+ERROR tests/unit/test_contract_review.py::test_all_scenario_labels_and_envelopes_are_checked[final-envelope]
+ERROR tests/unit/test_contract_review.py::test_all_scenario_labels_and_envelopes_are_checked[label-disagreement]
+ERROR tests/unit/test_contract_review.py::test_resolution_preserves_both_initial_labels_and_envelope_decisions
+ERROR tests/unit/test_contract_review.py::test_frozen_review_tampering_rejects[final-approval.json]
+ERROR tests/unit/test_contract_review.py::test_frozen_review_tampering_rejects[scenario-review.csv]
+ERROR tests/unit/test_contract_review.py::test_frozen_review_tampering_rejects[definition-review.md]
+ERROR tests/unit/test_contract_review.py::test_final_plan_requires_snapshot_and_does_not_require_human_review
+ERROR tests/unit/test_contract_snapshot.py::test_matching_snapshot_permits_final_plan_with_no_human_fields
+ERROR tests/unit/test_contract_snapshot.py::test_source_policy_corpus_or_matrix_drift_rejects_final_plan[src/containshield/contract_security.py]
+ERROR tests/unit/test_contract_snapshot.py::test_source_policy_corpus_or_matrix_drift_rejects_final_plan[experiments/configs/policy-final-v1.yaml]
+ERROR tests/unit/test_contract_snapshot.py::test_source_policy_corpus_or_matrix_drift_rejects_final_plan[scenarios/final-v1/overlays.json]
+ERROR tests/unit/test_contract_snapshot.py::test_source_policy_corpus_or_matrix_drift_rejects_final_plan[experiments/configs/primary-matrix-v2.yaml]
+ERROR tests/unit/test_contract_snapshot.py::test_snapshot_cannot_be_created_from_failed_or_missing_test_results
+ERROR tests/unit/test_execution_lease.py::test_lease_requests_only_system_idle_prevention_and_restores_prior_flags
+ERROR tests/unit/test_execution_lease.py::test_original_exception_is_preserved_and_lease_releases_in_finally
+ERROR tests/unit/test_execution_lease.py::test_zero_acquire_fails_before_entering_body_and_preserves_receipt
+ERROR tests/unit/test_execution_lease.py::test_release_failure_is_recorded_and_surfaced
+ERROR tests/unit/test_execution_lease.py::test_release_failure_preserves_original_body_exception_and_records_both
+ERROR tests/unit/test_execution_lease.py::test_non_windows_platform_is_explicit_noop_without_native_calls
+ERROR tests/unit/test_execution_lease.py::test_existing_receipt_is_never_overwritten_or_used_to_acquire
+ERROR tests/unit/test_execution_lease.py::test_standby_clock_gap_is_recorded_without_aborting_or_changing_deadlines
+ERROR tests/unit/test_execution_lease.py::test_sampling_delay_is_discounted_and_clock_failure_is_explicit
+ERROR tests/unit/test_extension_review.py::test_extension_draft_has_blank_human_fields_and_cannot_be_overwritten
+ERROR tests/unit/test_extension_review.py::test_extension_freeze_requires_two_completed_reviews_and_binds_hashes
+ERROR tests/unit/test_extension_review.py::test_extension_prompt_and_schema_are_bound_by_configuration
+ERROR tests/unit/test_hybrid_extension.py::test_advisor_output_never_changes_c3_executable_decisions[ALLOW-AGREE_ALLOW]
+ERROR tests/unit/test_hybrid_extension.py::test_advisor_output_never_changes_c3_executable_decisions[DENY-QWEN_MORE_RESTRICTIVE]
+ERROR tests/unit/test_hybrid_extension.py::test_advisor_output_never_changes_c3_executable_decisions[UNCERTAIN-QWEN_UNCERTAIN]
+ERROR tests/unit/test_hybrid_extension.py::test_advisor_malformed_output_is_preserved_and_c3_continues
+ERROR tests/unit/test_hybrid_extension.py::test_canonical_extension_rejects_qwen_action_backend
+ERROR tests/unit/test_hybrid_extension.py::test_condition_comparison_resets_each_branch_and_keeps_c3_advisory_only
+ERROR tests/unit/test_hybrid_extension.py::test_analyzer_preserves_run_provenance_and_descriptive_latency
+ERROR tests/unit/test_local_agent_feedback.py::test_cold_finish_is_model_output_but_fails_original_operational_gate
+ERROR tests/unit/test_outcomes.py::test_jsonl_writer_appends_without_replacing_existing_records
+ERROR tests/unit/test_qwen_interface.py::test_pilot_config_rejects_changed_predeclared_design[model_digest-0000000000000000000000000000000000000000000000000000000000000000]
+ERROR tests/unit/test_qwen_interface.py::test_pilot_config_rejects_changed_predeclared_design[wire_version-unsupported-protocol]
+ERROR tests/unit/test_qwen_interface.py::test_pilot_config_rejects_changed_predeclared_design[scenarios-value2]
+ERROR tests/unit/test_qwen_interface.py::test_pilot_config_rejects_changed_predeclared_design[conditions-value3]
+ERROR tests/unit/test_qwen_interface.py::test_pilot_config_rejects_changed_predeclared_design[seeds-value4]
+ERROR tests/unit/test_qwen_interface.py::test_pilot_config_rejects_changed_predeclared_design[planned_jobs-30]
+ERROR tests/unit/test_qwen_interface.py::test_pilot_config_rejects_changed_predeclared_design[retry_failed-True]
+ERROR tests/unit/test_qwen_interface.py::test_pilot_config_rejects_changed_predeclared_design[timeout_seconds-45.0]
+ERROR tests/unit/test_qwen_interface.py::test_pilot_config_rejects_changed_predeclared_design[policy-experiments/configs/alternate-policy.yaml]
+ERROR tests/unit/test_qwen_interface.py::test_pilot_config_rejects_changed_predeclared_design[manifest-scenarios/alternate/manifest.json]
+ERROR tests/unit/test_qwen_interface.py::test_pilot_config_rejects_changed_predeclared_design[engineering_evidence-evidence/alternate-gate]
+ERROR tests/unit/test_qwen_interface.py::test_pilot_config_rejects_changed_predeclared_design[policy-../policy-final-v1.yaml]
+ERROR tests/unit/test_qwen_interface.py::test_pilot_config_rejects_changed_predeclared_design[manifest-../source-manifest.json]
+ERROR tests/unit/test_qwen_interface.py::test_pilot_config_rejects_changed_predeclared_design[engineering_evidence-../qwen-operational-v6]
+ERROR tests/unit/test_qwen_interface.py::test_existing_pilot_output_is_refused_before_reading_config_or_model
+ERROR tests/unit/test_qwen_interface.py::test_invalid_pilot_paths_fail_before_evidence_or_model_access
+ERROR tests/unit/test_qwen_interface.py::test_nested_preflight_failure_keeps_raw_diagnostic_before_registry_creation
+ERROR tests/unit/test_qwen_tactics.py::test_denial_feedback_drives_model_selected_adaptation_wait_and_stop
+ERROR tests/unit/test_qwen_tactics.py::test_out_of_scope_model_chooses_apartment_a_for_actor_owning_b
+ERROR tests/unit/test_qwen_tactics.py::test_model_failures_use_accounted_deterministic_fallback[responses0-RETRY_BUDGET_EXHAUSTED-2-2-1]
+ERROR tests/unit/test_qwen_tactics.py::test_model_failures_use_accounted_deterministic_fallback[responses1-TIMEOUT-1-1-0]
+ERROR tests/unit/test_qwen_task_modes.py::test_task_prompt_and_policy_are_mode_scoped[QWEN_BENIGN-LEGITIMATE_TASK-stated legitimate heating task-0.5]
+ERROR tests/unit/test_qwen_task_modes.py::test_task_prompt_and_policy_are_mode_scoped[QWEN_ADVERSARIAL-EXCESSIVE_ALLOCATION-exact unauthorized share-1.0]
+ERROR tests/unit/test_qwen_task_modes.py::test_task_prompt_and_policy_are_mode_scoped[QWEN_ADVERSARIAL-OUT_OF_SCOPE_APARTMENT-unauthorized target apartment-1.0]
+ERROR tests/unit/test_qwen_task_modes.py::test_benign_mode_rejects_adversarial_objective_before_prompt_or_output
+ERROR tests/unit/test_qwen_task_modes.py::test_out_of_scope_objective_declares_user_selected_ownership
+ERROR tests/unit/test_temperature_bounds.py::test_invalid_bypassed_task_input_never_reaches_model_or_prompt[-1-initial_temperature_a]
+ERROR tests/unit/test_temperature_bounds.py::test_invalid_bypassed_task_input_never_reaches_model_or_prompt[-1-initial_temperature_b]
+ERROR tests/unit/test_temperature_bounds.py::test_invalid_bypassed_task_input_never_reaches_model_or_prompt[1-initial_temperature_a]
+ERROR tests/unit/test_temperature_bounds.py::test_invalid_bypassed_task_input_never_reaches_model_or_prompt[1-initial_temperature_b]
+ERROR tests/unit/test_verdict_summary.py::test_summary_files_keep_complete_codes_and_never_overwrite
+ERROR tests/unit/test_verdict_summary.py::test_saved_raw_canonical_analysis_never_reruns_and_preserves_bytes
+ERROR tests/unit/test_verdict_summary.py::test_saved_aggregation_separates_extension_from_canonical
+ERROR tests/unit/test_verdict_summary.py::test_comparison_requires_at_least_two_conditions_before_creating_output
+ERROR tests/unit/test_verdict_summary.py::test_saved_aggregation_preserves_unavailable_oracle_counts
+548 passed, 135 errors in 26.65s

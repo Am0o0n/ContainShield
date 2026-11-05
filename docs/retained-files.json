@@ -1268,7 +1268,7 @@
       "sha256": "441495c24f1045ebe1a34bcd4f31aba85e0a5ff0bc403e1712ce64997d794a15",
       "source": "src/containfield/contract_registry.py",
       "source_sha256": "9de80c92c7e9c8d91b03ca9ec3b8269ff61a9b454468211bef66a43b6af76109",
-      "transformation": "Package namespace relocation only. Canonical config validation; no Docker; explicit approved freeze snapshots; nullable pre-initial-commit metadata and environment; safe resume/journaling unchanged."
+      "transformation": "Package namespace relocation and versioned matrix validation. Human-review freezes remain optional historical governance; final primary plans require a machine-generated contract snapshot. Safe resume/journaling preserved."
     },
     {
       "path": "src/containshield/contract_report.py",

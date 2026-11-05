@@ -1,0 +1,6 @@
+git diff --check
+All primary count/physical/timing values, adviser timing rows and task-generation timing rows match the preserved measurement receipt.
+All 40 receipt input hashes still match; original evidence remains unchanged.
+Figure SVG XML parses successfully.
+All 38 local Markdown link targets exist across README and the five companion/report documents.
+git diff --check passed.

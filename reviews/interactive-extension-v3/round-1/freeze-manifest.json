@@ -1,0 +1,9 @@
+{
+  "version": "qwen-task-freeze-v3",
+  "status": "DRAFT_NOT_APPROVED",
+  "source_tree_sha256": "a99201d3cecd95944929889ca235293dee717c5cff160743425b3f23d2b0ad41",
+  "config_sha256": "9012145b23e5a663501a128a4309f7a0f69af9e567170ac1d9fbc77bbd1534db",
+  "approval_path": "reviews/interactive-extension-v3/round-1/approval.json",
+  "approval_sha256": "1fae6f2625226f478e988e57e4e7c2f93794b8c14c8434679077eb7ba895f63a",
+  "human_approved": false
+}

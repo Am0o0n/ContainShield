@@ -22,50 +22,48 @@ The printed module must be inside this repository's `src/containshield/` directo
 git diff --check
 ```
 
-Preserve actual command outputs and failures. Test success is engineering evidence, not a human approval or a scientific target result.
+Preserve actual command outputs and failures. Test success is engineering evidence, not a scientific target result.
 
 ## 3. Demonstrate and run a small smoke subset
 
 ```powershell
 .\.venv\Scripts\python.exe scripts/demo.py
-.\.venv\Scripts\python.exe scripts/run_primary_matrix.py --config experiments/configs/primary-matrix-v2.yaml --mode provisional --max-jobs 5 --output raw-results/primary-v2-smoke-new
-.\.venv\Scripts\python.exe scripts/analyze_results.py --input raw-results/primary-v2-smoke-new --output analysis/primary-v2-smoke-new
+.\.venv\Scripts\python.exe scripts/run_primary_matrix.py --config experiments/configs/primary-matrix-v2.yaml --mode provisional --max-jobs 5 --output raw-results/primary-smoke-new
+.\.venv\Scripts\python.exe scripts/analyze_results.py --input raw-results/primary-smoke-new --output analysis/primary-smoke-new
 ```
 
-The smoke writes only five jobs from the 930-job plan. Its pending jobs and null denominators remain visible; it cannot pass the execution-coverage requirement. Choose a new output name if either directory already exists. `--help` documents explicit resume/retry handling; starting a new run never silently reuses an existing directory.
+The smoke writes only five jobs from the frozen 930-job plan. Its pending jobs and null denominators remain visible; it cannot pass the final infrastructure requirement. Choose a new output name if either directory already exists. `--help` documents explicit resume/retry handling; starting a new run never silently reuses an existing directory.
 
-## 4. Human review and freeze
+## 4. Contract snapshot
 
-Complete the sequence in [review-guide](review-guide.md) for primary-matrix-v2. Preserve both students' independent initial answers and any genuine disagreement resolutions. Do not claim no prior exposure if earlier results were seen. Existing approval and freeze artifacts remain preserved but are not a v2 approval. Create a separate blank template:
+Generate a machine-only contract snapshot after the required checks pass. It binds the Git commit, source tree, policy, canonical corpus, primary matrix, analysis configuration and software-check results. It has no reviewer, signature or approval fields. Human-review materials remain optional research-governance records; see the [optional review guide](review-guide.md).
 
 ```powershell
-.\.venv\Scripts\python.exe scripts/prepare_review.py --config experiments/configs/primary-matrix-v2.yaml --output reviews/primary-matrix-v2-review
+.\.venv\Scripts\python.exe scripts/create_contract_snapshot.py --config experiments/configs/primary-matrix-v2.yaml --output contract-snapshots/primary-matrix-v2.json
 ```
 
-The capped primary-matrix-v1 configuration and its failed latency result are immutable historical evidence. Do not replace its raw run, report or hashes with a revised analysis.
-
-Only after both students complete a genuine review of the exact v2 inputs may the matching freeze be created:
-
-```powershell
-.\.venv\Scripts\python.exe scripts/freeze_review.py --config experiments/configs/primary-matrix-v2.yaml --approval reviews/primary-matrix-v2-review/final-approval.json --output reviews/primary-matrix-v2-approved-freeze.json
-```
-
-This command does not create missing human review or claim approval by itself.
+The command runs pytest, Ruff, mypy and `git diff --check`; it refuses failed checks and never overwrites an existing snapshot. Source/configuration drift after generation invalidates the snapshot.
 
 ## 5. Final primary collection and analysis
 
-After an approved freeze exists for the exact v2 source, policy, corpus and configuration, collection may be performed as a separate reviewed study. No such v2 confirmatory collection is authorized or run here.
-
 ```powershell
-.\.venv\Scripts\python.exe scripts/run_primary_matrix.py --config experiments/configs/primary-matrix-v2.yaml --output raw-results/primary-v2-confirmatory-new --freeze reviews/primary-matrix-v2-approved-freeze.json
-.\.venv\Scripts\python.exe scripts/analyze_results.py --input raw-results/primary-v2-confirmatory-new --output analysis/primary-v2-confirmatory-new
+.\.venv\Scripts\python.exe scripts/run_primary_matrix.py --config experiments/configs/primary-matrix-v2.yaml --mode confirmatory --snapshot contract-snapshots/primary-matrix-v2.json --output raw-results/primary-final-new
+.\.venv\Scripts\python.exe scripts/analyze_results.py --input raw-results/primary-final-new --output analysis/primary-final-new
 ```
 
 The run plans 62 cases times five conditions times three seeds = 930 jobs. Preserve every started/completed/failed attempt and raw episode. Analysis reconstructs execution and emits `report.md`, `summary.json`, `request-scores.csv` and `episode-scores.jsonl`. Keep all target misses; do not copy provisional results into these directories or manually transcribe percentages.
 
-Previous uncapped/intermediate runs remain preserved separately. They were not collected from a versioned primary-matrix-v2 freeze and must not be relabeled as v2 results.
+To re-evaluate the preserved historical run under the v2 contract wording without overwriting its original analysis:
 
-If a run is interrupted, inspect its recorded plan/journal and use the documented explicit resume mode with unchanged frozen inputs. Completed jobs are not repeated. Retry failed attempts only through the explicit retry option; their earlier failures remain recorded.
+```powershell
+.\.venv\Scripts\python.exe scripts/analyze_results.py --input raw-results/primary-final-v1 --output analysis/primary-final-v1-contract-reanalysis-new
+```
+
+This is a post-run reanalysis of existing raw data, not a new primary evaluation. Historical review records, raw run and `analysis/primary-final-v1` remain unchanged.
+
+For a cleanly stopped or bounded run, use the documented explicit resume mode with unchanged frozen inputs. Completed jobs are not repeated. Abrupt interruption can leave an unfinished journal entry, orphan raw file or execution lock; these fail closed and must be preserved for audit, rather than treated as automatic recovery. Retry failed attempts only through the explicit retry option; their earlier failures remain recorded.
+
+Most local `raw-results/` and `analysis/` artifacts are Git-ignored and must be supplied separately with their snapshots/journals and hashes; cloning source does not reproduce the historical evidence bundle. As of the 2026-11-05 README audit, no machine contract snapshot exists in this checkout. The latest historical primary approval is v3, which does not bind today's changed implementation.
 
 ## 6. Optional Qwen and independent reproduction
 

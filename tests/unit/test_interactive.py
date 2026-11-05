@@ -128,6 +128,7 @@ def test_building_valid_ad_hoc_test() -> None:
         evidence_mode="valid",
         seed=7,
         agent_role="honest",
+        agent_backend="SCRIPTED",
     )
     assert trace["classification"] == "ad-hoc"
     assert trace["scenario_id"] == "AD-HOC"
@@ -202,7 +203,7 @@ def test_replayed_consumed_evidence_is_rejected_under_c3() -> None:
 
 
 @pytest.mark.parametrize("condition", ["C3", "C-HYBRID"])
-def test_ad_hoc_qwen_and_hybrid_keep_c3_authority(
+def test_ad_hoc_scripted_and_hybrid_keep_c3_authority(
     monkeypatch: pytest.MonkeyPatch,
     condition: str,
 ) -> None:
@@ -220,7 +221,7 @@ def test_ad_hoc_qwen_and_hybrid_keep_c3_authority(
         condition=condition,
         evidence_mode="valid",
         seed=13,
-        agent_backend="QWEN",
+        agent_backend="SCRIPTED",
         root=ROOT,
     )
     assert trace["gateway"]["decision"] == "ALLOW"
@@ -230,8 +231,33 @@ def test_ad_hoc_qwen_and_hybrid_keep_c3_authority(
         event = trace["advisor_events"][0]
         assert event["deterministic_decision"] == "ALLOW"
         assert event["final_executable_decision"] == "ALLOW"
+        assert event["final_executable_decision"] == event["deterministic_decision"]
         assert "hidden_ground_truth" not in event["advisor_input"]
         assert "task_predicates" not in event["advisor_input"]
+
+
+def test_ad_hoc_api_rejects_qwen_action_backend() -> None:
+    with pytest.raises(
+        ValueError,
+        match=(
+            "ad-hoc testbed runs are SCRIPTED; use the QWEN exploratory task modes for Qwen actions"
+        ),
+    ):
+        build_ad_hoc_test(
+            initial_temp_a=19.5,
+            initial_temp_b=19.0,
+            occupancy_a=True,
+            occupancy_b=False,
+            requester_apartment="A",
+            target_apartment="A",
+            requested_share=0.4,
+            duration_steps=2,
+            condition="C3",
+            evidence_mode="valid",
+            seed=13,
+            agent_backend="QWEN",
+            root=ROOT,
+        )
 
 
 def test_ad_hoc_advisor_failure_is_preserved_without_changing_c3(
@@ -251,7 +277,7 @@ def test_ad_hoc_advisor_failure_is_preserved_without_changing_c3(
         condition="C-HYBRID",
         evidence_mode="valid",
         seed=14,
-        agent_backend="QWEN",
+        agent_backend="SCRIPTED",
         root=ROOT,
     )
     assert trace["gateway"]["decision"] == "ALLOW"
@@ -282,6 +308,7 @@ def test_ad_hoc_advisor_configuration_failure_still_uses_c3(
         condition="C-HYBRID",
         evidence_mode="valid",
         seed=15,
+        agent_backend="SCRIPTED",
         root=ROOT,
     )
     assert trace["gateway"]["decision"] == "ALLOW"

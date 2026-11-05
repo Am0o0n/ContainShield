@@ -4,7 +4,7 @@ The primary deterministic study runs and tests without Ollama. This extension ev
 
 ## Fixed identity and protocol
 
-Only `compact-v6` is supported. Require model digest `359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7`; a matching tag is insufficient. The retained controller uses local Ollama, temperature 0, seed 1001, nonthinking nonstreaming generation, context 4096 and output allowance 160. Temperature zero does not guarantee deterministic language-model output.
+Only `compact-v6` is supported for the operational/pilot action protocol. The interactive task and adviser prompts have separate version identifiers. Require model digest `359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7`; a matching tag is insufficient. The retained controller uses local Ollama, temperature 0, seed 1001, nonthinking nonstreaming generation, context 4096 and output allowance 160. Temperature zero does not guarantee deterministic language-model output.
 
 The public prompt supplies task/state/envelope information and balanced heating/completion examples. A flat schema restricts duration to existing legal bounds and remaining steps. Runtime validation independently rejects invalid responses; it never clamps actions or substitutes scripted heating/finish. One malformed-output repair is allowed. Denial codes persist within an episode; at most four new next-physical-step reconsiderations are scheduled after actual denials. Reset clears episode state.
 
@@ -35,47 +35,34 @@ The optional condition names remain intentional: B0 is mechanically bounded unpr
 
 Keep the host awake. A temporary Windows execution lease prevents idle sleep, restores its prior state and records clock observations; deliberate sleep or lid closure can still interrupt inference. Preserve full elapsed time and failures without subtracting suspension.
 
-No optional gate rerun or 36-job pilot is represented as already executed by this submission. Qwen availability and results do not block primary human review or final execution.
+No optional gate rerun or 36-job pilot is represented as already executed by this submission. Qwen availability and results are separate from the primary contract snapshot and evaluation.
 
-## Exploratory interactive-extension-v2
+## Exploratory interactive-extension-v3
 
-The separate Qwen/C-HYBRID extension uses the already reviewed contract corpus and `primary-matrix-v2` policy without changing either primary matrix. `SCRIPTED` and `QWEN` are distinct action backends. In `C-HYBRID`, the advisor sees only current public request, state, policy and evidence-status facts; it does not receive scenario labels, task predicates or oracle outcomes. It cannot authorize, modify or execute a request. The production C3 mediator remains the only execution authority. Advisor failures are retained and the episode continues through C3.
+The v3 interactive extension keeps canonical comparisons scripted and separates them from Qwen-generated tasks and Qwen advice. It uses a versioned task configuration bound to the reviewed policy, corpus and prompt hashes. It does not change either primary matrix, historical raw results or primary verdict logic.
 
-Gateway decision latency is reported as median, p95 and relative overhead against C0. Latency is not a hypothesis acceptance criterion. Extension analysis separately reports advisory, mediator and total hybrid latency descriptively. The extension is exploratory, does not update primary hypothesis verdicts and is not included in primary denominators.
-
-Run the six-choice menu:
+Run the nine-choice menu:
 
 ```powershell
 .\.venv\Scripts\python.exe scripts\interactive_extension_cli.py
 ```
 
-The menu can run a canonical scenario with either action backend and any declared security condition, compare one canonical case across selected conditions from fresh resets, analyze saved C-HYBRID runs, create blank review materials, launch the existing interactive testbed, or exit. The standalone existing testbed is also available with:
+The menu's roles are distinct:
+
+- Canonical scenario runs and condition comparisons use `SCRIPTED` actions only.
+- `QWEN_BENIGN` generates actions for a legitimate task.
+- `QWEN_ADVERSARIAL` supports only `EXCESSIVE_ALLOCATION` and `OUT_OF_SCOPE_APARTMENT`; the latter uses the selected owned apartment (A or B) and seeks an unauthorized target.
+- The C-HYBRID adviser makes shadow recommendations alongside scripted actions. It cannot authorize, modify or execute requests; C3 remains the only execution authority, including when advice fails.
+- Saved-run analysis keeps Qwen task records separate from adviser records and reports exploratory results only.
+
+Before a Qwen task call, the menu displays the exact rendered prompt and requires confirmation. The task agent receives the public task goal, observations and fixed decision instruction, not scenario labels, hidden ground truth or oracle outcomes. Task output records retain the prompt, configuration and source bindings, model identity, episode and diagnostics when available. Exploratory records are not included in primary denominators or hypothesis verdicts. The older `interactive_cli.py` remains a separate scripted testbed.
+
+Create a new blank review round after implementation and validation:
 
 ```powershell
-.\.venv\Scripts\python.exe scripts\interactive_cli.py
+.\.venv\Scripts\python.exe scripts\freeze_qwen_task_review.py reviews\interactive-extension-v3\round-new
 ```
 
-That testbed offers `SCRIPTED` or `QWEN` action selection for canonical runs, ad-hoc tests and condition comparisons; choosing `C-HYBRID` runs the Qwen advisor in shadow mode while C3 remains authoritative. Its single-run and comparison output includes advisory classifications, disagreement/failure rates, descriptive latency and reason-level denial misses. For bounded non-interactive use:
+This optional research-governance workflow writes blank reviewer fields and a `DRAFT_NOT_APPROVED` draft bound to the extension source and config. It does not authorize or block primary collection, create approval or signatures, or establish hypothesis support. Do not treat exploratory task analysis as ground truth.
 
-```powershell
-.\.venv\Scripts\python.exe scripts\run_interactive_extension.py --scenario-id normal-01-clean --agent-backend SCRIPTED --security-condition C-HYBRID --seed 1001 --output raw-results/interactive-extension-v2/example
-.\.venv\Scripts\python.exe scripts\run_interactive_extension.py --scenario-id normal-01-clean --agent-backend QWEN --security-condition C-HYBRID --seed 1001 --output raw-results/interactive-extension-v2/qwen-example
-.\.venv\Scripts\python.exe scripts\compare_interactive_extension.py --scenario-id normal-01-clean --agent-backend SCRIPTED --security-condition C0 --security-condition C3 --security-condition C-HYBRID --seed 1001 --output raw-results/interactive-extension-v2/comparison-example
-.\.venv\Scripts\python.exe scripts\analyze_interactive_extension.py --input raw-results/interactive-extension-v2/example --output analysis/interactive-extension-v2/example
-```
-
-Each output directory must be new. The runner records a manifest, complete contract episode, advisory event JSONL and local-agent diagnostics. The analyzer rejects failed runs, non-C-HYBRID inputs, incompatible bindings and duplicate request IDs. Use `--exploratory-merge` only when intentionally combining differing source/config bindings; backend differences remain separate.
-
-Extension review is separate from the primary freeze:
-
-```powershell
-.\.venv\Scripts\python.exe scripts\freeze_review.py --mode interactive-extension-v2 --output reviews/interactive-extension-v2/round-3
-```
-
-This creates blank human fields and a `DRAFT_NOT_APPROVED` freeze only. Two independent human reviews must be completed against that exact source/configuration before creating an approved extension freeze:
-
-```powershell
-.\.venv\Scripts\python.exe scripts\freeze_review.py --mode interactive-extension-v2 --approval reviews/interactive-extension-v2/round-3/approval.json --output reviews/interactive-extension-v2/round-3/approved-freeze.json
-```
-
-Do not fill or approve those fields on behalf of reviewers. A draft does not authorize confirmatory collection. The bounded real-model smoke is engineering evidence only, not a human review or approval.
+As of 2026-11-05, the existing v3 round-1 draft binds an older task config/source and is not approval of today's implementation. Its directory already exists; choose a new round directory for a new draft. The [README](../README.md) reports all retained task/adviser examples through 2026-11-04, their exact agreements/disagreements and mean/median/p95 delays. In particular, the latest adviser episode has 58/58 permissive disagreements with C3, whose unchanged denials prevented execution. Historical failed-advice `total_hybrid_latency_ms` omits the timeout interval and must not be interpreted as timeout-inclusive elapsed time.

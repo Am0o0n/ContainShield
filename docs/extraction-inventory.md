@@ -28,7 +28,7 @@ The compact retained-file manifest is [retained-files.json](retained-files.json)
 | Historical raw-results collections, diagnosis scratch and superseded reports | Preserve in the archive; do not relabel development results as final submission outcomes. |
 | Duplicate root/provisional/candidate scenario trees | Exact 62 selected payloads are retained once under `scenarios/final-v1`. |
 | Superseded Qwen protocol implementations and their legacy-only tests | Only compact-v6 is supported; equivalent current behavior receives focused tests. |
-| Obsolete approval forms and Docker-dependent approval services | Replaced in this repository by typed, independent two-student review; Docker is not a prerequisite. |
+| Historical approval forms and Docker-dependent governance services | Preserved as optional research-governance records; a machine-generated contract snapshot is the execution reproducibility gate. |
 | FastAPI/device-service front ends and development-only builders/diagnostic CLIs | Primary simulation and its evidence/security boundary execute in process; no real-device integration. |
 | Development conversations and attachments | Not project runtime or course artifacts. |
 | Historical Qwen gate `snapshot/` trees | Would duplicate the entire development source/corpus and unsupported protocols; raw evidence remains byte-identical and separately verified. |

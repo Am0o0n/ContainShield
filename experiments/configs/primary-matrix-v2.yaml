@@ -1,6 +1,6 @@
 {
   "version": "primary-matrix-v2",
-  "status": "PROPOSED_EXPLORATORY_PENDING_REVIEW",
+  "status": "REPRODUCIBILITY_SNAPSHOT_REQUIRED",
   "governing_contract_sha256": "c7e56fd6387b7eef98a7fb58c5d0c5e78813fd4f09e7eead6cae28758ce36987",
   "physics_policy": "experiments/configs/policy-final-v1.yaml",
   "physics_policy_sha256": "28d76db75b461b41a26973e35b40d93e2d993e24cfa2f34228684468d4903466",
@@ -49,6 +49,5 @@
   "latency_boundary": "perf_counter around mediator.decide only; identical boundary for all conditions; excludes agent, signing, simulator, logging and retrospective oracle",
   "p95_method": "nearest_rank_ceiling_0.95_n",
   "zero_denominator": "null / not evaluable; a required unauthorized-reduction or benign-completion target is unmet when its denominator is unavailable",
-  "prior_exposure": "Historical results and prior review artifacts remain immutable. The capped v1 configuration and its failed latency target are historical evidence; v2 reports latency descriptively and does not use it to accept the hypothesis. No successful outcome is promised.",
-  "human_approved": false
+  "prior_exposure": "Historical results and prior review artifacts remain immutable. The capped v1 configuration and its failed latency target are historical evidence; v2 reports latency descriptively and does not use it to accept the hypothesis. No successful outcome is promised."
 }

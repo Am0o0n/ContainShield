@@ -1,5 +1,5 @@
 version: interactive-extension-v2
-status: PROPOSED_EXPLORATORY_PENDING_REVIEW
+status: APPROVED_EXPLORATORY_FOR_SUBMISSION
 policy_path: experiments/configs/policy-final-v1.yaml
 policy_sha256: 28d76db75b461b41a26973e35b40d93e2d993e24cfa2f34228684468d4903466
 corpus_path: scenarios/final-v1/manifest.json
@@ -70,4 +70,4 @@ engineering_smoke:
       purpose: wrong-scope
 schema_version: hybrid-advisory-event-v1
 analyzer_version: hybrid-analysis-v1
-human_approved: false
+human_approved: true

@@ -10,7 +10,6 @@ from typing import cast
 from containshield.contract_corpus import load_contract_corpus
 from containshield.hybrid_extension import (
     CONDITIONS,
-    AgentBackend,
     SecurityCondition,
     run_interactive_case,
 )
@@ -19,7 +18,6 @@ from containshield.hybrid_extension import (
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--scenario-id", required=True)
-    parser.add_argument("--agent-backend", choices=("SCRIPTED", "QWEN"), required=True)
     parser.add_argument("--security-condition", choices=CONDITIONS, required=True)
     parser.add_argument("--seed", type=int, default=1001)
     parser.add_argument("--output", type=Path, required=True)
@@ -35,7 +33,7 @@ def main(argv: list[str] | None = None) -> int:
         parser.error(f"unknown scenario ID: {args.scenario_id}")
     result = run_interactive_case(
         case,
-        agent_backend=cast(AgentBackend, args.agent_backend),
+        agent_backend="SCRIPTED",
         security_condition=cast(SecurityCondition, args.security_condition),
         seed=args.seed,
         output=output,

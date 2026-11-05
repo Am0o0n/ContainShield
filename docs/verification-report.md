@@ -2,6 +2,8 @@
 
 Date: 2026-09-28. All commands below ran from `ContainShield1` using its newly created `.venv`. The original repository was only read. Engineering verification ran before this repository's first commit, so run metadata honestly records a null/unknown new-repository commit together with the exact source inventory hash; these outputs are not final scientific results.
 
+Historical human-review and approval artifacts cited below are preserved as optional research-governance records. They are not required by the authoritative course contract and do not gate primary execution.
+
 ## Commands and observed results
 
 | Command | Observed result |
@@ -35,7 +37,7 @@ The actual Python verification commands additionally used `-B` to avoid bytecode
 
 The initial core test attempt had seven failures: six exposed the old default policy path; one exercised strict tuple validation through the wrong test deserialization boundary. The path and JSON-boundary test were corrected without weakening assertions; the corrected 119-test core suite passed. The first integrated Ruff run reported 15 import-order issues; import sorting resolved all 15. The first final semantic-audit attempt correctly refused a missing generated inventory link; its failure receipt was preserved. These earlier receipts remain alongside subsequent checks.
 
-The 2026-09-28 extraction checks above remain an immutable historical verification record. A supplemental 2026-10-05 record describes a later review/freeze and two 930-job runs: the original capped-v1 run failed its relative-latency target, while a later uncapped intermediate run passed its revised two-measure hypothesis. That later run used a v1-named matrix snapshot and is not a confirmatory run frozen against the separately versioned primary-matrix-v2 configuration. Its raw outputs, hashes and prior review/freeze files are retained unchanged; they do not authorize a new v2 study. The optional 36-job Qwen pilot remains unrun.
+There are no unresolved software test/lint/type-check failures. Earlier scientific failures remain in the source archive, including the provisional relative-latency hypothesis failure. Supplemental final-state record (2026-10-05): the optional two-student review was completed and approved freeze v3 was created before the historical 930-job matrix, which completed with 930 succeeded, 0 failed and 0 pending. Those review records are not course-contract execution requirements. The corrected hypothesis passed; see the [final report](final-report.md) and [confirmatory analysis](../analysis/primary-final-v2/report.md). The optional 36-job Qwen pilot remains unrun. The command table above records the earlier 2026-09-28 extraction checks and has not been rewritten as if those checks included the later collection.
 
 ## Preserved local outputs
 

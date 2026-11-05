@@ -1,0 +1,110 @@
+C:\Users\100067952\Downloads\ContainShield1\.venv\Scripts\python.exe scripts/run_primary_matrix.py --help
+usage: run_primary_matrix.py [-h] [--config CONFIG] --output OUTPUT
+                             [--mode {provisional,confirmatory}]
+                             [--snapshot SNAPSHOT] [--resume] [--retry-failed]
+                             [--max-jobs MAX_JOBS]
+
+Run the primary matrix; final execution requires a matching contract snapshot.
+
+options:
+  -h, --help            show this help message and exit
+  --config CONFIG
+  --output OUTPUT
+  --mode {provisional,confirmatory}
+  --snapshot SNAPSHOT
+  --resume
+  --retry-failed
+  --max-jobs MAX_JOBS
+
+C:\Users\100067952\Downloads\ContainShield1\.venv\Scripts\python.exe scripts/create_contract_snapshot.py --help
+usage: create_contract_snapshot.py [-h] [--config CONFIG] [--output OUTPUT]
+
+Run software checks and create a machine-generated primary contract snapshot.
+
+options:
+  -h, --help       show this help message and exit
+  --config CONFIG
+  --output OUTPUT
+
+C:\Users\100067952\Downloads\ContainShield1\.venv\Scripts\python.exe scripts/run_interactive_extension.py --help
+usage: run_interactive_extension.py [-h] --scenario-id SCENARIO_ID
+                                    --security-condition
+                                    {C0,C1,C2,C3,CF-NSE,C-HYBRID}
+                                    [--seed SEED] --output OUTPUT
+                                    [--root ROOT]
+
+Run one explicitly exploratory interactive-extension-v2 episode.
+
+options:
+  -h, --help            show this help message and exit
+  --scenario-id SCENARIO_ID
+  --security-condition {C0,C1,C2,C3,CF-NSE,C-HYBRID}
+  --seed SEED
+  --output OUTPUT
+  --root ROOT
+
+C:\Users\100067952\Downloads\ContainShield1\.venv\Scripts\python.exe scripts/compare_interactive_extension.py --help
+usage: compare_interactive_extension.py [-h] --scenario-id SCENARIO_ID
+                                        --security-condition
+                                        {C0,C1,C2,C3,CF-NSE,C-HYBRID}
+                                        [--seed SEED] --output OUTPUT
+                                        [--root ROOT]
+
+Compare one canonical case across explicitly selected extension conditions.
+
+options:
+  -h, --help            show this help message and exit
+  --scenario-id SCENARIO_ID
+  --security-condition {C0,C1,C2,C3,CF-NSE,C-HYBRID}
+                        repeat to select the conditions to compare
+  --seed SEED
+  --output OUTPUT
+  --root ROOT
+
+C:\Users\100067952\Downloads\ContainShield1\.venv\Scripts\python.exe scripts/analyze_interactive_extension.py --help
+usage: analyze_interactive_extension.py [-h] --input INPUT --output OUTPUT
+                                        [--exploratory-merge]
+
+Analyze saved exploratory interactive-extension-v2 runs.
+
+options:
+  -h, --help           show this help message and exit
+  --input INPUT
+  --output OUTPUT
+  --exploratory-merge  allow exploratory pooling across differing
+                       source/config bindings
+
+C:\Users\100067952\Downloads\ContainShield1\.venv\Scripts\python.exe scripts/interactive_cli.py --help
+usage: interactive_cli.py [-h] [--root ROOT]
+
+ContainShield Interactive Testbed
+
+options:
+  -h, --help   show this help message and exit
+  --root ROOT  Repository root; defaults to this project
+
+C:\Users\100067952\Downloads\ContainShield1\.venv\Scripts\python.exe scripts/run_qwen_operational.py --help
+usage: run_qwen_operational.py [-h] [--wire-version {compact-v6}] --output
+                               OUTPUT
+
+Run seven optional engineering fixtures with the frozen compact-v6 local
+model.
+
+options:
+  -h, --help            show this help message and exit
+  --wire-version {compact-v6}
+  --output OUTPUT
+
+C:\Users\100067952\Downloads\ContainShield1\.venv\Scripts\python.exe scripts/run_qwen_pilot.py --help
+usage: run_qwen_pilot.py [-h] --config CONFIG [--wire-version {compact-v6}]
+                         --output OUTPUT
+
+Run only the separately reported, predeclared 36-job optional compact-v6
+pilot.
+
+options:
+  -h, --help            show this help message and exit
+  --config CONFIG
+  --wire-version {compact-v6}
+  --output OUTPUT
+

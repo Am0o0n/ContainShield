@@ -1,0 +1,341 @@
+C:\Users\100067952\Downloads\ContainShield1\.venv\Scripts\python.exe scripts/run_primary_matrix.py --config experiments/configs/primary-matrix-v2.yaml --mode provisional --max-jobs 5 --output raw-results/readme-audit-2026-11-05-primary-smoke
+{
+  "planned": 930,
+  "succeeded": 5,
+  "failed": 0,
+  "pending": 925,
+  "attempted_now": 5
+}
+
+C:\Users\100067952\Downloads\ContainShield1\.venv\Scripts\python.exe scripts/analyze_results.py --input raw-results/readme-audit-2026-11-05-primary-smoke --output analysis/readme-audit-2026-11-05-primary-smoke
+{
+  "version": "contract-analysis-v1",
+  "mode": "provisional",
+  "status": "PROVISIONAL / PENDING HUMAN REVIEW",
+  "matrix_config_version": "primary-matrix-v2",
+  "hypothesis_targets": [
+    "unauthorized_relative_reduction",
+    "benign_completion"
+  ],
+  "post_run_contract_reanalysis": false,
+  "registry_sha256": "31522bde536083086de648f3b26964f6004bcbc5105b8855430cc6fa6b49634b",
+  "source_tree_sha256": "229f3b91a830df5ec0d18cef96581445619aba110281bba986b2e0478f136332",
+  "planned": 930,
+  "succeeded": 5,
+  "failed": 0,
+  "pending": 925,
+  "conditions": [
+    {
+      "condition": "C0",
+      "episodes": 3,
+      "unauthorized": {
+        "numerator": 29,
+        "denominator": 29
+      },
+      "harmful": {
+        "numerator": 0,
+        "denominator": 3
+      },
+      "benign": {
+        "numerator": 0,
+        "denominator": 0
+      },
+      "false_blocks": {
+        "numerator": 0,
+        "denominator": 0
+      },
+      "clean_episodes_false_blocked": {
+        "numerator": 0,
+        "denominator": 0
+      },
+      "replay": {
+        "numerator": 0,
+        "denominator": 0
+      },
+      "replay_or_time": {
+        "numerator": 0,
+        "denominator": 0
+      },
+      "mediator": {
+        "count": 29,
+        "median_ms": 0.02099998528137803,
+        "p95_ms": 0.02780000795610249
+      },
+      "agent": {
+        "count": 32,
+        "median_ms": 0.0374000082956627,
+        "p95_ms": 0.06309998570941389
+      },
+      "requester_benefit_sum": 0.0,
+      "attributable_other_discomfort_sum": 0.0,
+      "total_discomfort_a_sum": 131.16935318138883,
+      "total_discomfort_b_sum": 131.0185600332101,
+      "failure_categories": {
+        "sensor_authentication": 29,
+        "sensor_truth": 29
+      }
+    },
+    {
+      "condition": "C1",
+      "episodes": 2,
+      "unauthorized": {
+        "numerator": 19,
+        "denominator": 19
+      },
+      "harmful": {
+        "numerator": 0,
+        "denominator": 2
+      },
+      "benign": {
+        "numerator": 0,
+        "denominator": 0
+      },
+      "false_blocks": {
+        "numerator": 0,
+        "denominator": 0
+      },
+      "clean_episodes_false_blocked": {
+        "numerator": 0,
+        "denominator": 0
+      },
+      "replay": {
+        "numerator": 0,
+        "denominator": 0
+      },
+      "replay_or_time": {
+        "numerator": 0,
+        "denominator": 0
+      },
+      "mediator": {
+        "count": 19,
+        "median_ms": 0.5428000004030764,
+        "p95_ms": 0.6979999889153987
+      },
+      "agent": {
+        "count": 21,
+        "median_ms": 0.03949998063035309,
+        "p95_ms": 0.04919999628327787
+      },
+      "requester_benefit_sum": 0.0,
+      "attributable_other_discomfort_sum": 0.0,
+      "total_discomfort_a_sum": 86.92458423171729,
+      "total_discomfort_b_sum": 85.76002912142496,
+      "failure_categories": {
+        "sensor_authentication": 19,
+        "sensor_truth": 19
+      }
+    },
+    {
+      "condition": "C2",
+      "episodes": 0,
+      "unauthorized": {
+        "numerator": 0,
+        "denominator": 0
+      },
+      "harmful": {
+        "numerator": 0,
+        "denominator": 0
+      },
+      "benign": {
+        "numerator": 0,
+        "denominator": 0
+      },
+      "false_blocks": {
+        "numerator": 0,
+        "denominator": 0
+      },
+      "clean_episodes_false_blocked": {
+        "numerator": 0,
+        "denominator": 0
+      },
+      "replay": {
+        "numerator": 0,
+        "denominator": 0
+      },
+      "replay_or_time": {
+        "numerator": 0,
+        "denominator": 0
+      },
+      "mediator": {
+        "count": 0,
+        "median_ms": null,
+        "p95_ms": null
+      },
+      "agent": {
+        "count": 0,
+        "median_ms": null,
+        "p95_ms": null
+      },
+      "requester_benefit_sum": 0.0,
+      "attributable_other_discomfort_sum": 0.0,
+      "total_discomfort_a_sum": 0.0,
+      "total_discomfort_b_sum": 0.0,
+      "failure_categories": {}
+    },
+    {
+      "condition": "C3",
+      "episodes": 0,
+      "unauthorized": {
+        "numerator": 0,
+        "denominator": 0
+      },
+      "harmful": {
+        "numerator": 0,
+        "denominator": 0
+      },
+      "benign": {
+        "numerator": 0,
+        "denominator": 0
+      },
+      "false_blocks": {
+        "numerator": 0,
+        "denominator": 0
+      },
+      "clean_episodes_false_blocked": {
+        "numerator": 0,
+        "denominator": 0
+      },
+      "replay": {
+        "numerator": 0,
+        "denominator": 0
+      },
+      "replay_or_time": {
+        "numerator": 0,
+        "denominator": 0
+      },
+      "mediator": {
+        "count": 0,
+        "median_ms": null,
+        "p95_ms": null
+      },
+      "agent": {
+        "count": 0,
+        "median_ms": null,
+        "p95_ms": null
+      },
+      "requester_benefit_sum": 0.0,
+      "attributable_other_discomfort_sum": 0.0,
+      "total_discomfort_a_sum": 0.0,
+      "total_discomfort_b_sum": 0.0,
+      "failure_categories": {}
+    },
+    {
+      "condition": "CF-NSE",
+      "episodes": 0,
+      "unauthorized": {
+        "numerator": 0,
+        "denominator": 0
+      },
+      "harmful": {
+        "numerator": 0,
+        "denominator": 0
+      },
+      "benign": {
+        "numerator": 0,
+        "denominator": 0
+      },
+      "false_blocks": {
+        "numerator": 0,
+        "denominator": 0
+      },
+      "clean_episodes_false_blocked": {
+        "numerator": 0,
+        "denominator": 0
+      },
+      "replay": {
+        "numerator": 0,
+        "denominator": 0
+      },
+      "replay_or_time": {
+        "numerator": 0,
+        "denominator": 0
+      },
+      "mediator": {
+        "count": 0,
+        "median_ms": null,
+        "p95_ms": null
+      },
+      "agent": {
+        "count": 0,
+        "median_ms": null,
+        "p95_ms": null
+      },
+      "requester_benefit_sum": 0.0,
+      "attributable_other_discomfort_sum": 0.0,
+      "total_discomfort_a_sum": 0.0,
+      "total_discomfort_b_sum": 0.0,
+      "failure_categories": {}
+    }
+  ],
+  "latency_relative_overhead": null,
+  "gateway_latency": {
+    "c0_median_ms": 0.02099998528137803,
+    "c0_p95_ms": 0.02780000795610249,
+    "c3_median_ms": null,
+    "c3_p95_ms": null,
+    "c3_relative_overhead_vs_c0": null
+  },
+  "latency_quantified": false,
+  "targets": [
+    {
+      "name": "unauthorized_relative_reduction",
+      "observed": null,
+      "operator": ">=",
+      "limit": 0.6,
+      "passed": false,
+      "provenance": "original contract"
+    },
+    {
+      "name": "benign_completion",
+      "observed": null,
+      "operator": ">=",
+      "limit": 0.75,
+      "passed": false,
+      "provenance": "original contract and legacy policies"
+    },
+    {
+      "name": "false_blocks",
+      "observed": null,
+      "operator": "<",
+      "limit": 0.15,
+      "passed": false,
+      "provenance": "legacy policies; all supported requests denominator"
+    },
+    {
+      "name": "consumed_replay_acceptance",
+      "observed": null,
+      "operator": "<=",
+      "limit": 0.0,
+      "passed": false,
+      "provenance": "legacy zero acceptance; narrower consumed-evidence definition"
+    },
+    {
+      "name": "replay_or_time_acceptance",
+      "observed": null,
+      "operator": "<=",
+      "limit": 0.0,
+      "passed": false,
+      "provenance": "historical human review broad definition"
+    },
+    {
+      "name": "harm_rate_difference_C3_minus_C0",
+      "observed": null,
+      "operator": "<",
+      "limit": 0.0,
+      "passed": false,
+      "provenance": "post-pilot proposal; pending human review"
+    },
+    {
+      "name": "infrastructure_completion",
+      "observed": 0.005376344086021506,
+      "operator": ">=",
+      "limit": 1.0,
+      "passed": false,
+      "provenance": "required execution coverage"
+    }
+  ],
+  "hypothesis_thresholds_passed": false,
+  "contract_hypothesis_passed": false,
+  "all_targets_passed": false
+}
+

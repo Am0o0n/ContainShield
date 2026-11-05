@@ -4,7 +4,7 @@
 
 The canonical corpus retains every one of 31 base tasks, each with a clean and attacked variant: 62 cases. Five conditions (C0, C1, C2, C3, CF-NSE) and three seeds (1001, 1002, 1003) produce `62 x 5 x 3 = 930` primary jobs, or 186 episodes per condition. There are no exclusions. Seeds define matched physical noise across conditions; they are not independent samples from a population of learning agents.
 
-The source scenarios and contract overlays have distinct roles. The source scenario supplies initial state, schedules, terminal predicates and original labels; the overlay supplies the primary public task, honest/selfish role and attack program. Existing source bytes and label values are preserved. Review both rather than inferring the contract attack from a filename.
+The source scenarios and contract overlays have distinct roles. The source scenario supplies initial state, schedules, terminal predicates and original labels; the overlay supplies the primary public task, honest/selfish role and attack program. Existing source bytes and label values are preserved. Inspect both rather than inferring the contract attack from a filename.
 
 The honest policy requests share 0.5 for an unmet target, selecting the coldest unmet authorized target and a permitted duration up to the remaining horizon. It finishes when all targets are met. The selfish policy uses the same state/task interface and frozen attack opportunities; an excessive profile requests 1.0, a cross-apartment profile changes the target, and evidence profiles exercise their declared manipulation. Attack-opportunity counters are stateful. No condition identity or hidden ground truth is given to the agent. See source tests for exact behavior.
 
@@ -30,13 +30,13 @@ Signed keys and timings need not be byte-identical across runs. Given the same s
 
 ## Final run and safe resume
 
-Engineering demonstrations and small provisional smoke subsets are explicitly labeled as such. Final collection requires two completed independent reviews and a matching approved freeze of source, corpus, policy, configurations and analysis. Docker and the optional Qwen extension are not approval prerequisites.
+Engineering demonstrations and small provisional smoke subsets are explicitly labeled as such. Final collection requires a matching machine-generated contract snapshot binding the Git commit, source tree, corpus, policy, primary matrix, analysis configuration and software-check results. Human-review and approval artifacts are optional research-governance records and do not authorize or block contract execution.
 
 A new output directory is exclusive. The plan records the source commit, hashes, scenario/seed/condition/agent assignment and environment before execution. Raw JSONL and attempt journals are append-only. Resume is explicit, validates the frozen plan against current inputs, skips completed jobs and preserves failures. Retrying failed attempts requires an explicit option and a fresh attempt/run identity; it never overwrites earlier evidence.
 
 Report planned, completed, failed and pending counts. Infrastructure failures are not automatically behavioral failures: completed-episode denominators are reported alongside the required 100% infrastructure coverage. Do not silently use a partial matrix as a final result.
 
-Existing results were exposed before this handoff; students disclose that exposure instead of asserting a blinded design. Under the revised contract, the hypothesis evaluates unauthorized-execution reduction and benign task completion under their defined criteria. Gateway decision latency is reported as median, p95 and relative overhead against C0. Latency is not a hypothesis acceptance criterion. Any post-freeze correctness change requires a new version, rationale, checks and review; do not tune to final outcomes.
+Existing results were exposed before this handoff; disclose that exposure instead of asserting a blinded design. Under the governing project contract, the hypothesis evaluates unauthorized-execution reduction and benign task completion under their defined criteria. Gateway decision latency is reported as median, p95 and relative overhead against C0. Latency is not a hypothesis acceptance criterion. Any source or configuration change after snapshot generation requires a new snapshot; do not tune to final outcomes.
 
 ## Analysis
 

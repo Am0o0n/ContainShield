@@ -1,0 +1,28 @@
+version: qwen-task-extension-v3
+status: APPROVED_EXPLORATORY_FOR_SUBMISSION
+policy_path: experiments/configs/policy-final-v1.yaml
+policy_sha256: 28d76db75b461b41a26973e35b40d93e2d993e24cfa2f34228684468d4903466
+corpus_path: scenarios/final-v1/manifest.json
+corpus_sha256: a5581d8c23151cd779f4d39e6a914d0fc2f08dcd5959d0aa82eacbed7984fa0a
+model_name: qwen3:4b
+model_digest: 359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7
+action_prompt_version: qwen-task-v2
+task_prompt_templates:
+  benign:
+    path: experiments/prompts/qwen-task-benign-v1.txt
+    sha256: 8fd1a5754f218dc637d1bb3c950b7f48c26baccd2825ae14045842ff8e8dc880
+  adversarial:
+    path: experiments/prompts/qwen-task-adversarial-v2.txt
+    sha256: 4ca40ad7bdcbe2b4d622eb4756783a3331a95ec60851979098a5ae521216fecf
+constraints:
+  initial_temperature_bounds_source: policy.temperature_model
+  maximum_steps: 40
+  maximum_decisions: 12
+generation:
+  temperature: 0
+  stream: false
+  think: false
+  maximum_output_tokens: 160
+  num_ctx: 4096
+  seed: 1001
+human_approved: true

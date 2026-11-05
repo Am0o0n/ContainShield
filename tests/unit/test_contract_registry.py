@@ -16,7 +16,7 @@ ROOT = Path(__file__).resolve().parents[2]
 def project(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
     """Copy only freeze inputs; never create a test registry beside retained evidence."""
     copied = tmp_path / "source"
-    for item in registry.contract_inventory(ROOT):
+    for item in registry.contract_inventory(ROOT, ROOT / registry.DEFAULT_MATRIX_CONFIG):
         destination = copied / item.path
         destination.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(ROOT / item.path, destination)
@@ -82,7 +82,7 @@ def test_v2_matrix_is_separately_bound_and_v1_bytes_are_preserved(
     "path",
     [
         "src/containshield/contract_security.py",
-        "experiments/configs/primary-matrix-v1.yaml",
+        "experiments/configs/primary-matrix-v2.yaml",
         "docs/methodology.md",
         "scenarios/final-v1/overlays.json",
     ],
