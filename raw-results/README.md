@@ -1,7 +1,9 @@
-# Raw evidence
+# Raw experiment evidence
 
-Use a new exclusive directory for every collection. Preserve plans, source/config/corpus hashes, environment records, JSONL episodes, model request/response diagnostics where applicable, and failed attempt records. Do not overwrite results or manually edit them to improve an outcome.
+Raw records are immutable: preserve failures, model diagnostics, journals and source/configuration bindings. New collection always uses a new directory. Historical records retain their collection-time approval fields; the current review by **Amina Mohamednour and Mueen Almasri**, user-reported on **2026-11-05**, is bound in `reviews/submission/freeze-manifest.json`.
 
-Demonstrations and smoke subsets are engineering evidence. The retained Qwen seven-case gate in `evidence/qwen-operational-v6/` is historical engineering feasibility evidence bound to its original source commit. Neither is a final primary result.
+`primary-final-v2` is the retained historical complete 930-job collection. `qwen-task-extension-v3` and `interactive-extension-v2` retain separately identified exploratory examples. Current submission evaluations use separate directories, recorded in the main README and submission report. Automatically collected new results are not implicitly reviewed by the prior statement.
 
-The v3 confirmatory primary run is preserved in `primary-final-v2/` (930 jobs; 930 succeeded). The optional 36-job Qwen pilot has not been collected. Keep its denominator separate if run later. Derived scores/tables belong under `analysis/`, not inside immutable raw directories.
+Superseded smoke/primary outputs were moved unchanged into `archive/submission-history-2026-11-05/` and preserved in `evidence/submission-history.zip`. There is one active review freeze. A new confirmatory primary run requires the current machine snapshot; review approval does not replace it.
+
+This directory is mostly Git-ignored. The submission packager explicitly includes selected raw evidence and file hashes; a source clone alone is not the experiment bundle. Never fabricate, overwrite or discard results to improve a claim.

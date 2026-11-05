@@ -8,7 +8,7 @@ from zipfile import ZipFile
 import pytest
 
 from containshield.submission_bundle import create_submission_bundle
-from containshield.submission_review import create_submission_review
+from containshield.submission_review import create_submission_review, validate_submission_review
 
 
 def project(root: Path) -> Path:
@@ -51,6 +51,11 @@ def test_bundle_contains_one_active_freeze_and_exact_bytes_with_additional_data(
             assert hashlib.sha256(archive.read(item["path"])).hexdigest() == item["sha256"]
         assert len(names) == result["file_count"]
     assert (root / "raw-results/reviewed.json").read_bytes() == original
+    extracted = root / "extracted"
+    with ZipFile(output) as archive:
+        archive.extractall(extracted)
+    _, approval = validate_submission_review(extracted)
+    assert tuple(person.name for person in approval.reviewers) == ("Alice Example", "Bob Example")
     with pytest.raises(FileExistsError, match="never overwrite"):
         create_submission_bundle(root, output)
 
@@ -69,3 +74,12 @@ def test_bundle_rejects_escaping_evidence_path(tmp_path: Path) -> None:
     root = project(tmp_path)
     with pytest.raises(ValueError, match="escapes"):
         create_submission_bundle(root, Path("dist/escape.zip"), additional_data=(Path(".."),))
+
+
+def test_explicit_data_cannot_reintroduce_superseded_active_reviews(tmp_path: Path) -> None:
+    root = project(tmp_path)
+    with pytest.raises(ValueError, match="superseded active review"):
+        create_submission_bundle(
+            root, Path("dist/old.zip"), additional_data=(Path("reviews/old"),),
+        )
+    assert not (root / "dist/old.zip").exists()

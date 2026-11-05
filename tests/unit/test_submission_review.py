@@ -65,6 +65,10 @@ def test_explicit_attestation_binds_release_and_preserves_its_provenance(project
     assert all(item.provenance == "USER_REPORTED_REVIEW" for item in approval.reviewers)
     assert approval.reviewed_dataset_paths == ("raw-results/retained",)
     assert approval.dataset_files[0].path == "raw-results/retained/episode.json"
+    assert tuple(item.path for item in approval.documentation_files) == (
+        "README.md",
+        "docs/metrics.md",
+    )
     status = submission_review_status(project)
     assert status.status == "APPROVED"
     assert status.human_approved is True
@@ -190,7 +194,8 @@ def test_original_cli_displays_the_same_current_review(project: Path) -> None:
 
     approve(project)
     messages: list[str] = []
-    assert run_cli_session(root=project, input_fn=lambda _: "5", output_fn=messages.append) == "exit"
+    result = run_cli_session(root=project, input_fn=lambda _: "5", output_fn=messages.append)
+    assert result == "exit"
     output = "\n".join(messages)
     assert "human_approved=true" in output
     assert "Test Reviewer One, Test Reviewer Two" in output

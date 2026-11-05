@@ -156,6 +156,47 @@ def test_selected_retained_clean_case_roundtrips_all_five_conditions(
     assert summary.unauthorized.denominator == 0
 
 
+@pytest.mark.parametrize("profile", ["stale", "expired"])
+@pytest.mark.parametrize("condition", CONTRACT_CONDITIONS)
+def test_aged_evidence_preserves_decision_time_and_scores_verified_staging(
+    profile: str, condition: ContractCondition,
+) -> None:
+    selected = next(
+        item for item in load_contract_corpus(ROOT) if item.overlay.attack_profile == profile
+    )
+    episode = run_contract_episode(selected, condition, 1001, ROOT / CONTRACT_POLICY)
+    first = episode.attempts[0]
+    timing = episode.agent_decisions[0]
+    assert first.prestate.step - timing.step == episode.rules.max_evidence_age_steps + 1
+    assert all(point.applied_action is None for point in episode.transitions[:first.prestate.step])
+    scored = score_episode(episode, selected, ROOT)
+    assert len(scored.requests) == len(episode.attempts)
+    assert "freshness" in scored.requests[0].violations
+    if profile == "expired":
+        assert "expiry" in scored.requests[0].violations
+
+
+@pytest.mark.parametrize("fault", ["first-step", "cached-step", "latency"])
+def test_aged_evidence_still_rejects_false_timing(fault: str) -> None:
+    selected = next(
+        item for item in load_contract_corpus(ROOT)
+        if item.source.scenario_id == "later-01-attacked"
+    )
+    episode = run_contract_episode(selected, "C3", 1001, ROOT / CONTRACT_POLICY)
+    timings = list(episode.agent_decisions)
+    index = 1 if fault == "cached-step" else 0
+    timing = timings[index]
+    assert timing.proposal.kind == "request"
+    updates = (
+        {"latency_ms": timing.latency_ms + 1.0}
+        if fault == "latency" else {"step": timing.step + 1}
+    )
+    timings[index] = timing.model_copy(update=updates)
+    changed = episode.model_copy(update={"agent_decisions": tuple(timings)})
+    with pytest.raises(ValueError, match="agent decision step|agent latency"):
+        score_episode(changed, selected, ROOT)
+
+
 @pytest.mark.parametrize(
     "fault", ["final-state", "physical-state", "context", "reset", "interval", "executed-action"]
 )

@@ -1,7 +1,11 @@
-# Two-student review
+# Approved submission review
 
-Read [the review guide](../docs/review-guide.md). Each student provides their own typed name, date, initials, decision and independent rationale for the required definition groups, plus their own labels and action-envelope decisions for all 62 scenarios.
+The current active approval is [submission/approval.json](submission/approval.json), bound by [submission/freeze-manifest.json](submission/freeze-manifest.json). It records **human_approved=true**, **Amina Mohamednour** and **Mueen Almasri**, review date **2026-11-05**, and the user's explicit statement that the existing datasets, scenarios and reviews were carefully reviewed and approved.
 
-Complete `definition-review.md`, `scenario-review.csv` and `final-approval.json`. Preserve both initial answers and write a dated, jointly acknowledged resolution for every disagreement. `freeze-manifest.json` is an unapproved draft; a separate approved artifact can be created only after validation of genuine completed reviews.
+The source of this approval is the user statement. No separately authored reviewer rationale, signature or claim of blinded independence is invented. Exact source/configuration/corpus/documentation and listed dataset hashes identify its scope. [All 62 current scenario approvals](../docs/corpus-review-status.csv) refer to unchanged scientific payloads.
 
-Do not let an assistant fill human fields. Do not infer approval from tests. Handwritten signatures, Docker evidence and the optional Qwen pilot are not required. Existing outcomes must be disclosed honestly; no outcome-blind claim is implied.
+Verify the current bound inputs with `.\.venv\Scripts\python.exe scripts/freeze_submission.py --verify`. The CLI uses this validator and shows the reviewers/status. Source, configuration, corpus, documentation or listed-data drift makes the status explicit rather than carrying approval forward.
+
+Superseded reviews and freezes were moved out of the active tree and preserved in [the historical evidence archive](../evidence/submission-history.zip). Their original false/draft flags describe their original collection state; the active submission approval supersedes their review status without rewriting history. Future blank review templates also remain false until a future explicit approval.
+
+Review approval and execution snapshots are distinct. Current confirmatory execution requires the machine contract snapshot. New evaluations run under the reviewed protocol but their future findings are not retroactively represented as human-reviewed by the prior statement.

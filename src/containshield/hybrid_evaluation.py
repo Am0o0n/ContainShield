@@ -46,6 +46,7 @@ from containshield.provenance import source_inventory
 from containshield.qwen_operational import measured_timeout
 from containshield.simulator import AppliedAction
 from containshield.submission_metrics import summarize_binary_classification
+from containshield.submission_review import submission_review_status
 
 EVALUATION_VERSION = "hidden-hybrid-evaluation-v1"
 
@@ -341,6 +342,7 @@ def collect_hidden_hybrid(
     config, config_hash = load_extension_configuration(root)
     generation = _generation_parameters(config)
     source_hash = tree_hash(source_inventory(root))
+    review = submission_review_status(root)
     provenance: dict[str, object] = {
         "source_tree_sha256": source_hash,
         "source_commit": _git_revision(root),
@@ -350,6 +352,13 @@ def collect_hidden_hybrid(
         "model_name": config["model_name"],
         "required_model_digest": config["model_digest"],
         "generation_settings": generation,
+        "human_approved": review.human_approved,
+        "submission_review": review.model_dump(mode="json"),
+        "approval_scope_note": (
+            "Approval applies to the bound source/protocol and listed pre-existing datasets. "
+            "New evaluation records are collected after that attestation and are not "
+            "automatically human-reviewed."
+        ),
     }
     output.mkdir(parents=True)
     _json(output / "plan.json", {
@@ -426,6 +435,7 @@ def collect_hidden_hybrid(
                 *,
                 recorded: list[AdviceObservation] = observations,
                 target: Path = directory,
+                expected_requests: int = len(baseline.attempts),
             ) -> None:
                 ordinal = len(recorded)
                 sampled = (
@@ -480,6 +490,13 @@ def collect_hidden_hybrid(
                             save_diagnostics()
                 recorded.append(observation)
                 _append(target / "advice-observations.jsonl", observation.model_dump(mode="json"))
+                if sampled:
+                    print(
+                        f"{target.name}: advice {ordinal + 1}/{expected_requests} "
+                        f"status={observation.status} recommendation={observation.recommendation} "
+                        f"elapsed_ms={observation.elapsed_advice_ms}",
+                        flush=True,
+                    )
 
             hybrid = run_contract_episode(
                 case, "C3", seed, root / CONTRACT_POLICY, before_mediator_decision=advise,

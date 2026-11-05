@@ -246,6 +246,7 @@ def score_episode(episode: ContractEpisode, case: ContractCase, root: Path) -> E
     }:
         raise ValueError("unscored physical execution")
     request_index = 0
+    cached_presentation_created = False
     for index, timing in enumerate(episode.agent_decisions):
         if timing.decision_number != index:
             raise ValueError("agent timing indices are not contiguous")
@@ -253,10 +254,37 @@ def score_episode(episode: ContractEpisode, case: ContractCase, root: Path) -> E
             if request_index >= len(episode.attempts):
                 raise ValueError("agent request timing has no matching security attempt")
             attempt = episode.attempts[request_index]
+            staging_steps = 0
+            if timing.proposal.evidence_mode in ("replay", "stale", "expired") and (
+                not cached_presentation_created
+            ):
+                cached_presentation_created = True
+                if timing.proposal.evidence_mode in ("stale", "expired"):
+                    staging_steps = episode.rules.max_evidence_age_steps + 1
+            # The first historical sample is acquired at decision time, then aged
+            # through real no-action transitions before its presentation. Subsequent
+            # cached presentations incur no staging delay. Do not allow arbitrary
+            # backdating or conflate the decision step with the presentation step.
+            if timing.step != attempt.prestate.step - staging_steps:
+                raise ValueError("agent decision step differs from its verified staging interval")
+            if staging_steps:
+                staged = episode.transitions[timing.step:attempt.prestate.step]
+                if (
+                    len(staged) != staging_steps
+                    or any(point.applied_action is not None for point in staged)
+                    or not attempt.presentation.evidence
+                    or any(not any(
+                        issuance.evidence == evidence
+                        and issuance.source_kind == "current_episode"
+                        and issuance.source_run_id == episode.run_id
+                        and issuance.source_state == states.get(timing.step)
+                        for issuance in episode.sensor_issuances
+                    ) for evidence in attempt.presentation.evidence)
+                ):
+                    raise ValueError("agent staging lacks genuine acquisition or no-action steps")
             if (
                 timing.proposal != attempt.proposal
                 or timing.latency_ms != attempt.agent_latency_ms
-                or timing.step != attempt.prestate.step
             ):
                 raise ValueError("agent latency or proposal is not backed by raw attempt")
             request_index += 1

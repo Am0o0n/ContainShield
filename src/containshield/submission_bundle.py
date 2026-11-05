@@ -62,13 +62,39 @@ def create_submission_bundle(
             raise ValueError("submission archive cannot include itself")
         selected.append(path)
     selected.sort(key=lambda path: path.relative_to(root).as_posix())
+    protected = {
+        item.path: item.sha256
+        for collection in (
+            approval.source_files, approval.configuration_files, approval.corpus_files,
+            approval.documentation_files, approval.dataset_files,
+        ) for item in collection
+    }
+    protected["reviews/submission/approval.json"] = freeze.approval_sha256
+    # Capture once so a later filesystem edit cannot produce a ZIP whose bytes
+    # disagree with its inventory. Reviewed files must match their approved bytes.
+    payloads = []
+    for path in selected:
+        relative_name = path.relative_to(root).as_posix()
+        if relative_name.startswith("reviews/") and not (
+            relative_name.startswith("reviews/submission/") or relative_name == "reviews/README.md"
+        ):
+            raise ValueError(f"superseded active review cannot be submitted: {relative_name}")
+        if relative_name.startswith("reviews/submission/") and "freeze" in path.name.lower() and (
+            relative_name != "reviews/submission/freeze-manifest.json"
+        ):
+            raise ValueError(f"additional active freeze cannot be submitted: {relative_name}")
+        data = path.read_bytes()
+        digest = hashlib.sha256(data).hexdigest()
+        if relative_name in protected and protected[relative_name] != digest:
+            raise ValueError(f"submission input drift during packaging: {relative_name}")
+        payloads.append((relative_name, data, digest))
     inventory = [
         {
-            "path": path.relative_to(root).as_posix(),
-            "sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
-            "size_bytes": path.stat().st_size,
+            "path": relative_name,
+            "sha256": digest,
+            "size_bytes": len(data),
         }
-        for path in selected
+        for relative_name, data, digest in payloads
     ]
     manifest: dict[str, object] = {
         "version": "submission-bundle-v1",
@@ -83,8 +109,8 @@ def create_submission_bundle(
     }
     output.parent.mkdir(parents=True, exist_ok=True)
     with ZipFile(output, "x", compression=ZIP_DEFLATED, compresslevel=6) as archive:
-        for path in selected:
-            archive.write(path, path.relative_to(root).as_posix())
+        for relative_name, data, _ in payloads:
+            archive.writestr(relative_name, data)
         archive.writestr("submission-manifest.json", json.dumps(manifest, indent=2) + "\n")
     return {
         "archive": output.relative_to(root).as_posix(),

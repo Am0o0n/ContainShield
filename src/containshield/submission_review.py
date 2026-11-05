@@ -106,7 +106,7 @@ def _inventory(root: Path, paths: tuple[Path, ...]) -> tuple[SourceFile, ...]:
             path=_inside(root, path).relative_to(root).as_posix(),
             sha256=_sha(path.read_bytes()),
         )
-        for path in sorted(collected)
+        for path in sorted(collected, key=lambda item: item.relative_to(root).as_posix())
     )
 
 

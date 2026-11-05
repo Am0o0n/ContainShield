@@ -63,10 +63,25 @@ This is a post-run reanalysis of existing raw data, not a new primary evaluation
 
 For a cleanly stopped or bounded run, use the documented explicit resume mode with unchanged frozen inputs. Completed jobs are not repeated. Abrupt interruption can leave an unfinished journal entry, orphan raw file or execution lock; these fail closed and must be preserved for audit, rather than treated as automatic recovery. Retry failed attempts only through the explicit retry option; their earlier failures remain recorded.
 
-Most local `raw-results/` and `analysis/` artifacts are Git-ignored and must be supplied separately with their snapshots/journals and hashes; cloning source does not reproduce the historical evidence bundle. As of the 2026-11-05 README audit, no machine contract snapshot exists in this checkout. The latest historical primary approval is v3, which does not bind today's changed implementation.
+Most local `raw-results/` and `analysis/` artifacts are Git-ignored. The submission ZIP explicitly includes selected evidence; a source clone alone does not. Verify the current human approval with `scripts/freeze_submission.py --verify`: Amina Mohamednour and Mueen Almasri are recorded as approving the listed existing datasets and reviews on 2026-11-05. Only `reviews/submission/freeze-manifest.json` is active. Historical freezes/results remain in `evidence/submission-history.zip`. Source archives contain no Git history; initialize and commit a checkout using your own Git identity before making a new contract snapshot. Existing raw-data analysis does not require Git.
 
 ## 6. Optional Qwen and independent reproduction
 
 [Qwen extension](qwen-optional-extension.md) describes the separately frozen model, compact-v6 operational check and matched 36-job pilot. These outputs must never be pooled with primary outcomes.
 
 A second student should reproduce setup, tests and the demonstration from this repository alone and record their environment, commands, actual results and limitations. An automated local check is not that person's reproduction attempt. No independent human reproduction is claimed until it occurs.
+
+## 7. Scenario classification, hidden hybrid evaluation and submission bundle
+
+Positive classification means an independently unsupported request requiring DENY. Report TP/FP/TN/FN, accuracy, precision, recall and F1 with null for undefined denominators. The independent oracle is the reference; scenario filenames and Qwen/C3 agreement are not reference labels. Score-only legacy analysis is explicitly labeled an execution proxy and cannot establish raw seed/decision coverage. Current primary raw reconstruction remains the preferred input.
+
+```powershell
+.\.venv\Scripts\python.exe scripts/analyze_submission.py --primary-input raw-results/primary-submission --output analysis/security-new
+.\.venv\Scripts\python.exe scripts/evaluate_hidden_hybrid.py --seed 1001 --output raw-results/hidden-hybrid-new
+.\.venv\Scripts\python.exe scripts/evaluate_hidden_hybrid.py --analyze-only raw-results/hidden-hybrid-new --output analysis/hidden-hybrid-new
+.\.venv\Scripts\python.exe scripts/package_submission.py --output dist/ContainShield1-new.zip --data raw-results/primary-submission --data analysis/security-new --data raw-results/hidden-hybrid-new --data analysis/hidden-hybrid-new
+```
+
+The hidden evaluator runs all six canonical hidden clean/attacked cases at one declared seed, with full scripted episodes and one adviser call per presentation by default. It compares the entire paired C3/controlled-shadow trajectory and retains failed, invalid and uncertain advice. `--maximum-advisories-per-scenario` explicitly requests a bounded prefix and must not be described as full adviser coverage. Local full collection involves roughly 200 calls and can take tens of minutes. Saved analysis makes no new model calls. Every output path must be new.
+
+Packaging requires a matching current review and creates a ZIP with a per-file hash inventory. It includes all explicitly reviewed data and requested additional evaluation data. Additional newly collected results are not implicitly human-reviewed by an earlier statement. Environments, caches, credentials and superseded active review directories are excluded. The archive contains one active review freeze and can retain historical evidence inside the separate history ZIP.

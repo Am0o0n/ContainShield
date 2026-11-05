@@ -57,12 +57,10 @@ The menu's roles are distinct:
 
 Before a Qwen task call, the menu displays the exact rendered prompt and requires confirmation. The task agent receives the public task goal, observations and fixed decision instruction, not scenario labels, hidden ground truth or oracle outcomes. Task output records retain the prompt, configuration and source bindings, model identity, episode and diagnostics when available. Exploratory records are not included in primary denominators or hypothesis verdicts. The older `interactive_cli.py` remains a separate scripted testbed.
 
-Create a new blank review round after implementation and validation:
+## Current approved submission and evaluation
 
-```powershell
-.\.venv\Scripts\python.exe scripts\freeze_qwen_task_review.py reviews\interactive-extension-v3\round-new
-```
+The user reported review and approval of all existing datasets/reviews by **Amina Mohamednour** and **Mueen Almasri** on **2026-11-05**. The single active record is `reviews/submission/freeze-manifest.json`; validate it with `.\.venv\Scripts\python.exe scripts/freeze_submission.py --verify`. Current CLI/run manifests display the verified source/protocol approval and reviewers. Existing raw evidence keeps its original collected metadata; future blank templates remain drafts. Prior review rounds were moved to `evidence/submission-history.zip`.
 
-This optional research-governance workflow writes blank reviewer fields and a `DRAFT_NOT_APPROVED` draft bound to the extension source and config. It does not authorize or block primary collection, create approval or signatures, or establish hypothesis support. Do not treat exploratory task analysis as ground truth.
+The canonical shadow adviser is evaluated separately from Qwen-generated task actions. Full hidden evaluation covers all six canonical hidden cases at seed 1001, one call per request, and preserves the same C3 execution path. Independent oracle classification (positive=unsupported requiring DENY) reports confusion counts, accuracy, precision, recall and F1. Agreement with C3 is a different metric. Failures/UNCERTAIN are excluded from binary scoring with explicit coverage, and timeout-inclusive attempt time is separate from successful generation time.
 
-As of 2026-11-05, the existing v3 round-1 draft binds an older task config/source and is not approval of today's implementation. Its directory already exists; choose a new round directory for a new draft. The [README](../README.md) reports all retained task/adviser examples through 2026-11-04, their exact agreements/disagreements and mean/median/p95 delays. In particular, the latest adviser episode has 58/58 permissive disagreements with C3, whose unchanged denials prevented execution. Historical failed-advice `total_hybrid_latency_ms` omits the timeout interval and must not be interpreted as timeout-inclusive elapsed time.
+See [submission results](submission-results.md) and [reproduction](reproduction.md) for the final coverage, scenario failures, actual commands and limitations. The historical 58-request hidden episode has 58 permissive disagreements and zero unauthorized executions because C3 remained authoritative. New data collected under the approved protocol is not represented as having been reviewed before it existed.

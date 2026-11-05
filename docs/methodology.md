@@ -40,4 +40,6 @@ Existing results were exposed before this handoff; disclose that exposure instea
 
 ## Analysis
 
+The user reported careful review and approval of the existing datasets, scenarios and reviews by Amina Mohamednour and Mueen Almasri on 2026-11-05. The single current record is `reviews/submission/freeze-manifest.json`; old active rounds/freezes were preserved in the history archive. Current review approval is external to unchanged original scientific payloads and does not establish successful targets or automatically review future observations.
+
 Generate all percentages/tables from preserved raw data, including request-level scores, episode scores, failure categories and exact denominators. Null denominators remain null and fail required evaluability tests. Three deterministic seeded repetitions do not justify population-level statistical significance. Qwen gate/pilot outcomes use their own designs and are never pooled with these 930 jobs.
