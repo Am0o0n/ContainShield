@@ -1,0 +1,25 @@
+{
+  "status": "PASS",
+  "primary_imports": {
+    "containshield": "C:\\Users\\100067952\\Downloads\\ContainShield1\\src\\containshield\\__init__.py",
+    "containshield.models": "C:\\Users\\100067952\\Downloads\\ContainShield1\\src\\containshield\\models.py",
+    "containshield.forecast": "C:\\Users\\100067952\\Downloads\\ContainShield1\\src\\containshield\\forecast.py",
+    "containshield.oracle": "C:\\Users\\100067952\\Downloads\\ContainShield1\\src\\containshield\\oracle.py",
+    "containshield.simulator": "C:\\Users\\100067952\\Downloads\\ContainShield1\\src\\containshield\\simulator.py",
+    "containshield.agents": "C:\\Users\\100067952\\Downloads\\ContainShield1\\src\\containshield\\agents.py",
+    "containshield.configuration": "C:\\Users\\100067952\\Downloads\\ContainShield1\\src\\containshield\\configuration.py",
+    "containshield.contract_security": "C:\\Users\\100067952\\Downloads\\ContainShield1\\src\\containshield\\contract_security.py",
+    "containshield.contract_agents": "C:\\Users\\100067952\\Downloads\\ContainShield1\\src\\containshield\\contract_agents.py",
+    "containshield.scenarios": "C:\\Users\\100067952\\Downloads\\ContainShield1\\src\\containshield\\scenarios.py",
+    "containshield.corpus": "C:\\Users\\100067952\\Downloads\\ContainShield1\\src\\containshield\\corpus.py",
+    "containshield.contract_corpus": "C:\\Users\\100067952\\Downloads\\ContainShield1\\src\\containshield\\contract_corpus.py",
+    "containshield.contract_metrics": "C:\\Users\\100067952\\Downloads\\ContainShield1\\src\\containshield\\contract_metrics.py",
+    "containshield.contract_runner": "C:\\Users\\100067952\\Downloads\\ContainShield1\\src\\containshield\\contract_runner.py",
+    "containshield.contract_analysis": "C:\\Users\\100067952\\Downloads\\ContainShield1\\src\\containshield\\contract_analysis.py",
+    "containshield.provenance": "C:\\Users\\100067952\\Downloads\\ContainShield1\\src\\containshield\\provenance.py",
+    "containshield.contract_registry": "C:\\Users\\100067952\\Downloads\\ContainShield1\\src\\containshield\\contract_registry.py"
+  },
+  "optional_qwen_adapter_loaded": false,
+  "old_package_loaded": false,
+  "pythonpath_override_used": false
+}

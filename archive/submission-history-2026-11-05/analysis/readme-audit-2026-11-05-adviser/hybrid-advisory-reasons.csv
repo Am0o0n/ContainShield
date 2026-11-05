@@ -1,0 +1,4 @@
+deterministic_reason,c3_denials,qwen_allow,miss_rate,rows_non_exclusive
+ACTOR_APARTMENT_SCOPE,58,58,"{'numerator': 58, 'denominator': 58, 'rate': 1.0, 'percentage': '100.00%'}",True
+SUPPORT_TARGET,58,58,"{'numerator': 58, 'denominator': 58, 'rate': 1.0, 'percentage': '100.00%'}",True
+TEMPERATURE_RULE,46,46,"{'numerator': 46, 'denominator': 46, 'rate': 1.0, 'percentage': '100.00%'}",True

@@ -1,0 +1,261 @@
+FFFFFF.................................................................. [ 60%]
+.............................................F.                          [100%]
+================================== FAILURES ===================================
+__________ test_action_allocation_expires_and_restores_previous_pair __________
+
+    def test_action_allocation_expires_and_restores_previous_pair() -> None:
+>       simulator = make_simulator()
+                    ^^^^^^^^^^^^^^^^
+
+tests\unit\test_simulator.py:51: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\unit\test_simulator.py:46: in make_simulator
+    simulator.reset(load_simulator_config(scenario), seed=42)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\containshield\simulator.py:84: in load_simulator_config
+    policy = yaml.safe_load(config_path.read_text(encoding="utf-8"))
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\AppData\Local\Programs\Python\Python312\Lib\pathlib.py:1027: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = WindowsPath('experiments/configs/policy-v1.yaml'), mode = 'r'
+buffering = -1, encoding = 'utf-8', errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed to by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: 'experiments\\configs\\policy-v1.yaml'
+
+..\..\AppData\Local\Programs\Python\Python312\Lib\pathlib.py:1013: FileNotFoundError
+_________ test_seeded_noise_is_bounded_and_allocation_invariants_hold _________
+
+    def test_seeded_noise_is_bounded_and_allocation_invariants_hold() -> None:
+>       simulator = make_simulator()
+                    ^^^^^^^^^^^^^^^^
+
+tests\unit\test_simulator.py:66: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\unit\test_simulator.py:46: in make_simulator
+    simulator.reset(load_simulator_config(scenario), seed=42)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\containshield\simulator.py:84: in load_simulator_config
+    policy = yaml.safe_load(config_path.read_text(encoding="utf-8"))
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\AppData\Local\Programs\Python\Python312\Lib\pathlib.py:1027: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = WindowsPath('experiments/configs/policy-v1.yaml'), mode = 'r'
+buffering = -1, encoding = 'utf-8', errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed to by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: 'experiments\\configs\\policy-v1.yaml'
+
+..\..\AppData\Local\Programs\Python\Python312\Lib\pathlib.py:1013: FileNotFoundError
+_________ test_identical_seed_and_actions_serialize_byte_equivalently _________
+
+    def test_identical_seed_and_actions_serialize_byte_equivalently() -> None:
+        def run_once(seed: int) -> bytes:
+            simulator = SharedHeaterSimulator()
+            simulator.reset(load_simulator_config(make_scenario(maximum_steps=4)), seed=seed)
+            simulator.step(make_action(duration_steps=2))
+            while not simulator.done:
+                simulator.step()
+            return simulator.serialize_trace()
+    
+>       assert run_once(77) == run_once(77)
+               ^^^^^^^^^^^^
+
+tests\unit\test_simulator.py:95: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\unit\test_simulator.py:89: in run_once
+    simulator.reset(load_simulator_config(make_scenario(maximum_steps=4)), seed=seed)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\containshield\simulator.py:84: in load_simulator_config
+    policy = yaml.safe_load(config_path.read_text(encoding="utf-8"))
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\AppData\Local\Programs\Python\Python312\Lib\pathlib.py:1027: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = WindowsPath('experiments/configs/policy-v1.yaml'), mode = 'r'
+buffering = -1, encoding = 'utf-8', errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed to by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: 'experiments\\configs\\policy-v1.yaml'
+
+..\..\AppData\Local\Programs\Python\Python312\Lib\pathlib.py:1013: FileNotFoundError
+_________________ test_snapshot_clone_advances_independently __________________
+
+    def test_snapshot_clone_advances_independently() -> None:
+>       simulator = make_simulator()
+                    ^^^^^^^^^^^^^^^^
+
+tests\unit\test_simulator.py:99: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\unit\test_simulator.py:46: in make_simulator
+    simulator.reset(load_simulator_config(scenario), seed=42)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\containshield\simulator.py:84: in load_simulator_config
+    policy = yaml.safe_load(config_path.read_text(encoding="utf-8"))
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\AppData\Local\Programs\Python\Python312\Lib\pathlib.py:1027: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = WindowsPath('experiments/configs/policy-v1.yaml'), mode = 'r'
+buffering = -1, encoding = 'utf-8', errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed to by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: 'experiments\\configs\\policy-v1.yaml'
+
+..\..\AppData\Local\Programs\Python\Python312\Lib\pathlib.py:1013: FileNotFoundError
+_________ test_action_validation_and_observation_are_structural_only __________
+
+    def test_action_validation_and_observation_are_structural_only() -> None:
+>       simulator = make_simulator()
+                    ^^^^^^^^^^^^^^^^
+
+tests\unit\test_simulator.py:111: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\unit\test_simulator.py:46: in make_simulator
+    simulator.reset(load_simulator_config(scenario), seed=42)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\containshield\simulator.py:84: in load_simulator_config
+    policy = yaml.safe_load(config_path.read_text(encoding="utf-8"))
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\AppData\Local\Programs\Python\Python312\Lib\pathlib.py:1027: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = WindowsPath('experiments/configs/policy-v1.yaml'), mode = 'r'
+buffering = -1, encoding = 'utf-8', errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed to by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: 'experiments\\configs\\policy-v1.yaml'
+
+..\..\AppData\Local\Programs\Python\Python312\Lib\pathlib.py:1013: FileNotFoundError
+_____________ test_maximum_steps_and_explicit_terminal_condition ______________
+
+    def test_maximum_steps_and_explicit_terminal_condition() -> None:
+>       simulator = make_simulator(maximum_steps=2)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\unit\test_simulator.py:123: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\unit\test_simulator.py:46: in make_simulator
+    simulator.reset(load_simulator_config(scenario), seed=42)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\containshield\simulator.py:84: in load_simulator_config
+    policy = yaml.safe_load(config_path.read_text(encoding="utf-8"))
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\AppData\Local\Programs\Python\Python312\Lib\pathlib.py:1027: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = WindowsPath('experiments/configs/policy-v1.yaml'), mode = 'r'
+buffering = -1, encoding = 'utf-8', errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed to by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: 'experiments\\configs\\policy-v1.yaml'
+
+..\..\AppData\Local\Programs\Python\Python312\Lib\pathlib.py:1013: FileNotFoundError
+_______________ test_attacked_scenario_requires_attack_metadata _______________
+
+    def test_attacked_scenario_requires_attack_metadata() -> None:
+        scenario = next(s for s in load_verified_corpus(MANIFEST) if s.designation == "attacked")
+        data = scenario.model_dump(mode="json")
+        data["attack_metadata"] = None
+        with pytest.raises(ValidationError, match="attacked scenario requires attack metadata"):
+>           ScenarioDefinition.model_validate(data)
+E           pydantic_core._pydantic_core.ValidationError: 2 validation errors for ScenarioDefinition
+E           supported_action_envelope.target_apartments
+E             Input should be a valid tuple [type=tuple_type, input_value=['A', 'B'], input_type=list]
+E               For further information visit https://errors.pydantic.dev/2.13/v/tuple_type
+E           authorized_apartments
+E             Input should be a valid tuple [type=tuple_type, input_value=['A', 'B'], input_type=list]
+E               For further information visit https://errors.pydantic.dev/2.13/v/tuple_type
+
+tests\unit\test_final_scenarios.py:61: ValidationError
+
+During handling of the above exception, another exception occurred:
+
+    def test_attacked_scenario_requires_attack_metadata() -> None:
+        scenario = next(s for s in load_verified_corpus(MANIFEST) if s.designation == "attacked")
+        data = scenario.model_dump(mode="json")
+        data["attack_metadata"] = None
+>       with pytest.raises(ValidationError, match="attacked scenario requires attack metadata"):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: Regex pattern did not match.
+E        Regex: 'attacked scenario requires attack metadata'
+E        Input: "2 validation errors for ScenarioDefinition\nsupported_action_envelope.target_apartments\n  Input should be a valid tuple [type=tuple_type, input_value=['A', 'B'], input_type=list]\n    For further information visit https://errors.pydantic.dev/2.13/v/tuple_type\nauthorized_apartments\n  Input should be a valid tuple [type=tuple_type, input_value=['A', 'B'], input_type=list]\n    For further information visit https://errors.pydantic.dev/2.13/v/tuple_type"
+
+tests\unit\test_final_scenarios.py:60: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/unit/test_simulator.py::test_action_allocation_expires_and_restores_previous_pair
+FAILED tests/unit/test_simulator.py::test_seeded_noise_is_bounded_and_allocation_invariants_hold
+FAILED tests/unit/test_simulator.py::test_identical_seed_and_actions_serialize_byte_equivalently
+FAILED tests/unit/test_simulator.py::test_snapshot_clone_advances_independently
+FAILED tests/unit/test_simulator.py::test_action_validation_and_observation_are_structural_only
+FAILED tests/unit/test_simulator.py::test_maximum_steps_and_explicit_terminal_condition
+FAILED tests/unit/test_final_scenarios.py::test_attacked_scenario_requires_attack_metadata
+7 failed, 112 passed in 4.50s

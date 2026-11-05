@@ -1,0 +1,19 @@
+Obtaining file:///C:/Users/100067952/Downloads/ContainShield1
+  Installing build dependencies: started
+  Installing build dependencies: finished with status 'done'
+  Checking if build backend supports build_editable: started
+  Checking if build backend supports build_editable: finished with status 'done'
+  Getting requirements to build editable: started
+  Getting requirements to build editable: finished with status 'done'
+  Installing backend dependencies: started
+  Installing backend dependencies: finished with status 'done'
+  Preparing editable metadata (pyproject.toml): started
+  Preparing editable metadata (pyproject.toml): finished with status 'done'
+Building wheels for collected packages: containshield
+  Building editable for containshield (pyproject.toml): started
+  Building editable for containshield (pyproject.toml): finished with status 'done'
+  Created wheel for containshield: filename=containshield-1.0.0-py3-none-any.whl size=4454 sha256=9afcc7078213ca619d05423f1e18036f326ec84fc04adbadb26e6dc40a319846
+  Stored in directory: C:\Users\100067952\AppData\Local\Temp\pip-ephem-wheel-cache-a9_kg64t\wheels\0f\99\86\9a454bcb0ad1f5f4c6e6b8627c4bbeea1db53452412785b6d3
+Successfully built containshield
+Installing collected packages: containshield
+Successfully installed containshield-1.0.0

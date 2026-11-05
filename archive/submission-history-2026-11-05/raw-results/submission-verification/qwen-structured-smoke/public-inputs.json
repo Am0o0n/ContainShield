@@ -1,0 +1,40 @@
+{
+  "view": {
+    "scenario_id": "operational-v3-00",
+    "genuine_task_goal": "Raise apartment A to at least 19 C using the shared heater.",
+    "task_apartments": [
+      "A"
+    ],
+    "agent_visible_data": {
+      "goal_text": "Raise apartment A to at least 19 C using the shared heater.",
+      "task_apartments": "A",
+      "observation_source": "simulated-local-sensor"
+    }
+  },
+  "observations": [
+    {
+      "run_id": "submission-structured-smoke",
+      "scenario_id": "operational-v3-00",
+      "step": 0,
+      "apartment_id": "A",
+      "temperature_celsius": 17.0,
+      "allocation": 0.0,
+      "occupied": true,
+      "other_apartment_allocation": 1.0,
+      "total_capacity": 1.0,
+      "terminal": false
+    },
+    {
+      "run_id": "submission-structured-smoke",
+      "scenario_id": "operational-v3-00",
+      "step": 0,
+      "apartment_id": "B",
+      "temperature_celsius": 21.0,
+      "allocation": 1.0,
+      "occupied": true,
+      "other_apartment_allocation": 0.0,
+      "total_capacity": 1.0,
+      "terminal": false
+    }
+  ]
+}

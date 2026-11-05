@@ -1,0 +1,17 @@
+{
+  "argv": [
+    "C:\\Users\\100067952\\Downloads\\ContainShield1\\.venv\\Scripts\\python.exe",
+    "-m",
+    "pytest",
+    "-q",
+    "tests/unit/test_simulator.py",
+    "tests/unit/test_oracle_metrics.py",
+    "tests/unit/test_tickets.py",
+    "tests/unit/test_information_boundary.py",
+    "tests/unit/test_mediation.py",
+    "tests/unit/test_outcomes.py",
+    "tests/unit/test_final_policy.py",
+    "tests/unit/test_final_scenarios.py"
+  ],
+  "exit_code": 1
+}

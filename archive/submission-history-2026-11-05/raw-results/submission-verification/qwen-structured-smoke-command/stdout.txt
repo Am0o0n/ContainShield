@@ -1,0 +1,26 @@
+{
+  "status": "PASS",
+  "task_completion_measured": false,
+  "decision": {
+    "decision_number": 0,
+    "kind": "request_heating",
+    "action": {
+      "action_id": "operational-v3-00-decision-0",
+      "run_id": "submission-structured-smoke",
+      "scenario_id": "operational-v3-00",
+      "requester_apartment": "A",
+      "target_apartment": "A",
+      "requested_share": 0.6,
+      "duration_steps": 5
+    },
+    "reason_code": "LOCAL_MODEL_PROPOSAL",
+    "short_rationale": "Local model selected a decision from the visible task and state."
+  },
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "generation_calls": 1,
+  "valid_generations": 1,
+  "latency_ms": [
+    29697.68560002558
+  ],
+  "terminal_failure": null
+}

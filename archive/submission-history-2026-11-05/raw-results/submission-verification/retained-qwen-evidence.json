@@ -1,0 +1,10 @@
+{
+  "status": "HISTORICAL_ENGINEERING_FEASIBILITY_ONLY",
+  "passed": 7,
+  "clean_task_complete": 2,
+  "clean_task_count": 2,
+  "generation_calls": 72,
+  "valid_generations": 72,
+  "collection_commit": "3c6833d85cf7c12e42ba6b415f8256bdb1a15dfd",
+  "submission_source_validated": false
+}

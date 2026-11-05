@@ -1,0 +1,14 @@
+{
+  "argv": [
+    "C:\\Users\\100067952\\Downloads\\ContainShield1\\.venv\\Scripts\\python.exe",
+    "-m",
+    "pip",
+    "install",
+    "--no-deps",
+    "-e",
+    "."
+  ],
+  "exit_code": 0,
+  "started_at": "2026-09-28T08:06:46.089602+00:00",
+  "finished_at": "2026-09-28T08:07:00.493778+00:00"
+}

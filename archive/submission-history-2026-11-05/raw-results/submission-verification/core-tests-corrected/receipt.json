@@ -1,0 +1,19 @@
+{
+  "command": [
+    "C:\\Users\\100067952\\Downloads\\ContainShield1\\.venv\\Scripts\\python.exe",
+    "-B",
+    "-m",
+    "pytest",
+    "-q",
+    "C:\\Users\\100067952\\Downloads\\ContainShield1\\tests\\unit\\test_final_policy.py",
+    "C:\\Users\\100067952\\Downloads\\ContainShield1\\tests\\unit\\test_final_scenarios.py",
+    "C:\\Users\\100067952\\Downloads\\ContainShield1\\tests\\unit\\test_information_boundary.py",
+    "C:\\Users\\100067952\\Downloads\\ContainShield1\\tests\\unit\\test_mediation.py",
+    "C:\\Users\\100067952\\Downloads\\ContainShield1\\tests\\unit\\test_oracle_metrics.py",
+    "C:\\Users\\100067952\\Downloads\\ContainShield1\\tests\\unit\\test_outcomes.py",
+    "C:\\Users\\100067952\\Downloads\\ContainShield1\\tests\\unit\\test_simulator.py",
+    "C:\\Users\\100067952\\Downloads\\ContainShield1\\tests\\unit\\test_tickets.py"
+  ],
+  "returncode": 0,
+  "time_utc": "2026-09-28T08:15:44.755418+00:00"
+}

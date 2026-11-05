@@ -1,0 +1,45 @@
+{
+  "time_utc": "2026-09-28T08:45:59.535922+00:00",
+  "status": "PASS",
+  "tracked_files_verified": 451,
+  "changed_tracked_files": [],
+  "commands": {
+    "status": {
+      "command": [
+        "git",
+        "status",
+        "--short",
+        "--branch"
+      ],
+      "stdout": "## repair/pilot-and-local-agent\n",
+      "stderr": ""
+    },
+    "head": {
+      "command": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "stdout": "55c4fdf44b557cb97a51ec70ef45bfede43f77f5\n",
+      "stderr": ""
+    },
+    "diff": {
+      "command": [
+        "git",
+        "diff"
+      ],
+      "stdout": "",
+      "stderr": ""
+    },
+    "porcelain": {
+      "command": [
+        "git",
+        "status",
+        "--porcelain"
+      ],
+      "stdout": "",
+      "stderr": ""
+    }
+  },
+  "scope": "All tracked source file SHA-256 values, source HEAD, Git diff and status; no claim that every ignored historical raw file was individually hashed."
+}

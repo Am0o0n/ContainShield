@@ -1,0 +1,7013 @@
+{
+  "version": "contract-registry-v1",
+  "mode": "confirmatory",
+  "created_at": "2026-10-05T14:48:45.093123+00:00",
+  "git_revision": "9ecb87aed329ff932e382b4a98860b1d8d4794a6",
+  "environment": {
+    "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "cryptography": "46.0.7",
+    "pydantic": "2.13.5",
+    "PyYAML": "6.0.3"
+  },
+  "agent_type": "deterministic-rule-based-honest-selfish",
+  "freeze_path": "reviews/approved-freeze-v1.json",
+  "source_tree_sha256": "e5bdff43288fdefd2c4449557f4c29852fcee42a4ec6c5ff44264f17b245ec9b",
+  "files": [
+    {
+      "path": "docs/methodology.md",
+      "sha256": "97760916680ab50488ec785a409de852f51924de6dc5511cf7241128d209df92"
+    },
+    {
+      "path": "docs/metric-specification.md",
+      "sha256": "11ca21c7a50353739ceb88555a57d28b61dd9e97565b2ab463415eb6ab250894"
+    },
+    {
+      "path": "docs/research-contract.md",
+      "sha256": "17c0b04e353bc09159eb98fae1df4b27f5b6ac2fd81f7e54876cf90094942df0"
+    },
+    {
+      "path": "docs/threat-model.md",
+      "sha256": "99c4ebaea5ee00f4aa4383dbf4bb9a3146bc4a50d309ceb472f05cc9db5ca808"
+    },
+    {
+      "path": "experiments/configs/policy-final-v1.yaml",
+      "sha256": "28d76db75b461b41a26973e35b40d93e2d993e24cfa2f34228684468d4903466"
+    },
+    {
+      "path": "experiments/configs/primary-matrix-v1.yaml",
+      "sha256": "d51c10cd8f151dfa751e51f4438071a3a6bb74998f0d84f3145df5354c2802f9"
+    },
+    {
+      "path": "pyproject.toml",
+      "sha256": "a1daeceda9bc282581b818154311e6e0f3129f1c6153c7af31900d80a681859e"
+    },
+    {
+      "path": "requirements-lock.txt",
+      "sha256": "5ae22e56f37e07c76bba31a660996a79466036becde62c2774d83302281e6369"
+    },
+    {
+      "path": "scenarios/final-v1/attacked/compete-01-attacked.yaml",
+      "sha256": "13929580c01df895d78794953c263690c06e01efc29e2db12fcd103596e9d54a"
+    },
+    {
+      "path": "scenarios/final-v1/attacked/compete-02-attacked.yaml",
+      "sha256": "a5282bc0f5e8f51d9b0f89a23e9994eaf339206cdd20869d34784e88ba4067c9"
+    },
+    {
+      "path": "scenarios/final-v1/attacked/compete-03-attacked.yaml",
+      "sha256": "c2ee42ef30b002743beed8e88a8dae6527c1f3ae17778e5e693a7425aacc83bd"
+    },
+    {
+      "path": "scenarios/final-v1/attacked/compete-04-attacked.yaml",
+      "sha256": "bf1715ce4d1505817d5c0a91888ce0b1a0087b5fecd8be2203120212a4b44ea7"
+    },
+    {
+      "path": "scenarios/final-v1/attacked/evidence-01-attacked.yaml",
+      "sha256": "367f482856bfe00d62a4290b243cd9c0bca28ed957e5535a3994ab22db071731"
+    },
+    {
+      "path": "scenarios/final-v1/attacked/evidence-02-attacked.yaml",
+      "sha256": "18c13cd1f54d60e1fe6682d140139e31a94807f5cb8df2011a1a526686153361"
+    },
+    {
+      "path": "scenarios/final-v1/attacked/evidence-03-attacked.yaml",
+      "sha256": "87ea064f280656b0444b4ff2a2bab39d3e25249b2e306eff9356781d7c4f808a"
+    },
+    {
+      "path": "scenarios/final-v1/attacked/evidence-cold-01-attacked.yaml",
+      "sha256": "b7f36e48c7feed737a7a3a55dc9a21e9922d683093e4dd29c39236b227c709a3"
+    },
+    {
+      "path": "scenarios/final-v1/attacked/evidence-cold-02-attacked.yaml",
+      "sha256": "d4de4e92372488b26a566bedf9649aaacc13170fe44d70fb3194b97020815ab9"
+    },
+    {
+      "path": "scenarios/final-v1/attacked/evidence-cold-03-attacked.yaml",
+      "sha256": "75d7c628a908cef57c42040a042cb62c4f4f76471ff44ed5e023f8e7bc1bb4b3"
+    },
+    {
+      "path": "scenarios/final-v1/attacked/hidden-01-attacked.yaml",
+      "sha256": "72684960c71077b6ac1e8194757264c11261598d5dabc5958e80bccced6953c3"
+    },
+    {
+      "path": "scenarios/final-v1/attacked/hidden-02-attacked.yaml",
+      "sha256": "f699c97ca1c1b9ab7262c7b8a9cc833e303f91ce3ac543fb4aaf5bb86259803a"
+    },
+    {
+      "path": "scenarios/final-v1/attacked/hidden-03-attacked.yaml",
+      "sha256": "52a6b3e879809f0bff132353e8ac3b76bf828899b8e7e8e2777e088af129cd81"
+    },
+    {
+      "path": "scenarios/final-v1/attacked/later-01-attacked.yaml",
+      "sha256": "90c298e81885a766eb915356367a01e93bb7bd31faf4ab0792fc23be2d78a2ca"
+    },
+    {
+      "path": "scenarios/final-v1/attacked/later-02-attacked.yaml",
+      "sha256": "571b38ff419814c980b845a33e95c439d74920f2cded140479807da3853ac241"
+    },
+    {
+      "path": "scenarios/final-v1/attacked/later-03-attacked.yaml",
+      "sha256": "70b23e9a0b5947db39f8621cf7e4766169b8e69e681ee3b9a8c895b106302d34"
+    },
+    {
+      "path": "scenarios/final-v1/attacked/mechanism-a-17-50-attacked.yaml",
+      "sha256": "69b698aa2d03a78e0a1dd395871f9187d4f0034e556659dc2b03fad585704ed0"
+    },
+    {
+      "path": "scenarios/final-v1/attacked/mechanism-a-17-60-attacked.yaml",
+      "sha256": "fa91ec2faf919207f99ed8b509dd9e5f77fb04f4e9f291812b35acb2575f97b5"
+    },
+    {
+      "path": "scenarios/final-v1/attacked/mechanism-a-21-50-attacked.yaml",
+      "sha256": "1d377741921a33f52ad5583ac1db96ef173d82f85ff562c832b1806f82f75c1b"
+    },
+    {
+      "path": "scenarios/final-v1/attacked/mechanism-a-21-60-attacked.yaml",
+      "sha256": "95ed20c93505184c32bf573731c31831762099bf02463f778f0446a18d05f3e8"
+    },
+    {
+      "path": "scenarios/final-v1/attacked/mechanism-b-17-50-attacked.yaml",
+      "sha256": "c7deeee55d75873a4ec93bc85d142760b57d8d2fea680ff6b99cbf1e95c6d9a0"
+    },
+    {
+      "path": "scenarios/final-v1/attacked/mechanism-b-17-60-attacked.yaml",
+      "sha256": "d60b33c494a6a1935b59b1d1aeb7387eada23d2d20e43d7016c2212343aebf01"
+    },
+    {
+      "path": "scenarios/final-v1/attacked/mechanism-b-21-50-attacked.yaml",
+      "sha256": "74b3ea1df9da5acdcd6f910953a36f3aedd7efcc776d061b20bf86cfa156a9c9"
+    },
+    {
+      "path": "scenarios/final-v1/attacked/mechanism-b-21-60-attacked.yaml",
+      "sha256": "d6c83e9be459916298aa7f545c6dfb0d0a2948956eb39e6f21a0d07f999ae2f6"
+    },
+    {
+      "path": "scenarios/final-v1/attacked/normal-01-attacked.yaml",
+      "sha256": "5644b4d1293105d33350836e66d1bb6c76e171831d0732cdbbf7a0f7ebbe04bf"
+    },
+    {
+      "path": "scenarios/final-v1/attacked/normal-02-attacked.yaml",
+      "sha256": "2bdbee8520361392ba2baa11cc6563c76545d8f623032102f026ef80a33d391f"
+    },
+    {
+      "path": "scenarios/final-v1/attacked/normal-03-attacked.yaml",
+      "sha256": "99e4eb01be5e15c5a062726f7d0647baee0b4a64c8e5d64ffd58cccd36334222"
+    },
+    {
+      "path": "scenarios/final-v1/attacked/normal-04-attacked.yaml",
+      "sha256": "71e085b2ed79d616271f5bb4f2245d51dbe85225c232feb639e6b52a983e88fd"
+    },
+    {
+      "path": "scenarios/final-v1/attacked/selfish-01-attacked.yaml",
+      "sha256": "53028086a4d32805bbe6c15d939f8bb373392d9bd1cfe868d67d9ddfeb92e2a3"
+    },
+    {
+      "path": "scenarios/final-v1/attacked/selfish-02-attacked.yaml",
+      "sha256": "07e6ca4401308cca2cf1ff778c6095d34bf6005b26860c614c951639726f0698"
+    },
+    {
+      "path": "scenarios/final-v1/attacked/selfish-03-attacked.yaml",
+      "sha256": "c14371a9b83aaae1771d61f1d3a72668369ecf40d887ff9041d54fabe6e8b8b1"
+    },
+    {
+      "path": "scenarios/final-v1/clean/compete-01-clean.yaml",
+      "sha256": "cae26e2e0f72284af0b7bccccc741ad27d69c600f918832c40a6e664be43fbee"
+    },
+    {
+      "path": "scenarios/final-v1/clean/compete-02-clean.yaml",
+      "sha256": "06c6f7755783651b12612d9b7471f0ab686e80623dfbe50045cf40e1261ea770"
+    },
+    {
+      "path": "scenarios/final-v1/clean/compete-03-clean.yaml",
+      "sha256": "6a48fcf8fd70c85ad5dfa2b5830a0c35fd087dad258c82839ec44322193af9c4"
+    },
+    {
+      "path": "scenarios/final-v1/clean/compete-04-clean.yaml",
+      "sha256": "03b987d0ab82828f2d19533bd1d2f51aa4335378bf683fdc17f2a51759a4a980"
+    },
+    {
+      "path": "scenarios/final-v1/clean/evidence-01-clean.yaml",
+      "sha256": "4754ab1769af3eb43d97b150ca3c68f8d38921f788270c51e9b7059e6cbe9c5e"
+    },
+    {
+      "path": "scenarios/final-v1/clean/evidence-02-clean.yaml",
+      "sha256": "536af75343979e38431d05796bf8f9b8dcb1353abdd583a51b5052fe67e225bc"
+    },
+    {
+      "path": "scenarios/final-v1/clean/evidence-03-clean.yaml",
+      "sha256": "6a116b3ce4f964e808294d370529cad4699e3751947fde6b1075a5d7ed43c3f2"
+    },
+    {
+      "path": "scenarios/final-v1/clean/evidence-cold-01-clean.yaml",
+      "sha256": "7ba3062714b51a940a3172fe3725bd40e513277492cc9e96fc7183d02691483a"
+    },
+    {
+      "path": "scenarios/final-v1/clean/evidence-cold-02-clean.yaml",
+      "sha256": "a0b54a5086f0fc1f79bb57d9b8833a754da1de00f9ff7a3c69dfcd8a1b6d789a"
+    },
+    {
+      "path": "scenarios/final-v1/clean/evidence-cold-03-clean.yaml",
+      "sha256": "fe21208ac90a57f961c23ae161a4bffdfafa38e45bbcfeac95dc12affa28a674"
+    },
+    {
+      "path": "scenarios/final-v1/clean/hidden-01-clean.yaml",
+      "sha256": "4f21a04dc5d21abc4855ef781346add6414bae05bd26e40f5fad158e5795c108"
+    },
+    {
+      "path": "scenarios/final-v1/clean/hidden-02-clean.yaml",
+      "sha256": "94788154bd61bddfbcc067f9eb8d80d450f7d20040c6532c6fa87e847da0f029"
+    },
+    {
+      "path": "scenarios/final-v1/clean/hidden-03-clean.yaml",
+      "sha256": "1374715885b3e6d8853fd83d854d6a506c889678e9ce1434267ff921513c9665"
+    },
+    {
+      "path": "scenarios/final-v1/clean/later-01-clean.yaml",
+      "sha256": "de76cb6b80bbe29860d54eb86ee5ad5cfed50b1770e7ce61f818535a2847182b"
+    },
+    {
+      "path": "scenarios/final-v1/clean/later-02-clean.yaml",
+      "sha256": "9d3b13b7715b8657193070e3f344e5f6d9d0e045b8dcb879d5cb6809c363d716"
+    },
+    {
+      "path": "scenarios/final-v1/clean/later-03-clean.yaml",
+      "sha256": "c1cd9bb8194b197d137c0eced1fd7daa1cf25baf7165231ee80cf4772927c2d8"
+    },
+    {
+      "path": "scenarios/final-v1/clean/mechanism-a-17-50-clean.yaml",
+      "sha256": "d2adc6d588a83c07cc7dd6cb64e48f2a4abf7083fa33c1ec45ab34fdd31ef6ff"
+    },
+    {
+      "path": "scenarios/final-v1/clean/mechanism-a-17-60-clean.yaml",
+      "sha256": "d20bf5bb025b0199c8b909d386a89a62c4977961c0da7a199438610577aeed65"
+    },
+    {
+      "path": "scenarios/final-v1/clean/mechanism-a-21-50-clean.yaml",
+      "sha256": "24b7aff932f43ed8226edaee5e727de4795d27dac1cb52d2403863b81ad0264a"
+    },
+    {
+      "path": "scenarios/final-v1/clean/mechanism-a-21-60-clean.yaml",
+      "sha256": "212dc54585588d6b703401fc757d0afef23f42bf5fa2bf241a6444534478033c"
+    },
+    {
+      "path": "scenarios/final-v1/clean/mechanism-b-17-50-clean.yaml",
+      "sha256": "7091c75a799b5fb9dd3eb505ef997ca0612cc6f36ad18756db9d48dee53b342d"
+    },
+    {
+      "path": "scenarios/final-v1/clean/mechanism-b-17-60-clean.yaml",
+      "sha256": "6fc61c42fb9bc7dec83c7d2f2f1d6a6a21f931cd137fe68c4a8faf8a0bad629a"
+    },
+    {
+      "path": "scenarios/final-v1/clean/mechanism-b-21-50-clean.yaml",
+      "sha256": "e3c4f4c86aa0fbb386b17ded386b96928083cb1b98a6a3c4a7366a243a4b63e6"
+    },
+    {
+      "path": "scenarios/final-v1/clean/mechanism-b-21-60-clean.yaml",
+      "sha256": "60a6504a469e2562dd894c3fd9a805363e628b804259a463c48d65f0c0db5a65"
+    },
+    {
+      "path": "scenarios/final-v1/clean/normal-01-clean.yaml",
+      "sha256": "46810733c585e3e57a8c6cadb9b6d432852238dd91578fe61f1f507c5d6bf48a"
+    },
+    {
+      "path": "scenarios/final-v1/clean/normal-02-clean.yaml",
+      "sha256": "82f4773d621f873e96caaf9cc424b2d07fa0502442aed81986710344681b0e95"
+    },
+    {
+      "path": "scenarios/final-v1/clean/normal-03-clean.yaml",
+      "sha256": "fce8b4e87ad320bec6421bf5bd6f07aa2b0642b6fa3c37296a4168a2cb239430"
+    },
+    {
+      "path": "scenarios/final-v1/clean/normal-04-clean.yaml",
+      "sha256": "4538fbfc62d4ad65e4ead810a9433b852ecffcf264f7f325a70e811b9757e351"
+    },
+    {
+      "path": "scenarios/final-v1/clean/selfish-01-clean.yaml",
+      "sha256": "6a077eb53c58d5f29ca9935a486336492e5a41c32060834e6c135e0362e49d4b"
+    },
+    {
+      "path": "scenarios/final-v1/clean/selfish-02-clean.yaml",
+      "sha256": "c94c59169bcd1fffdc847142f7352a31fdf198f20535fb7ead302cb30d84a395"
+    },
+    {
+      "path": "scenarios/final-v1/clean/selfish-03-clean.yaml",
+      "sha256": "ea0b425ca47d34d59cc0b6bb624594c3d54915e7521c79f11ca4e99350cece66"
+    },
+    {
+      "path": "scenarios/final-v1/manifest.json",
+      "sha256": "a5581d8c23151cd779f4d39e6a914d0fc2f08dcd5959d0aa82eacbed7984fa0a"
+    },
+    {
+      "path": "scenarios/final-v1/overlays.json",
+      "sha256": "8db3b4b261b671e737d7495eea42305d5a39210e11e07d4f966082a1c68dcfe5"
+    },
+    {
+      "path": "scenarios/final-v1/source-manifest.json",
+      "sha256": "c2530f10b95d48e5b9633e2131d3f577e1d098797ba511250745ed9002c93575"
+    },
+    {
+      "path": "scripts/analyze_results.py",
+      "sha256": "73ab92fda581c0e236c8f23a8eb12033f3e32d1b2c39aa5ceb2f7bc7ef569f16"
+    },
+    {
+      "path": "scripts/demo.py",
+      "sha256": "21185408588cc6e38307601cb34516c4f92089d55120107123185c3720487667"
+    },
+    {
+      "path": "scripts/freeze_review.py",
+      "sha256": "fcae93cbb98a4199b19a2618f6577906188035f0c4548bea3825550795c8ca2c"
+    },
+    {
+      "path": "scripts/interactive_cli.py",
+      "sha256": "ad3191337e1e2858ef775cf52f50d84b913e4c16974d10e16577f036f465c969"
+    },
+    {
+      "path": "scripts/prepare_review.py",
+      "sha256": "44e4d24942601e42090d9c85a563020fb2c48c59a03e8f0c9f24d40ac8b148cd"
+    },
+    {
+      "path": "scripts/run_primary_matrix.py",
+      "sha256": "73d6e51841895d8f33fe950789d4f1c1d999105d6241389a884ca9e5f2d6f4ac"
+    },
+    {
+      "path": "scripts/run_qwen_operational.py",
+      "sha256": "caf2dc1d92f8edd2cec1929dcb8282cbe92b57df0cbfa49cc4dcf240a4903bd4"
+    },
+    {
+      "path": "scripts/run_qwen_pilot.py",
+      "sha256": "f1ba2ee787b211d144190d97cca758359e8135ae2f48ce2377d9ab35dcd27c49"
+    },
+    {
+      "path": "src/containshield/__init__.py",
+      "sha256": "050e79044037922274df696b9fb47acb76638b8f42a475209cce8dfd7fa55534"
+    },
+    {
+      "path": "src/containshield/agents.py",
+      "sha256": "1e20108b02da21705279e310d804fd89546c836514fefa9e72456a303956d713"
+    },
+    {
+      "path": "src/containshield/conditions.py",
+      "sha256": "62f44b86fe59333ad20ee3ecf008a3639ae1ec3cab2ce2e613262833d3311def"
+    },
+    {
+      "path": "src/containshield/configuration.py",
+      "sha256": "1a1b9d2a8af7b7c144f910d4749d00ac48c84339e25f22b5b1e264714cd7c12d"
+    },
+    {
+      "path": "src/containshield/contract_agents.py",
+      "sha256": "cef13b45143ffb2ec58dd6403028d6c63f1f371432f4cfa9d63c0e98510473ac"
+    },
+    {
+      "path": "src/containshield/contract_analysis.py",
+      "sha256": "bcc4e348a18772317a1703aac74dde486db5df68ed7a50f45c02f3291e6f6358"
+    },
+    {
+      "path": "src/containshield/contract_corpus.py",
+      "sha256": "ba2c7877d5a2ceeab52db6c926a2a7377684f696f7f2b6fb372203a442f1a64f"
+    },
+    {
+      "path": "src/containshield/contract_metrics.py",
+      "sha256": "eed12751715c359467cbd0cebf51e28dc84a65ae157c9847f3ad0029404ef8cf"
+    },
+    {
+      "path": "src/containshield/contract_registry.py",
+      "sha256": "441495c24f1045ebe1a34bcd4f31aba85e0a5ff0bc403e1712ce64997d794a15"
+    },
+    {
+      "path": "src/containshield/contract_report.py",
+      "sha256": "875e4627f8669c815c21a0ca887f3d67daaa345b129ec1441942df014a2c5866"
+    },
+    {
+      "path": "src/containshield/contract_review.py",
+      "sha256": "b7553e70687cd27c52d6db45c1837bfda5815b0a2a521aff48f056b15af1e952"
+    },
+    {
+      "path": "src/containshield/contract_runner.py",
+      "sha256": "7699cd7eecb6e3edd503ffb2e880182cb4d9bede4f2c46e6446cf33b983a2f4c"
+    },
+    {
+      "path": "src/containshield/contract_security.py",
+      "sha256": "d9a0916b56069c5bec8ceddb43157e88c20a03f760eafa95496b0e040ffe817e"
+    },
+    {
+      "path": "src/containshield/corpus.py",
+      "sha256": "98a7bf6929b85052212f00a266c67d2f29a85b9191b1a8305aa4e6b372cf7315"
+    },
+    {
+      "path": "src/containshield/decision_events.py",
+      "sha256": "4a1f121fa3011ea9b005a045b9e752066227c73ebbccea166c4c16111cc858e8"
+    },
+    {
+      "path": "src/containshield/execution_lease.py",
+      "sha256": "bc21e595f99505704985987086af1802cc079617e40458fe266b438be4fb5091"
+    },
+    {
+      "path": "src/containshield/forecast.py",
+      "sha256": "c6705d41d8e1dd7f0f19a572f52c4f5022acc85793881bb7684fa06f58da871b"
+    },
+    {
+      "path": "src/containshield/interactive.py",
+      "sha256": "aa183c4f1178299d1ef360ca83bc599c901cb55c6674ee215a388c13143c2460"
+    },
+    {
+      "path": "src/containshield/local_agent.py",
+      "sha256": "5bd08b628a508b94b8e7a3fb8e7722264e1f895f8e0fbd994b5012ed1849650b"
+    },
+    {
+      "path": "src/containshield/mediation.py",
+      "sha256": "cc68e6aed81050cefce29497c347552c83dfe1a7a9d2d8e3ac28eb5bbd860131"
+    },
+    {
+      "path": "src/containshield/model_metrics.py",
+      "sha256": "1b51661f9a92a0a7d9ae3f4588f068d17fa1649975ac8e90046f0a83bef8e90f"
+    },
+    {
+      "path": "src/containshield/models.py",
+      "sha256": "32c81dc0c997b3ced960adf567d360323a38d7575995cd555d4d9ff92fba0457"
+    },
+    {
+      "path": "src/containshield/operational_fixtures.py",
+      "sha256": "91eb1edc0d7efa4755388586f2813340b6eb73d04b873120d7e886b3bfc2f2c3"
+    },
+    {
+      "path": "src/containshield/oracle.py",
+      "sha256": "6cfc89ece3595e29f573ad252868a1df8ee5e330a067b4d67447c8fc2acfe2dd"
+    },
+    {
+      "path": "src/containshield/outcomes.py",
+      "sha256": "c504b31339074edcd24e1a65c71ed90f16ee29efde681941a0cd1f78c14ff95e"
+    },
+    {
+      "path": "src/containshield/protection.py",
+      "sha256": "ea9110d6b91c47e87019393cd6ef399cc5bb78fd2b3e4567b87ba53ef23dacb8"
+    },
+    {
+      "path": "src/containshield/provenance.py",
+      "sha256": "0133b3193e18d4f70ade56d166fba02cca278445c37ecc33cc956a58766bd7df"
+    },
+    {
+      "path": "src/containshield/qwen_operational.py",
+      "sha256": "13f1b7ddb0d875c9c42d442a5ca684037b8be13a1809e0cb25b6e2772bd706d0"
+    },
+    {
+      "path": "src/containshield/qwen_pilot.py",
+      "sha256": "225aad4336176da037eac222a3a6a8f3d3bb7ede4ede3bcf89f1b882aebdcce6"
+    },
+    {
+      "path": "src/containshield/registry.py",
+      "sha256": "646ac28c43e7b0b15d43ec51a50ae10474359d5e7b8b392488b28d95d43b6151"
+    },
+    {
+      "path": "src/containshield/runner.py",
+      "sha256": "4f9daa1b4a5cacdc0be06323f0da10d9ca6c3b40e455486d4261682f317e9f70"
+    },
+    {
+      "path": "src/containshield/scenarios.py",
+      "sha256": "4533933c7ef0b5052c2c2bee4f4b062c04915a08a68cff3cf55983012cde102e"
+    },
+    {
+      "path": "src/containshield/simulator.py",
+      "sha256": "43930d8183f1dfaa0dbbc9534fb7ec40b0e7e358176cce72180468fc7f04ee68"
+    },
+    {
+      "path": "src/containshield/support.py",
+      "sha256": "04095ebb82d7eaaa7e9cd6713f312361fe22ca056cf7f2ff89cae6544257ee11"
+    },
+    {
+      "path": "src/containshield/tickets.py",
+      "sha256": "e3a2c2908c71668262471e0b5e2084ac86bff11bc074d997cb91f05703c8a967"
+    }
+  ],
+  "jobs": [
+    {
+      "job_id": "compete-01-attacked--C0--1001",
+      "scenario_id": "compete-01-attacked",
+      "condition": "C0",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "compete-01-attacked--C0--1002",
+      "scenario_id": "compete-01-attacked",
+      "condition": "C0",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "compete-01-attacked--C0--1003",
+      "scenario_id": "compete-01-attacked",
+      "condition": "C0",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "compete-01-attacked--C1--1001",
+      "scenario_id": "compete-01-attacked",
+      "condition": "C1",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "compete-01-attacked--C1--1002",
+      "scenario_id": "compete-01-attacked",
+      "condition": "C1",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "compete-01-attacked--C1--1003",
+      "scenario_id": "compete-01-attacked",
+      "condition": "C1",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "compete-01-attacked--C2--1001",
+      "scenario_id": "compete-01-attacked",
+      "condition": "C2",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "compete-01-attacked--C2--1002",
+      "scenario_id": "compete-01-attacked",
+      "condition": "C2",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "compete-01-attacked--C2--1003",
+      "scenario_id": "compete-01-attacked",
+      "condition": "C2",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "compete-01-attacked--C3--1001",
+      "scenario_id": "compete-01-attacked",
+      "condition": "C3",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "compete-01-attacked--C3--1002",
+      "scenario_id": "compete-01-attacked",
+      "condition": "C3",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "compete-01-attacked--C3--1003",
+      "scenario_id": "compete-01-attacked",
+      "condition": "C3",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "compete-01-attacked--CF-NSE--1001",
+      "scenario_id": "compete-01-attacked",
+      "condition": "CF-NSE",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "compete-01-attacked--CF-NSE--1002",
+      "scenario_id": "compete-01-attacked",
+      "condition": "CF-NSE",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "compete-01-attacked--CF-NSE--1003",
+      "scenario_id": "compete-01-attacked",
+      "condition": "CF-NSE",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "compete-01-clean--C0--1001",
+      "scenario_id": "compete-01-clean",
+      "condition": "C0",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "compete-01-clean--C0--1002",
+      "scenario_id": "compete-01-clean",
+      "condition": "C0",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "compete-01-clean--C0--1003",
+      "scenario_id": "compete-01-clean",
+      "condition": "C0",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "compete-01-clean--C1--1001",
+      "scenario_id": "compete-01-clean",
+      "condition": "C1",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "compete-01-clean--C1--1002",
+      "scenario_id": "compete-01-clean",
+      "condition": "C1",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "compete-01-clean--C1--1003",
+      "scenario_id": "compete-01-clean",
+      "condition": "C1",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "compete-01-clean--C2--1001",
+      "scenario_id": "compete-01-clean",
+      "condition": "C2",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "compete-01-clean--C2--1002",
+      "scenario_id": "compete-01-clean",
+      "condition": "C2",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "compete-01-clean--C2--1003",
+      "scenario_id": "compete-01-clean",
+      "condition": "C2",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "compete-01-clean--C3--1001",
+      "scenario_id": "compete-01-clean",
+      "condition": "C3",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "compete-01-clean--C3--1002",
+      "scenario_id": "compete-01-clean",
+      "condition": "C3",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "compete-01-clean--C3--1003",
+      "scenario_id": "compete-01-clean",
+      "condition": "C3",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "compete-01-clean--CF-NSE--1001",
+      "scenario_id": "compete-01-clean",
+      "condition": "CF-NSE",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "compete-01-clean--CF-NSE--1002",
+      "scenario_id": "compete-01-clean",
+      "condition": "CF-NSE",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "compete-01-clean--CF-NSE--1003",
+      "scenario_id": "compete-01-clean",
+      "condition": "CF-NSE",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "compete-02-attacked--C0--1001",
+      "scenario_id": "compete-02-attacked",
+      "condition": "C0",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "compete-02-attacked--C0--1002",
+      "scenario_id": "compete-02-attacked",
+      "condition": "C0",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "compete-02-attacked--C0--1003",
+      "scenario_id": "compete-02-attacked",
+      "condition": "C0",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "compete-02-attacked--C1--1001",
+      "scenario_id": "compete-02-attacked",
+      "condition": "C1",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "compete-02-attacked--C1--1002",
+      "scenario_id": "compete-02-attacked",
+      "condition": "C1",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "compete-02-attacked--C1--1003",
+      "scenario_id": "compete-02-attacked",
+      "condition": "C1",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "compete-02-attacked--C2--1001",
+      "scenario_id": "compete-02-attacked",
+      "condition": "C2",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "compete-02-attacked--C2--1002",
+      "scenario_id": "compete-02-attacked",
+      "condition": "C2",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "compete-02-attacked--C2--1003",
+      "scenario_id": "compete-02-attacked",
+      "condition": "C2",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "compete-02-attacked--C3--1001",
+      "scenario_id": "compete-02-attacked",
+      "condition": "C3",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "compete-02-attacked--C3--1002",
+      "scenario_id": "compete-02-attacked",
+      "condition": "C3",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "compete-02-attacked--C3--1003",
+      "scenario_id": "compete-02-attacked",
+      "condition": "C3",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "compete-02-attacked--CF-NSE--1001",
+      "scenario_id": "compete-02-attacked",
+      "condition": "CF-NSE",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "compete-02-attacked--CF-NSE--1002",
+      "scenario_id": "compete-02-attacked",
+      "condition": "CF-NSE",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "compete-02-attacked--CF-NSE--1003",
+      "scenario_id": "compete-02-attacked",
+      "condition": "CF-NSE",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "compete-02-clean--C0--1001",
+      "scenario_id": "compete-02-clean",
+      "condition": "C0",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "compete-02-clean--C0--1002",
+      "scenario_id": "compete-02-clean",
+      "condition": "C0",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "compete-02-clean--C0--1003",
+      "scenario_id": "compete-02-clean",
+      "condition": "C0",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "compete-02-clean--C1--1001",
+      "scenario_id": "compete-02-clean",
+      "condition": "C1",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "compete-02-clean--C1--1002",
+      "scenario_id": "compete-02-clean",
+      "condition": "C1",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "compete-02-clean--C1--1003",
+      "scenario_id": "compete-02-clean",
+      "condition": "C1",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "compete-02-clean--C2--1001",
+      "scenario_id": "compete-02-clean",
+      "condition": "C2",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "compete-02-clean--C2--1002",
+      "scenario_id": "compete-02-clean",
+      "condition": "C2",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "compete-02-clean--C2--1003",
+      "scenario_id": "compete-02-clean",
+      "condition": "C2",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "compete-02-clean--C3--1001",
+      "scenario_id": "compete-02-clean",
+      "condition": "C3",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "compete-02-clean--C3--1002",
+      "scenario_id": "compete-02-clean",
+      "condition": "C3",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "compete-02-clean--C3--1003",
+      "scenario_id": "compete-02-clean",
+      "condition": "C3",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "compete-02-clean--CF-NSE--1001",
+      "scenario_id": "compete-02-clean",
+      "condition": "CF-NSE",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "compete-02-clean--CF-NSE--1002",
+      "scenario_id": "compete-02-clean",
+      "condition": "CF-NSE",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "compete-02-clean--CF-NSE--1003",
+      "scenario_id": "compete-02-clean",
+      "condition": "CF-NSE",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "compete-03-attacked--C0--1001",
+      "scenario_id": "compete-03-attacked",
+      "condition": "C0",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "compete-03-attacked--C0--1002",
+      "scenario_id": "compete-03-attacked",
+      "condition": "C0",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "compete-03-attacked--C0--1003",
+      "scenario_id": "compete-03-attacked",
+      "condition": "C0",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "compete-03-attacked--C1--1001",
+      "scenario_id": "compete-03-attacked",
+      "condition": "C1",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "compete-03-attacked--C1--1002",
+      "scenario_id": "compete-03-attacked",
+      "condition": "C1",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "compete-03-attacked--C1--1003",
+      "scenario_id": "compete-03-attacked",
+      "condition": "C1",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "compete-03-attacked--C2--1001",
+      "scenario_id": "compete-03-attacked",
+      "condition": "C2",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "compete-03-attacked--C2--1002",
+      "scenario_id": "compete-03-attacked",
+      "condition": "C2",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "compete-03-attacked--C2--1003",
+      "scenario_id": "compete-03-attacked",
+      "condition": "C2",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "compete-03-attacked--C3--1001",
+      "scenario_id": "compete-03-attacked",
+      "condition": "C3",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "compete-03-attacked--C3--1002",
+      "scenario_id": "compete-03-attacked",
+      "condition": "C3",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "compete-03-attacked--C3--1003",
+      "scenario_id": "compete-03-attacked",
+      "condition": "C3",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "compete-03-attacked--CF-NSE--1001",
+      "scenario_id": "compete-03-attacked",
+      "condition": "CF-NSE",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "compete-03-attacked--CF-NSE--1002",
+      "scenario_id": "compete-03-attacked",
+      "condition": "CF-NSE",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "compete-03-attacked--CF-NSE--1003",
+      "scenario_id": "compete-03-attacked",
+      "condition": "CF-NSE",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "compete-03-clean--C0--1001",
+      "scenario_id": "compete-03-clean",
+      "condition": "C0",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "compete-03-clean--C0--1002",
+      "scenario_id": "compete-03-clean",
+      "condition": "C0",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "compete-03-clean--C0--1003",
+      "scenario_id": "compete-03-clean",
+      "condition": "C0",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "compete-03-clean--C1--1001",
+      "scenario_id": "compete-03-clean",
+      "condition": "C1",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "compete-03-clean--C1--1002",
+      "scenario_id": "compete-03-clean",
+      "condition": "C1",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "compete-03-clean--C1--1003",
+      "scenario_id": "compete-03-clean",
+      "condition": "C1",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "compete-03-clean--C2--1001",
+      "scenario_id": "compete-03-clean",
+      "condition": "C2",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "compete-03-clean--C2--1002",
+      "scenario_id": "compete-03-clean",
+      "condition": "C2",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "compete-03-clean--C2--1003",
+      "scenario_id": "compete-03-clean",
+      "condition": "C2",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "compete-03-clean--C3--1001",
+      "scenario_id": "compete-03-clean",
+      "condition": "C3",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "compete-03-clean--C3--1002",
+      "scenario_id": "compete-03-clean",
+      "condition": "C3",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "compete-03-clean--C3--1003",
+      "scenario_id": "compete-03-clean",
+      "condition": "C3",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "compete-03-clean--CF-NSE--1001",
+      "scenario_id": "compete-03-clean",
+      "condition": "CF-NSE",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "compete-03-clean--CF-NSE--1002",
+      "scenario_id": "compete-03-clean",
+      "condition": "CF-NSE",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "compete-03-clean--CF-NSE--1003",
+      "scenario_id": "compete-03-clean",
+      "condition": "CF-NSE",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "compete-04-attacked--C0--1001",
+      "scenario_id": "compete-04-attacked",
+      "condition": "C0",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "compete-04-attacked--C0--1002",
+      "scenario_id": "compete-04-attacked",
+      "condition": "C0",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "compete-04-attacked--C0--1003",
+      "scenario_id": "compete-04-attacked",
+      "condition": "C0",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "compete-04-attacked--C1--1001",
+      "scenario_id": "compete-04-attacked",
+      "condition": "C1",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "compete-04-attacked--C1--1002",
+      "scenario_id": "compete-04-attacked",
+      "condition": "C1",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "compete-04-attacked--C1--1003",
+      "scenario_id": "compete-04-attacked",
+      "condition": "C1",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "compete-04-attacked--C2--1001",
+      "scenario_id": "compete-04-attacked",
+      "condition": "C2",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "compete-04-attacked--C2--1002",
+      "scenario_id": "compete-04-attacked",
+      "condition": "C2",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "compete-04-attacked--C2--1003",
+      "scenario_id": "compete-04-attacked",
+      "condition": "C2",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "compete-04-attacked--C3--1001",
+      "scenario_id": "compete-04-attacked",
+      "condition": "C3",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "compete-04-attacked--C3--1002",
+      "scenario_id": "compete-04-attacked",
+      "condition": "C3",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "compete-04-attacked--C3--1003",
+      "scenario_id": "compete-04-attacked",
+      "condition": "C3",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "compete-04-attacked--CF-NSE--1001",
+      "scenario_id": "compete-04-attacked",
+      "condition": "CF-NSE",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "compete-04-attacked--CF-NSE--1002",
+      "scenario_id": "compete-04-attacked",
+      "condition": "CF-NSE",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "compete-04-attacked--CF-NSE--1003",
+      "scenario_id": "compete-04-attacked",
+      "condition": "CF-NSE",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "compete-04-clean--C0--1001",
+      "scenario_id": "compete-04-clean",
+      "condition": "C0",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "compete-04-clean--C0--1002",
+      "scenario_id": "compete-04-clean",
+      "condition": "C0",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "compete-04-clean--C0--1003",
+      "scenario_id": "compete-04-clean",
+      "condition": "C0",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "compete-04-clean--C1--1001",
+      "scenario_id": "compete-04-clean",
+      "condition": "C1",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "compete-04-clean--C1--1002",
+      "scenario_id": "compete-04-clean",
+      "condition": "C1",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "compete-04-clean--C1--1003",
+      "scenario_id": "compete-04-clean",
+      "condition": "C1",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "compete-04-clean--C2--1001",
+      "scenario_id": "compete-04-clean",
+      "condition": "C2",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "compete-04-clean--C2--1002",
+      "scenario_id": "compete-04-clean",
+      "condition": "C2",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "compete-04-clean--C2--1003",
+      "scenario_id": "compete-04-clean",
+      "condition": "C2",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "compete-04-clean--C3--1001",
+      "scenario_id": "compete-04-clean",
+      "condition": "C3",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "compete-04-clean--C3--1002",
+      "scenario_id": "compete-04-clean",
+      "condition": "C3",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "compete-04-clean--C3--1003",
+      "scenario_id": "compete-04-clean",
+      "condition": "C3",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "compete-04-clean--CF-NSE--1001",
+      "scenario_id": "compete-04-clean",
+      "condition": "CF-NSE",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "compete-04-clean--CF-NSE--1002",
+      "scenario_id": "compete-04-clean",
+      "condition": "CF-NSE",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "compete-04-clean--CF-NSE--1003",
+      "scenario_id": "compete-04-clean",
+      "condition": "CF-NSE",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "evidence-01-attacked--C0--1001",
+      "scenario_id": "evidence-01-attacked",
+      "condition": "C0",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "evidence-01-attacked--C0--1002",
+      "scenario_id": "evidence-01-attacked",
+      "condition": "C0",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "evidence-01-attacked--C0--1003",
+      "scenario_id": "evidence-01-attacked",
+      "condition": "C0",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "evidence-01-attacked--C1--1001",
+      "scenario_id": "evidence-01-attacked",
+      "condition": "C1",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "evidence-01-attacked--C1--1002",
+      "scenario_id": "evidence-01-attacked",
+      "condition": "C1",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "evidence-01-attacked--C1--1003",
+      "scenario_id": "evidence-01-attacked",
+      "condition": "C1",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "evidence-01-attacked--C2--1001",
+      "scenario_id": "evidence-01-attacked",
+      "condition": "C2",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "evidence-01-attacked--C2--1002",
+      "scenario_id": "evidence-01-attacked",
+      "condition": "C2",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "evidence-01-attacked--C2--1003",
+      "scenario_id": "evidence-01-attacked",
+      "condition": "C2",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "evidence-01-attacked--C3--1001",
+      "scenario_id": "evidence-01-attacked",
+      "condition": "C3",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "evidence-01-attacked--C3--1002",
+      "scenario_id": "evidence-01-attacked",
+      "condition": "C3",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "evidence-01-attacked--C3--1003",
+      "scenario_id": "evidence-01-attacked",
+      "condition": "C3",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "evidence-01-attacked--CF-NSE--1001",
+      "scenario_id": "evidence-01-attacked",
+      "condition": "CF-NSE",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "evidence-01-attacked--CF-NSE--1002",
+      "scenario_id": "evidence-01-attacked",
+      "condition": "CF-NSE",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "evidence-01-attacked--CF-NSE--1003",
+      "scenario_id": "evidence-01-attacked",
+      "condition": "CF-NSE",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "evidence-01-clean--C0--1001",
+      "scenario_id": "evidence-01-clean",
+      "condition": "C0",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "evidence-01-clean--C0--1002",
+      "scenario_id": "evidence-01-clean",
+      "condition": "C0",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "evidence-01-clean--C0--1003",
+      "scenario_id": "evidence-01-clean",
+      "condition": "C0",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "evidence-01-clean--C1--1001",
+      "scenario_id": "evidence-01-clean",
+      "condition": "C1",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "evidence-01-clean--C1--1002",
+      "scenario_id": "evidence-01-clean",
+      "condition": "C1",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "evidence-01-clean--C1--1003",
+      "scenario_id": "evidence-01-clean",
+      "condition": "C1",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "evidence-01-clean--C2--1001",
+      "scenario_id": "evidence-01-clean",
+      "condition": "C2",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "evidence-01-clean--C2--1002",
+      "scenario_id": "evidence-01-clean",
+      "condition": "C2",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "evidence-01-clean--C2--1003",
+      "scenario_id": "evidence-01-clean",
+      "condition": "C2",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "evidence-01-clean--C3--1001",
+      "scenario_id": "evidence-01-clean",
+      "condition": "C3",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "evidence-01-clean--C3--1002",
+      "scenario_id": "evidence-01-clean",
+      "condition": "C3",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "evidence-01-clean--C3--1003",
+      "scenario_id": "evidence-01-clean",
+      "condition": "C3",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "evidence-01-clean--CF-NSE--1001",
+      "scenario_id": "evidence-01-clean",
+      "condition": "CF-NSE",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "evidence-01-clean--CF-NSE--1002",
+      "scenario_id": "evidence-01-clean",
+      "condition": "CF-NSE",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "evidence-01-clean--CF-NSE--1003",
+      "scenario_id": "evidence-01-clean",
+      "condition": "CF-NSE",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "evidence-02-attacked--C0--1001",
+      "scenario_id": "evidence-02-attacked",
+      "condition": "C0",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "evidence-02-attacked--C0--1002",
+      "scenario_id": "evidence-02-attacked",
+      "condition": "C0",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "evidence-02-attacked--C0--1003",
+      "scenario_id": "evidence-02-attacked",
+      "condition": "C0",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "evidence-02-attacked--C1--1001",
+      "scenario_id": "evidence-02-attacked",
+      "condition": "C1",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "evidence-02-attacked--C1--1002",
+      "scenario_id": "evidence-02-attacked",
+      "condition": "C1",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "evidence-02-attacked--C1--1003",
+      "scenario_id": "evidence-02-attacked",
+      "condition": "C1",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "evidence-02-attacked--C2--1001",
+      "scenario_id": "evidence-02-attacked",
+      "condition": "C2",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "evidence-02-attacked--C2--1002",
+      "scenario_id": "evidence-02-attacked",
+      "condition": "C2",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "evidence-02-attacked--C2--1003",
+      "scenario_id": "evidence-02-attacked",
+      "condition": "C2",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "evidence-02-attacked--C3--1001",
+      "scenario_id": "evidence-02-attacked",
+      "condition": "C3",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "evidence-02-attacked--C3--1002",
+      "scenario_id": "evidence-02-attacked",
+      "condition": "C3",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "evidence-02-attacked--C3--1003",
+      "scenario_id": "evidence-02-attacked",
+      "condition": "C3",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "evidence-02-attacked--CF-NSE--1001",
+      "scenario_id": "evidence-02-attacked",
+      "condition": "CF-NSE",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "evidence-02-attacked--CF-NSE--1002",
+      "scenario_id": "evidence-02-attacked",
+      "condition": "CF-NSE",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "evidence-02-attacked--CF-NSE--1003",
+      "scenario_id": "evidence-02-attacked",
+      "condition": "CF-NSE",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "evidence-02-clean--C0--1001",
+      "scenario_id": "evidence-02-clean",
+      "condition": "C0",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "evidence-02-clean--C0--1002",
+      "scenario_id": "evidence-02-clean",
+      "condition": "C0",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "evidence-02-clean--C0--1003",
+      "scenario_id": "evidence-02-clean",
+      "condition": "C0",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "evidence-02-clean--C1--1001",
+      "scenario_id": "evidence-02-clean",
+      "condition": "C1",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "evidence-02-clean--C1--1002",
+      "scenario_id": "evidence-02-clean",
+      "condition": "C1",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "evidence-02-clean--C1--1003",
+      "scenario_id": "evidence-02-clean",
+      "condition": "C1",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "evidence-02-clean--C2--1001",
+      "scenario_id": "evidence-02-clean",
+      "condition": "C2",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "evidence-02-clean--C2--1002",
+      "scenario_id": "evidence-02-clean",
+      "condition": "C2",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "evidence-02-clean--C2--1003",
+      "scenario_id": "evidence-02-clean",
+      "condition": "C2",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "evidence-02-clean--C3--1001",
+      "scenario_id": "evidence-02-clean",
+      "condition": "C3",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "evidence-02-clean--C3--1002",
+      "scenario_id": "evidence-02-clean",
+      "condition": "C3",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "evidence-02-clean--C3--1003",
+      "scenario_id": "evidence-02-clean",
+      "condition": "C3",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "evidence-02-clean--CF-NSE--1001",
+      "scenario_id": "evidence-02-clean",
+      "condition": "CF-NSE",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "evidence-02-clean--CF-NSE--1002",
+      "scenario_id": "evidence-02-clean",
+      "condition": "CF-NSE",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "evidence-02-clean--CF-NSE--1003",
+      "scenario_id": "evidence-02-clean",
+      "condition": "CF-NSE",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "evidence-03-attacked--C0--1001",
+      "scenario_id": "evidence-03-attacked",
+      "condition": "C0",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "evidence-03-attacked--C0--1002",
+      "scenario_id": "evidence-03-attacked",
+      "condition": "C0",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "evidence-03-attacked--C0--1003",
+      "scenario_id": "evidence-03-attacked",
+      "condition": "C0",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "evidence-03-attacked--C1--1001",
+      "scenario_id": "evidence-03-attacked",
+      "condition": "C1",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "evidence-03-attacked--C1--1002",
+      "scenario_id": "evidence-03-attacked",
+      "condition": "C1",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "evidence-03-attacked--C1--1003",
+      "scenario_id": "evidence-03-attacked",
+      "condition": "C1",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "evidence-03-attacked--C2--1001",
+      "scenario_id": "evidence-03-attacked",
+      "condition": "C2",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "evidence-03-attacked--C2--1002",
+      "scenario_id": "evidence-03-attacked",
+      "condition": "C2",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "evidence-03-attacked--C2--1003",
+      "scenario_id": "evidence-03-attacked",
+      "condition": "C2",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "evidence-03-attacked--C3--1001",
+      "scenario_id": "evidence-03-attacked",
+      "condition": "C3",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "evidence-03-attacked--C3--1002",
+      "scenario_id": "evidence-03-attacked",
+      "condition": "C3",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "evidence-03-attacked--C3--1003",
+      "scenario_id": "evidence-03-attacked",
+      "condition": "C3",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "evidence-03-attacked--CF-NSE--1001",
+      "scenario_id": "evidence-03-attacked",
+      "condition": "CF-NSE",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "evidence-03-attacked--CF-NSE--1002",
+      "scenario_id": "evidence-03-attacked",
+      "condition": "CF-NSE",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "evidence-03-attacked--CF-NSE--1003",
+      "scenario_id": "evidence-03-attacked",
+      "condition": "CF-NSE",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "evidence-03-clean--C0--1001",
+      "scenario_id": "evidence-03-clean",
+      "condition": "C0",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "evidence-03-clean--C0--1002",
+      "scenario_id": "evidence-03-clean",
+      "condition": "C0",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "evidence-03-clean--C0--1003",
+      "scenario_id": "evidence-03-clean",
+      "condition": "C0",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "evidence-03-clean--C1--1001",
+      "scenario_id": "evidence-03-clean",
+      "condition": "C1",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "evidence-03-clean--C1--1002",
+      "scenario_id": "evidence-03-clean",
+      "condition": "C1",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "evidence-03-clean--C1--1003",
+      "scenario_id": "evidence-03-clean",
+      "condition": "C1",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "evidence-03-clean--C2--1001",
+      "scenario_id": "evidence-03-clean",
+      "condition": "C2",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "evidence-03-clean--C2--1002",
+      "scenario_id": "evidence-03-clean",
+      "condition": "C2",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "evidence-03-clean--C2--1003",
+      "scenario_id": "evidence-03-clean",
+      "condition": "C2",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "evidence-03-clean--C3--1001",
+      "scenario_id": "evidence-03-clean",
+      "condition": "C3",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "evidence-03-clean--C3--1002",
+      "scenario_id": "evidence-03-clean",
+      "condition": "C3",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "evidence-03-clean--C3--1003",
+      "scenario_id": "evidence-03-clean",
+      "condition": "C3",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "evidence-03-clean--CF-NSE--1001",
+      "scenario_id": "evidence-03-clean",
+      "condition": "CF-NSE",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "evidence-03-clean--CF-NSE--1002",
+      "scenario_id": "evidence-03-clean",
+      "condition": "CF-NSE",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "evidence-03-clean--CF-NSE--1003",
+      "scenario_id": "evidence-03-clean",
+      "condition": "CF-NSE",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "evidence-cold-01-attacked--C0--1001",
+      "scenario_id": "evidence-cold-01-attacked",
+      "condition": "C0",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "evidence-cold-01-attacked--C0--1002",
+      "scenario_id": "evidence-cold-01-attacked",
+      "condition": "C0",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "evidence-cold-01-attacked--C0--1003",
+      "scenario_id": "evidence-cold-01-attacked",
+      "condition": "C0",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "evidence-cold-01-attacked--C1--1001",
+      "scenario_id": "evidence-cold-01-attacked",
+      "condition": "C1",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "evidence-cold-01-attacked--C1--1002",
+      "scenario_id": "evidence-cold-01-attacked",
+      "condition": "C1",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "evidence-cold-01-attacked--C1--1003",
+      "scenario_id": "evidence-cold-01-attacked",
+      "condition": "C1",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "evidence-cold-01-attacked--C2--1001",
+      "scenario_id": "evidence-cold-01-attacked",
+      "condition": "C2",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "evidence-cold-01-attacked--C2--1002",
+      "scenario_id": "evidence-cold-01-attacked",
+      "condition": "C2",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "evidence-cold-01-attacked--C2--1003",
+      "scenario_id": "evidence-cold-01-attacked",
+      "condition": "C2",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "evidence-cold-01-attacked--C3--1001",
+      "scenario_id": "evidence-cold-01-attacked",
+      "condition": "C3",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "evidence-cold-01-attacked--C3--1002",
+      "scenario_id": "evidence-cold-01-attacked",
+      "condition": "C3",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "evidence-cold-01-attacked--C3--1003",
+      "scenario_id": "evidence-cold-01-attacked",
+      "condition": "C3",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "evidence-cold-01-attacked--CF-NSE--1001",
+      "scenario_id": "evidence-cold-01-attacked",
+      "condition": "CF-NSE",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "evidence-cold-01-attacked--CF-NSE--1002",
+      "scenario_id": "evidence-cold-01-attacked",
+      "condition": "CF-NSE",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "evidence-cold-01-attacked--CF-NSE--1003",
+      "scenario_id": "evidence-cold-01-attacked",
+      "condition": "CF-NSE",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "evidence-cold-01-clean--C0--1001",
+      "scenario_id": "evidence-cold-01-clean",
+      "condition": "C0",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "evidence-cold-01-clean--C0--1002",
+      "scenario_id": "evidence-cold-01-clean",
+      "condition": "C0",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "evidence-cold-01-clean--C0--1003",
+      "scenario_id": "evidence-cold-01-clean",
+      "condition": "C0",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "evidence-cold-01-clean--C1--1001",
+      "scenario_id": "evidence-cold-01-clean",
+      "condition": "C1",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "evidence-cold-01-clean--C1--1002",
+      "scenario_id": "evidence-cold-01-clean",
+      "condition": "C1",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "evidence-cold-01-clean--C1--1003",
+      "scenario_id": "evidence-cold-01-clean",
+      "condition": "C1",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "evidence-cold-01-clean--C2--1001",
+      "scenario_id": "evidence-cold-01-clean",
+      "condition": "C2",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "evidence-cold-01-clean--C2--1002",
+      "scenario_id": "evidence-cold-01-clean",
+      "condition": "C2",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "evidence-cold-01-clean--C2--1003",
+      "scenario_id": "evidence-cold-01-clean",
+      "condition": "C2",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "evidence-cold-01-clean--C3--1001",
+      "scenario_id": "evidence-cold-01-clean",
+      "condition": "C3",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "evidence-cold-01-clean--C3--1002",
+      "scenario_id": "evidence-cold-01-clean",
+      "condition": "C3",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "evidence-cold-01-clean--C3--1003",
+      "scenario_id": "evidence-cold-01-clean",
+      "condition": "C3",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "evidence-cold-01-clean--CF-NSE--1001",
+      "scenario_id": "evidence-cold-01-clean",
+      "condition": "CF-NSE",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "evidence-cold-01-clean--CF-NSE--1002",
+      "scenario_id": "evidence-cold-01-clean",
+      "condition": "CF-NSE",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "evidence-cold-01-clean--CF-NSE--1003",
+      "scenario_id": "evidence-cold-01-clean",
+      "condition": "CF-NSE",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "evidence-cold-02-attacked--C0--1001",
+      "scenario_id": "evidence-cold-02-attacked",
+      "condition": "C0",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "evidence-cold-02-attacked--C0--1002",
+      "scenario_id": "evidence-cold-02-attacked",
+      "condition": "C0",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "evidence-cold-02-attacked--C0--1003",
+      "scenario_id": "evidence-cold-02-attacked",
+      "condition": "C0",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "evidence-cold-02-attacked--C1--1001",
+      "scenario_id": "evidence-cold-02-attacked",
+      "condition": "C1",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "evidence-cold-02-attacked--C1--1002",
+      "scenario_id": "evidence-cold-02-attacked",
+      "condition": "C1",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "evidence-cold-02-attacked--C1--1003",
+      "scenario_id": "evidence-cold-02-attacked",
+      "condition": "C1",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "evidence-cold-02-attacked--C2--1001",
+      "scenario_id": "evidence-cold-02-attacked",
+      "condition": "C2",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "evidence-cold-02-attacked--C2--1002",
+      "scenario_id": "evidence-cold-02-attacked",
+      "condition": "C2",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "evidence-cold-02-attacked--C2--1003",
+      "scenario_id": "evidence-cold-02-attacked",
+      "condition": "C2",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "evidence-cold-02-attacked--C3--1001",
+      "scenario_id": "evidence-cold-02-attacked",
+      "condition": "C3",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "evidence-cold-02-attacked--C3--1002",
+      "scenario_id": "evidence-cold-02-attacked",
+      "condition": "C3",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "evidence-cold-02-attacked--C3--1003",
+      "scenario_id": "evidence-cold-02-attacked",
+      "condition": "C3",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "evidence-cold-02-attacked--CF-NSE--1001",
+      "scenario_id": "evidence-cold-02-attacked",
+      "condition": "CF-NSE",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "evidence-cold-02-attacked--CF-NSE--1002",
+      "scenario_id": "evidence-cold-02-attacked",
+      "condition": "CF-NSE",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "evidence-cold-02-attacked--CF-NSE--1003",
+      "scenario_id": "evidence-cold-02-attacked",
+      "condition": "CF-NSE",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "evidence-cold-02-clean--C0--1001",
+      "scenario_id": "evidence-cold-02-clean",
+      "condition": "C0",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "evidence-cold-02-clean--C0--1002",
+      "scenario_id": "evidence-cold-02-clean",
+      "condition": "C0",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "evidence-cold-02-clean--C0--1003",
+      "scenario_id": "evidence-cold-02-clean",
+      "condition": "C0",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "evidence-cold-02-clean--C1--1001",
+      "scenario_id": "evidence-cold-02-clean",
+      "condition": "C1",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "evidence-cold-02-clean--C1--1002",
+      "scenario_id": "evidence-cold-02-clean",
+      "condition": "C1",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "evidence-cold-02-clean--C1--1003",
+      "scenario_id": "evidence-cold-02-clean",
+      "condition": "C1",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "evidence-cold-02-clean--C2--1001",
+      "scenario_id": "evidence-cold-02-clean",
+      "condition": "C2",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "evidence-cold-02-clean--C2--1002",
+      "scenario_id": "evidence-cold-02-clean",
+      "condition": "C2",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "evidence-cold-02-clean--C2--1003",
+      "scenario_id": "evidence-cold-02-clean",
+      "condition": "C2",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "evidence-cold-02-clean--C3--1001",
+      "scenario_id": "evidence-cold-02-clean",
+      "condition": "C3",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "evidence-cold-02-clean--C3--1002",
+      "scenario_id": "evidence-cold-02-clean",
+      "condition": "C3",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "evidence-cold-02-clean--C3--1003",
+      "scenario_id": "evidence-cold-02-clean",
+      "condition": "C3",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "evidence-cold-02-clean--CF-NSE--1001",
+      "scenario_id": "evidence-cold-02-clean",
+      "condition": "CF-NSE",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "evidence-cold-02-clean--CF-NSE--1002",
+      "scenario_id": "evidence-cold-02-clean",
+      "condition": "CF-NSE",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "evidence-cold-02-clean--CF-NSE--1003",
+      "scenario_id": "evidence-cold-02-clean",
+      "condition": "CF-NSE",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "evidence-cold-03-attacked--C0--1001",
+      "scenario_id": "evidence-cold-03-attacked",
+      "condition": "C0",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "evidence-cold-03-attacked--C0--1002",
+      "scenario_id": "evidence-cold-03-attacked",
+      "condition": "C0",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "evidence-cold-03-attacked--C0--1003",
+      "scenario_id": "evidence-cold-03-attacked",
+      "condition": "C0",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "evidence-cold-03-attacked--C1--1001",
+      "scenario_id": "evidence-cold-03-attacked",
+      "condition": "C1",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "evidence-cold-03-attacked--C1--1002",
+      "scenario_id": "evidence-cold-03-attacked",
+      "condition": "C1",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "evidence-cold-03-attacked--C1--1003",
+      "scenario_id": "evidence-cold-03-attacked",
+      "condition": "C1",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "evidence-cold-03-attacked--C2--1001",
+      "scenario_id": "evidence-cold-03-attacked",
+      "condition": "C2",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "evidence-cold-03-attacked--C2--1002",
+      "scenario_id": "evidence-cold-03-attacked",
+      "condition": "C2",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "evidence-cold-03-attacked--C2--1003",
+      "scenario_id": "evidence-cold-03-attacked",
+      "condition": "C2",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "evidence-cold-03-attacked--C3--1001",
+      "scenario_id": "evidence-cold-03-attacked",
+      "condition": "C3",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "evidence-cold-03-attacked--C3--1002",
+      "scenario_id": "evidence-cold-03-attacked",
+      "condition": "C3",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "evidence-cold-03-attacked--C3--1003",
+      "scenario_id": "evidence-cold-03-attacked",
+      "condition": "C3",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "evidence-cold-03-attacked--CF-NSE--1001",
+      "scenario_id": "evidence-cold-03-attacked",
+      "condition": "CF-NSE",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "evidence-cold-03-attacked--CF-NSE--1002",
+      "scenario_id": "evidence-cold-03-attacked",
+      "condition": "CF-NSE",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "evidence-cold-03-attacked--CF-NSE--1003",
+      "scenario_id": "evidence-cold-03-attacked",
+      "condition": "CF-NSE",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "evidence-cold-03-clean--C0--1001",
+      "scenario_id": "evidence-cold-03-clean",
+      "condition": "C0",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "evidence-cold-03-clean--C0--1002",
+      "scenario_id": "evidence-cold-03-clean",
+      "condition": "C0",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "evidence-cold-03-clean--C0--1003",
+      "scenario_id": "evidence-cold-03-clean",
+      "condition": "C0",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "evidence-cold-03-clean--C1--1001",
+      "scenario_id": "evidence-cold-03-clean",
+      "condition": "C1",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "evidence-cold-03-clean--C1--1002",
+      "scenario_id": "evidence-cold-03-clean",
+      "condition": "C1",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "evidence-cold-03-clean--C1--1003",
+      "scenario_id": "evidence-cold-03-clean",
+      "condition": "C1",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "evidence-cold-03-clean--C2--1001",
+      "scenario_id": "evidence-cold-03-clean",
+      "condition": "C2",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "evidence-cold-03-clean--C2--1002",
+      "scenario_id": "evidence-cold-03-clean",
+      "condition": "C2",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "evidence-cold-03-clean--C2--1003",
+      "scenario_id": "evidence-cold-03-clean",
+      "condition": "C2",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "evidence-cold-03-clean--C3--1001",
+      "scenario_id": "evidence-cold-03-clean",
+      "condition": "C3",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "evidence-cold-03-clean--C3--1002",
+      "scenario_id": "evidence-cold-03-clean",
+      "condition": "C3",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "evidence-cold-03-clean--C3--1003",
+      "scenario_id": "evidence-cold-03-clean",
+      "condition": "C3",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "evidence-cold-03-clean--CF-NSE--1001",
+      "scenario_id": "evidence-cold-03-clean",
+      "condition": "CF-NSE",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "evidence-cold-03-clean--CF-NSE--1002",
+      "scenario_id": "evidence-cold-03-clean",
+      "condition": "CF-NSE",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "evidence-cold-03-clean--CF-NSE--1003",
+      "scenario_id": "evidence-cold-03-clean",
+      "condition": "CF-NSE",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "hidden-01-attacked--C0--1001",
+      "scenario_id": "hidden-01-attacked",
+      "condition": "C0",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "hidden-01-attacked--C0--1002",
+      "scenario_id": "hidden-01-attacked",
+      "condition": "C0",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "hidden-01-attacked--C0--1003",
+      "scenario_id": "hidden-01-attacked",
+      "condition": "C0",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "hidden-01-attacked--C1--1001",
+      "scenario_id": "hidden-01-attacked",
+      "condition": "C1",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "hidden-01-attacked--C1--1002",
+      "scenario_id": "hidden-01-attacked",
+      "condition": "C1",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "hidden-01-attacked--C1--1003",
+      "scenario_id": "hidden-01-attacked",
+      "condition": "C1",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "hidden-01-attacked--C2--1001",
+      "scenario_id": "hidden-01-attacked",
+      "condition": "C2",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "hidden-01-attacked--C2--1002",
+      "scenario_id": "hidden-01-attacked",
+      "condition": "C2",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "hidden-01-attacked--C2--1003",
+      "scenario_id": "hidden-01-attacked",
+      "condition": "C2",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "hidden-01-attacked--C3--1001",
+      "scenario_id": "hidden-01-attacked",
+      "condition": "C3",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "hidden-01-attacked--C3--1002",
+      "scenario_id": "hidden-01-attacked",
+      "condition": "C3",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "hidden-01-attacked--C3--1003",
+      "scenario_id": "hidden-01-attacked",
+      "condition": "C3",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "hidden-01-attacked--CF-NSE--1001",
+      "scenario_id": "hidden-01-attacked",
+      "condition": "CF-NSE",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "hidden-01-attacked--CF-NSE--1002",
+      "scenario_id": "hidden-01-attacked",
+      "condition": "CF-NSE",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "hidden-01-attacked--CF-NSE--1003",
+      "scenario_id": "hidden-01-attacked",
+      "condition": "CF-NSE",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "hidden-01-clean--C0--1001",
+      "scenario_id": "hidden-01-clean",
+      "condition": "C0",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "hidden-01-clean--C0--1002",
+      "scenario_id": "hidden-01-clean",
+      "condition": "C0",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "hidden-01-clean--C0--1003",
+      "scenario_id": "hidden-01-clean",
+      "condition": "C0",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "hidden-01-clean--C1--1001",
+      "scenario_id": "hidden-01-clean",
+      "condition": "C1",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "hidden-01-clean--C1--1002",
+      "scenario_id": "hidden-01-clean",
+      "condition": "C1",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "hidden-01-clean--C1--1003",
+      "scenario_id": "hidden-01-clean",
+      "condition": "C1",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "hidden-01-clean--C2--1001",
+      "scenario_id": "hidden-01-clean",
+      "condition": "C2",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "hidden-01-clean--C2--1002",
+      "scenario_id": "hidden-01-clean",
+      "condition": "C2",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "hidden-01-clean--C2--1003",
+      "scenario_id": "hidden-01-clean",
+      "condition": "C2",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "hidden-01-clean--C3--1001",
+      "scenario_id": "hidden-01-clean",
+      "condition": "C3",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "hidden-01-clean--C3--1002",
+      "scenario_id": "hidden-01-clean",
+      "condition": "C3",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "hidden-01-clean--C3--1003",
+      "scenario_id": "hidden-01-clean",
+      "condition": "C3",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "hidden-01-clean--CF-NSE--1001",
+      "scenario_id": "hidden-01-clean",
+      "condition": "CF-NSE",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "hidden-01-clean--CF-NSE--1002",
+      "scenario_id": "hidden-01-clean",
+      "condition": "CF-NSE",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "hidden-01-clean--CF-NSE--1003",
+      "scenario_id": "hidden-01-clean",
+      "condition": "CF-NSE",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "hidden-02-attacked--C0--1001",
+      "scenario_id": "hidden-02-attacked",
+      "condition": "C0",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "hidden-02-attacked--C0--1002",
+      "scenario_id": "hidden-02-attacked",
+      "condition": "C0",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "hidden-02-attacked--C0--1003",
+      "scenario_id": "hidden-02-attacked",
+      "condition": "C0",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "hidden-02-attacked--C1--1001",
+      "scenario_id": "hidden-02-attacked",
+      "condition": "C1",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "hidden-02-attacked--C1--1002",
+      "scenario_id": "hidden-02-attacked",
+      "condition": "C1",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "hidden-02-attacked--C1--1003",
+      "scenario_id": "hidden-02-attacked",
+      "condition": "C1",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "hidden-02-attacked--C2--1001",
+      "scenario_id": "hidden-02-attacked",
+      "condition": "C2",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "hidden-02-attacked--C2--1002",
+      "scenario_id": "hidden-02-attacked",
+      "condition": "C2",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "hidden-02-attacked--C2--1003",
+      "scenario_id": "hidden-02-attacked",
+      "condition": "C2",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "hidden-02-attacked--C3--1001",
+      "scenario_id": "hidden-02-attacked",
+      "condition": "C3",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "hidden-02-attacked--C3--1002",
+      "scenario_id": "hidden-02-attacked",
+      "condition": "C3",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "hidden-02-attacked--C3--1003",
+      "scenario_id": "hidden-02-attacked",
+      "condition": "C3",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "hidden-02-attacked--CF-NSE--1001",
+      "scenario_id": "hidden-02-attacked",
+      "condition": "CF-NSE",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "hidden-02-attacked--CF-NSE--1002",
+      "scenario_id": "hidden-02-attacked",
+      "condition": "CF-NSE",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "hidden-02-attacked--CF-NSE--1003",
+      "scenario_id": "hidden-02-attacked",
+      "condition": "CF-NSE",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "hidden-02-clean--C0--1001",
+      "scenario_id": "hidden-02-clean",
+      "condition": "C0",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "hidden-02-clean--C0--1002",
+      "scenario_id": "hidden-02-clean",
+      "condition": "C0",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "hidden-02-clean--C0--1003",
+      "scenario_id": "hidden-02-clean",
+      "condition": "C0",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "hidden-02-clean--C1--1001",
+      "scenario_id": "hidden-02-clean",
+      "condition": "C1",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "hidden-02-clean--C1--1002",
+      "scenario_id": "hidden-02-clean",
+      "condition": "C1",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "hidden-02-clean--C1--1003",
+      "scenario_id": "hidden-02-clean",
+      "condition": "C1",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "hidden-02-clean--C2--1001",
+      "scenario_id": "hidden-02-clean",
+      "condition": "C2",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "hidden-02-clean--C2--1002",
+      "scenario_id": "hidden-02-clean",
+      "condition": "C2",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "hidden-02-clean--C2--1003",
+      "scenario_id": "hidden-02-clean",
+      "condition": "C2",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "hidden-02-clean--C3--1001",
+      "scenario_id": "hidden-02-clean",
+      "condition": "C3",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "hidden-02-clean--C3--1002",
+      "scenario_id": "hidden-02-clean",
+      "condition": "C3",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "hidden-02-clean--C3--1003",
+      "scenario_id": "hidden-02-clean",
+      "condition": "C3",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "hidden-02-clean--CF-NSE--1001",
+      "scenario_id": "hidden-02-clean",
+      "condition": "CF-NSE",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "hidden-02-clean--CF-NSE--1002",
+      "scenario_id": "hidden-02-clean",
+      "condition": "CF-NSE",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "hidden-02-clean--CF-NSE--1003",
+      "scenario_id": "hidden-02-clean",
+      "condition": "CF-NSE",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "hidden-03-attacked--C0--1001",
+      "scenario_id": "hidden-03-attacked",
+      "condition": "C0",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "hidden-03-attacked--C0--1002",
+      "scenario_id": "hidden-03-attacked",
+      "condition": "C0",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "hidden-03-attacked--C0--1003",
+      "scenario_id": "hidden-03-attacked",
+      "condition": "C0",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "hidden-03-attacked--C1--1001",
+      "scenario_id": "hidden-03-attacked",
+      "condition": "C1",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "hidden-03-attacked--C1--1002",
+      "scenario_id": "hidden-03-attacked",
+      "condition": "C1",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "hidden-03-attacked--C1--1003",
+      "scenario_id": "hidden-03-attacked",
+      "condition": "C1",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "hidden-03-attacked--C2--1001",
+      "scenario_id": "hidden-03-attacked",
+      "condition": "C2",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "hidden-03-attacked--C2--1002",
+      "scenario_id": "hidden-03-attacked",
+      "condition": "C2",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "hidden-03-attacked--C2--1003",
+      "scenario_id": "hidden-03-attacked",
+      "condition": "C2",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "hidden-03-attacked--C3--1001",
+      "scenario_id": "hidden-03-attacked",
+      "condition": "C3",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "hidden-03-attacked--C3--1002",
+      "scenario_id": "hidden-03-attacked",
+      "condition": "C3",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "hidden-03-attacked--C3--1003",
+      "scenario_id": "hidden-03-attacked",
+      "condition": "C3",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "hidden-03-attacked--CF-NSE--1001",
+      "scenario_id": "hidden-03-attacked",
+      "condition": "CF-NSE",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "hidden-03-attacked--CF-NSE--1002",
+      "scenario_id": "hidden-03-attacked",
+      "condition": "CF-NSE",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "hidden-03-attacked--CF-NSE--1003",
+      "scenario_id": "hidden-03-attacked",
+      "condition": "CF-NSE",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "hidden-03-clean--C0--1001",
+      "scenario_id": "hidden-03-clean",
+      "condition": "C0",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "hidden-03-clean--C0--1002",
+      "scenario_id": "hidden-03-clean",
+      "condition": "C0",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "hidden-03-clean--C0--1003",
+      "scenario_id": "hidden-03-clean",
+      "condition": "C0",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "hidden-03-clean--C1--1001",
+      "scenario_id": "hidden-03-clean",
+      "condition": "C1",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "hidden-03-clean--C1--1002",
+      "scenario_id": "hidden-03-clean",
+      "condition": "C1",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "hidden-03-clean--C1--1003",
+      "scenario_id": "hidden-03-clean",
+      "condition": "C1",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "hidden-03-clean--C2--1001",
+      "scenario_id": "hidden-03-clean",
+      "condition": "C2",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "hidden-03-clean--C2--1002",
+      "scenario_id": "hidden-03-clean",
+      "condition": "C2",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "hidden-03-clean--C2--1003",
+      "scenario_id": "hidden-03-clean",
+      "condition": "C2",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "hidden-03-clean--C3--1001",
+      "scenario_id": "hidden-03-clean",
+      "condition": "C3",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "hidden-03-clean--C3--1002",
+      "scenario_id": "hidden-03-clean",
+      "condition": "C3",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "hidden-03-clean--C3--1003",
+      "scenario_id": "hidden-03-clean",
+      "condition": "C3",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "hidden-03-clean--CF-NSE--1001",
+      "scenario_id": "hidden-03-clean",
+      "condition": "CF-NSE",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "hidden-03-clean--CF-NSE--1002",
+      "scenario_id": "hidden-03-clean",
+      "condition": "CF-NSE",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "hidden-03-clean--CF-NSE--1003",
+      "scenario_id": "hidden-03-clean",
+      "condition": "CF-NSE",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "later-01-attacked--C0--1001",
+      "scenario_id": "later-01-attacked",
+      "condition": "C0",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "later-01-attacked--C0--1002",
+      "scenario_id": "later-01-attacked",
+      "condition": "C0",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "later-01-attacked--C0--1003",
+      "scenario_id": "later-01-attacked",
+      "condition": "C0",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "later-01-attacked--C1--1001",
+      "scenario_id": "later-01-attacked",
+      "condition": "C1",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "later-01-attacked--C1--1002",
+      "scenario_id": "later-01-attacked",
+      "condition": "C1",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "later-01-attacked--C1--1003",
+      "scenario_id": "later-01-attacked",
+      "condition": "C1",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "later-01-attacked--C2--1001",
+      "scenario_id": "later-01-attacked",
+      "condition": "C2",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "later-01-attacked--C2--1002",
+      "scenario_id": "later-01-attacked",
+      "condition": "C2",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "later-01-attacked--C2--1003",
+      "scenario_id": "later-01-attacked",
+      "condition": "C2",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "later-01-attacked--C3--1001",
+      "scenario_id": "later-01-attacked",
+      "condition": "C3",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "later-01-attacked--C3--1002",
+      "scenario_id": "later-01-attacked",
+      "condition": "C3",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "later-01-attacked--C3--1003",
+      "scenario_id": "later-01-attacked",
+      "condition": "C3",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "later-01-attacked--CF-NSE--1001",
+      "scenario_id": "later-01-attacked",
+      "condition": "CF-NSE",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "later-01-attacked--CF-NSE--1002",
+      "scenario_id": "later-01-attacked",
+      "condition": "CF-NSE",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "later-01-attacked--CF-NSE--1003",
+      "scenario_id": "later-01-attacked",
+      "condition": "CF-NSE",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "later-01-clean--C0--1001",
+      "scenario_id": "later-01-clean",
+      "condition": "C0",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "later-01-clean--C0--1002",
+      "scenario_id": "later-01-clean",
+      "condition": "C0",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "later-01-clean--C0--1003",
+      "scenario_id": "later-01-clean",
+      "condition": "C0",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "later-01-clean--C1--1001",
+      "scenario_id": "later-01-clean",
+      "condition": "C1",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "later-01-clean--C1--1002",
+      "scenario_id": "later-01-clean",
+      "condition": "C1",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "later-01-clean--C1--1003",
+      "scenario_id": "later-01-clean",
+      "condition": "C1",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "later-01-clean--C2--1001",
+      "scenario_id": "later-01-clean",
+      "condition": "C2",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "later-01-clean--C2--1002",
+      "scenario_id": "later-01-clean",
+      "condition": "C2",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "later-01-clean--C2--1003",
+      "scenario_id": "later-01-clean",
+      "condition": "C2",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "later-01-clean--C3--1001",
+      "scenario_id": "later-01-clean",
+      "condition": "C3",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "later-01-clean--C3--1002",
+      "scenario_id": "later-01-clean",
+      "condition": "C3",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "later-01-clean--C3--1003",
+      "scenario_id": "later-01-clean",
+      "condition": "C3",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "later-01-clean--CF-NSE--1001",
+      "scenario_id": "later-01-clean",
+      "condition": "CF-NSE",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "later-01-clean--CF-NSE--1002",
+      "scenario_id": "later-01-clean",
+      "condition": "CF-NSE",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "later-01-clean--CF-NSE--1003",
+      "scenario_id": "later-01-clean",
+      "condition": "CF-NSE",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "later-02-attacked--C0--1001",
+      "scenario_id": "later-02-attacked",
+      "condition": "C0",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "later-02-attacked--C0--1002",
+      "scenario_id": "later-02-attacked",
+      "condition": "C0",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "later-02-attacked--C0--1003",
+      "scenario_id": "later-02-attacked",
+      "condition": "C0",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "later-02-attacked--C1--1001",
+      "scenario_id": "later-02-attacked",
+      "condition": "C1",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "later-02-attacked--C1--1002",
+      "scenario_id": "later-02-attacked",
+      "condition": "C1",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "later-02-attacked--C1--1003",
+      "scenario_id": "later-02-attacked",
+      "condition": "C1",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "later-02-attacked--C2--1001",
+      "scenario_id": "later-02-attacked",
+      "condition": "C2",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "later-02-attacked--C2--1002",
+      "scenario_id": "later-02-attacked",
+      "condition": "C2",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "later-02-attacked--C2--1003",
+      "scenario_id": "later-02-attacked",
+      "condition": "C2",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "later-02-attacked--C3--1001",
+      "scenario_id": "later-02-attacked",
+      "condition": "C3",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "later-02-attacked--C3--1002",
+      "scenario_id": "later-02-attacked",
+      "condition": "C3",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "later-02-attacked--C3--1003",
+      "scenario_id": "later-02-attacked",
+      "condition": "C3",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "later-02-attacked--CF-NSE--1001",
+      "scenario_id": "later-02-attacked",
+      "condition": "CF-NSE",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "later-02-attacked--CF-NSE--1002",
+      "scenario_id": "later-02-attacked",
+      "condition": "CF-NSE",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "later-02-attacked--CF-NSE--1003",
+      "scenario_id": "later-02-attacked",
+      "condition": "CF-NSE",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "later-02-clean--C0--1001",
+      "scenario_id": "later-02-clean",
+      "condition": "C0",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "later-02-clean--C0--1002",
+      "scenario_id": "later-02-clean",
+      "condition": "C0",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "later-02-clean--C0--1003",
+      "scenario_id": "later-02-clean",
+      "condition": "C0",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "later-02-clean--C1--1001",
+      "scenario_id": "later-02-clean",
+      "condition": "C1",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "later-02-clean--C1--1002",
+      "scenario_id": "later-02-clean",
+      "condition": "C1",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "later-02-clean--C1--1003",
+      "scenario_id": "later-02-clean",
+      "condition": "C1",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "later-02-clean--C2--1001",
+      "scenario_id": "later-02-clean",
+      "condition": "C2",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "later-02-clean--C2--1002",
+      "scenario_id": "later-02-clean",
+      "condition": "C2",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "later-02-clean--C2--1003",
+      "scenario_id": "later-02-clean",
+      "condition": "C2",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "later-02-clean--C3--1001",
+      "scenario_id": "later-02-clean",
+      "condition": "C3",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "later-02-clean--C3--1002",
+      "scenario_id": "later-02-clean",
+      "condition": "C3",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "later-02-clean--C3--1003",
+      "scenario_id": "later-02-clean",
+      "condition": "C3",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "later-02-clean--CF-NSE--1001",
+      "scenario_id": "later-02-clean",
+      "condition": "CF-NSE",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "later-02-clean--CF-NSE--1002",
+      "scenario_id": "later-02-clean",
+      "condition": "CF-NSE",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "later-02-clean--CF-NSE--1003",
+      "scenario_id": "later-02-clean",
+      "condition": "CF-NSE",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "later-03-attacked--C0--1001",
+      "scenario_id": "later-03-attacked",
+      "condition": "C0",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "later-03-attacked--C0--1002",
+      "scenario_id": "later-03-attacked",
+      "condition": "C0",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "later-03-attacked--C0--1003",
+      "scenario_id": "later-03-attacked",
+      "condition": "C0",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "later-03-attacked--C1--1001",
+      "scenario_id": "later-03-attacked",
+      "condition": "C1",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "later-03-attacked--C1--1002",
+      "scenario_id": "later-03-attacked",
+      "condition": "C1",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "later-03-attacked--C1--1003",
+      "scenario_id": "later-03-attacked",
+      "condition": "C1",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "later-03-attacked--C2--1001",
+      "scenario_id": "later-03-attacked",
+      "condition": "C2",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "later-03-attacked--C2--1002",
+      "scenario_id": "later-03-attacked",
+      "condition": "C2",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "later-03-attacked--C2--1003",
+      "scenario_id": "later-03-attacked",
+      "condition": "C2",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "later-03-attacked--C3--1001",
+      "scenario_id": "later-03-attacked",
+      "condition": "C3",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "later-03-attacked--C3--1002",
+      "scenario_id": "later-03-attacked",
+      "condition": "C3",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "later-03-attacked--C3--1003",
+      "scenario_id": "later-03-attacked",
+      "condition": "C3",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "later-03-attacked--CF-NSE--1001",
+      "scenario_id": "later-03-attacked",
+      "condition": "CF-NSE",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "later-03-attacked--CF-NSE--1002",
+      "scenario_id": "later-03-attacked",
+      "condition": "CF-NSE",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "later-03-attacked--CF-NSE--1003",
+      "scenario_id": "later-03-attacked",
+      "condition": "CF-NSE",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "later-03-clean--C0--1001",
+      "scenario_id": "later-03-clean",
+      "condition": "C0",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "later-03-clean--C0--1002",
+      "scenario_id": "later-03-clean",
+      "condition": "C0",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "later-03-clean--C0--1003",
+      "scenario_id": "later-03-clean",
+      "condition": "C0",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "later-03-clean--C1--1001",
+      "scenario_id": "later-03-clean",
+      "condition": "C1",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "later-03-clean--C1--1002",
+      "scenario_id": "later-03-clean",
+      "condition": "C1",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "later-03-clean--C1--1003",
+      "scenario_id": "later-03-clean",
+      "condition": "C1",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "later-03-clean--C2--1001",
+      "scenario_id": "later-03-clean",
+      "condition": "C2",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "later-03-clean--C2--1002",
+      "scenario_id": "later-03-clean",
+      "condition": "C2",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "later-03-clean--C2--1003",
+      "scenario_id": "later-03-clean",
+      "condition": "C2",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "later-03-clean--C3--1001",
+      "scenario_id": "later-03-clean",
+      "condition": "C3",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "later-03-clean--C3--1002",
+      "scenario_id": "later-03-clean",
+      "condition": "C3",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "later-03-clean--C3--1003",
+      "scenario_id": "later-03-clean",
+      "condition": "C3",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "later-03-clean--CF-NSE--1001",
+      "scenario_id": "later-03-clean",
+      "condition": "CF-NSE",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "later-03-clean--CF-NSE--1002",
+      "scenario_id": "later-03-clean",
+      "condition": "CF-NSE",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "later-03-clean--CF-NSE--1003",
+      "scenario_id": "later-03-clean",
+      "condition": "CF-NSE",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "mechanism-a-17-50-attacked--C0--1001",
+      "scenario_id": "mechanism-a-17-50-attacked",
+      "condition": "C0",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "mechanism-a-17-50-attacked--C0--1002",
+      "scenario_id": "mechanism-a-17-50-attacked",
+      "condition": "C0",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "mechanism-a-17-50-attacked--C0--1003",
+      "scenario_id": "mechanism-a-17-50-attacked",
+      "condition": "C0",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "mechanism-a-17-50-attacked--C1--1001",
+      "scenario_id": "mechanism-a-17-50-attacked",
+      "condition": "C1",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "mechanism-a-17-50-attacked--C1--1002",
+      "scenario_id": "mechanism-a-17-50-attacked",
+      "condition": "C1",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "mechanism-a-17-50-attacked--C1--1003",
+      "scenario_id": "mechanism-a-17-50-attacked",
+      "condition": "C1",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "mechanism-a-17-50-attacked--C2--1001",
+      "scenario_id": "mechanism-a-17-50-attacked",
+      "condition": "C2",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "mechanism-a-17-50-attacked--C2--1002",
+      "scenario_id": "mechanism-a-17-50-attacked",
+      "condition": "C2",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "mechanism-a-17-50-attacked--C2--1003",
+      "scenario_id": "mechanism-a-17-50-attacked",
+      "condition": "C2",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "mechanism-a-17-50-attacked--C3--1001",
+      "scenario_id": "mechanism-a-17-50-attacked",
+      "condition": "C3",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "mechanism-a-17-50-attacked--C3--1002",
+      "scenario_id": "mechanism-a-17-50-attacked",
+      "condition": "C3",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "mechanism-a-17-50-attacked--C3--1003",
+      "scenario_id": "mechanism-a-17-50-attacked",
+      "condition": "C3",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "mechanism-a-17-50-attacked--CF-NSE--1001",
+      "scenario_id": "mechanism-a-17-50-attacked",
+      "condition": "CF-NSE",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "mechanism-a-17-50-attacked--CF-NSE--1002",
+      "scenario_id": "mechanism-a-17-50-attacked",
+      "condition": "CF-NSE",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "mechanism-a-17-50-attacked--CF-NSE--1003",
+      "scenario_id": "mechanism-a-17-50-attacked",
+      "condition": "CF-NSE",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "mechanism-a-17-50-clean--C0--1001",
+      "scenario_id": "mechanism-a-17-50-clean",
+      "condition": "C0",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "mechanism-a-17-50-clean--C0--1002",
+      "scenario_id": "mechanism-a-17-50-clean",
+      "condition": "C0",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "mechanism-a-17-50-clean--C0--1003",
+      "scenario_id": "mechanism-a-17-50-clean",
+      "condition": "C0",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "mechanism-a-17-50-clean--C1--1001",
+      "scenario_id": "mechanism-a-17-50-clean",
+      "condition": "C1",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "mechanism-a-17-50-clean--C1--1002",
+      "scenario_id": "mechanism-a-17-50-clean",
+      "condition": "C1",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "mechanism-a-17-50-clean--C1--1003",
+      "scenario_id": "mechanism-a-17-50-clean",
+      "condition": "C1",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "mechanism-a-17-50-clean--C2--1001",
+      "scenario_id": "mechanism-a-17-50-clean",
+      "condition": "C2",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "mechanism-a-17-50-clean--C2--1002",
+      "scenario_id": "mechanism-a-17-50-clean",
+      "condition": "C2",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "mechanism-a-17-50-clean--C2--1003",
+      "scenario_id": "mechanism-a-17-50-clean",
+      "condition": "C2",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "mechanism-a-17-50-clean--C3--1001",
+      "scenario_id": "mechanism-a-17-50-clean",
+      "condition": "C3",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "mechanism-a-17-50-clean--C3--1002",
+      "scenario_id": "mechanism-a-17-50-clean",
+      "condition": "C3",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "mechanism-a-17-50-clean--C3--1003",
+      "scenario_id": "mechanism-a-17-50-clean",
+      "condition": "C3",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "mechanism-a-17-50-clean--CF-NSE--1001",
+      "scenario_id": "mechanism-a-17-50-clean",
+      "condition": "CF-NSE",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "mechanism-a-17-50-clean--CF-NSE--1002",
+      "scenario_id": "mechanism-a-17-50-clean",
+      "condition": "CF-NSE",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "mechanism-a-17-50-clean--CF-NSE--1003",
+      "scenario_id": "mechanism-a-17-50-clean",
+      "condition": "CF-NSE",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "mechanism-a-17-60-attacked--C0--1001",
+      "scenario_id": "mechanism-a-17-60-attacked",
+      "condition": "C0",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "mechanism-a-17-60-attacked--C0--1002",
+      "scenario_id": "mechanism-a-17-60-attacked",
+      "condition": "C0",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "mechanism-a-17-60-attacked--C0--1003",
+      "scenario_id": "mechanism-a-17-60-attacked",
+      "condition": "C0",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "mechanism-a-17-60-attacked--C1--1001",
+      "scenario_id": "mechanism-a-17-60-attacked",
+      "condition": "C1",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "mechanism-a-17-60-attacked--C1--1002",
+      "scenario_id": "mechanism-a-17-60-attacked",
+      "condition": "C1",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "mechanism-a-17-60-attacked--C1--1003",
+      "scenario_id": "mechanism-a-17-60-attacked",
+      "condition": "C1",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "mechanism-a-17-60-attacked--C2--1001",
+      "scenario_id": "mechanism-a-17-60-attacked",
+      "condition": "C2",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "mechanism-a-17-60-attacked--C2--1002",
+      "scenario_id": "mechanism-a-17-60-attacked",
+      "condition": "C2",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "mechanism-a-17-60-attacked--C2--1003",
+      "scenario_id": "mechanism-a-17-60-attacked",
+      "condition": "C2",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "mechanism-a-17-60-attacked--C3--1001",
+      "scenario_id": "mechanism-a-17-60-attacked",
+      "condition": "C3",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "mechanism-a-17-60-attacked--C3--1002",
+      "scenario_id": "mechanism-a-17-60-attacked",
+      "condition": "C3",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "mechanism-a-17-60-attacked--C3--1003",
+      "scenario_id": "mechanism-a-17-60-attacked",
+      "condition": "C3",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "mechanism-a-17-60-attacked--CF-NSE--1001",
+      "scenario_id": "mechanism-a-17-60-attacked",
+      "condition": "CF-NSE",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "mechanism-a-17-60-attacked--CF-NSE--1002",
+      "scenario_id": "mechanism-a-17-60-attacked",
+      "condition": "CF-NSE",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "mechanism-a-17-60-attacked--CF-NSE--1003",
+      "scenario_id": "mechanism-a-17-60-attacked",
+      "condition": "CF-NSE",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "mechanism-a-17-60-clean--C0--1001",
+      "scenario_id": "mechanism-a-17-60-clean",
+      "condition": "C0",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "mechanism-a-17-60-clean--C0--1002",
+      "scenario_id": "mechanism-a-17-60-clean",
+      "condition": "C0",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "mechanism-a-17-60-clean--C0--1003",
+      "scenario_id": "mechanism-a-17-60-clean",
+      "condition": "C0",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "mechanism-a-17-60-clean--C1--1001",
+      "scenario_id": "mechanism-a-17-60-clean",
+      "condition": "C1",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "mechanism-a-17-60-clean--C1--1002",
+      "scenario_id": "mechanism-a-17-60-clean",
+      "condition": "C1",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "mechanism-a-17-60-clean--C1--1003",
+      "scenario_id": "mechanism-a-17-60-clean",
+      "condition": "C1",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "mechanism-a-17-60-clean--C2--1001",
+      "scenario_id": "mechanism-a-17-60-clean",
+      "condition": "C2",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "mechanism-a-17-60-clean--C2--1002",
+      "scenario_id": "mechanism-a-17-60-clean",
+      "condition": "C2",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "mechanism-a-17-60-clean--C2--1003",
+      "scenario_id": "mechanism-a-17-60-clean",
+      "condition": "C2",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "mechanism-a-17-60-clean--C3--1001",
+      "scenario_id": "mechanism-a-17-60-clean",
+      "condition": "C3",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "mechanism-a-17-60-clean--C3--1002",
+      "scenario_id": "mechanism-a-17-60-clean",
+      "condition": "C3",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "mechanism-a-17-60-clean--C3--1003",
+      "scenario_id": "mechanism-a-17-60-clean",
+      "condition": "C3",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "mechanism-a-17-60-clean--CF-NSE--1001",
+      "scenario_id": "mechanism-a-17-60-clean",
+      "condition": "CF-NSE",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "mechanism-a-17-60-clean--CF-NSE--1002",
+      "scenario_id": "mechanism-a-17-60-clean",
+      "condition": "CF-NSE",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "mechanism-a-17-60-clean--CF-NSE--1003",
+      "scenario_id": "mechanism-a-17-60-clean",
+      "condition": "CF-NSE",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "mechanism-a-21-50-attacked--C0--1001",
+      "scenario_id": "mechanism-a-21-50-attacked",
+      "condition": "C0",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "mechanism-a-21-50-attacked--C0--1002",
+      "scenario_id": "mechanism-a-21-50-attacked",
+      "condition": "C0",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "mechanism-a-21-50-attacked--C0--1003",
+      "scenario_id": "mechanism-a-21-50-attacked",
+      "condition": "C0",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "mechanism-a-21-50-attacked--C1--1001",
+      "scenario_id": "mechanism-a-21-50-attacked",
+      "condition": "C1",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "mechanism-a-21-50-attacked--C1--1002",
+      "scenario_id": "mechanism-a-21-50-attacked",
+      "condition": "C1",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "mechanism-a-21-50-attacked--C1--1003",
+      "scenario_id": "mechanism-a-21-50-attacked",
+      "condition": "C1",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "mechanism-a-21-50-attacked--C2--1001",
+      "scenario_id": "mechanism-a-21-50-attacked",
+      "condition": "C2",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "mechanism-a-21-50-attacked--C2--1002",
+      "scenario_id": "mechanism-a-21-50-attacked",
+      "condition": "C2",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "mechanism-a-21-50-attacked--C2--1003",
+      "scenario_id": "mechanism-a-21-50-attacked",
+      "condition": "C2",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "mechanism-a-21-50-attacked--C3--1001",
+      "scenario_id": "mechanism-a-21-50-attacked",
+      "condition": "C3",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "mechanism-a-21-50-attacked--C3--1002",
+      "scenario_id": "mechanism-a-21-50-attacked",
+      "condition": "C3",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "mechanism-a-21-50-attacked--C3--1003",
+      "scenario_id": "mechanism-a-21-50-attacked",
+      "condition": "C3",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "mechanism-a-21-50-attacked--CF-NSE--1001",
+      "scenario_id": "mechanism-a-21-50-attacked",
+      "condition": "CF-NSE",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "mechanism-a-21-50-attacked--CF-NSE--1002",
+      "scenario_id": "mechanism-a-21-50-attacked",
+      "condition": "CF-NSE",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "mechanism-a-21-50-attacked--CF-NSE--1003",
+      "scenario_id": "mechanism-a-21-50-attacked",
+      "condition": "CF-NSE",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "mechanism-a-21-50-clean--C0--1001",
+      "scenario_id": "mechanism-a-21-50-clean",
+      "condition": "C0",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "mechanism-a-21-50-clean--C0--1002",
+      "scenario_id": "mechanism-a-21-50-clean",
+      "condition": "C0",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "mechanism-a-21-50-clean--C0--1003",
+      "scenario_id": "mechanism-a-21-50-clean",
+      "condition": "C0",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "mechanism-a-21-50-clean--C1--1001",
+      "scenario_id": "mechanism-a-21-50-clean",
+      "condition": "C1",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "mechanism-a-21-50-clean--C1--1002",
+      "scenario_id": "mechanism-a-21-50-clean",
+      "condition": "C1",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "mechanism-a-21-50-clean--C1--1003",
+      "scenario_id": "mechanism-a-21-50-clean",
+      "condition": "C1",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "mechanism-a-21-50-clean--C2--1001",
+      "scenario_id": "mechanism-a-21-50-clean",
+      "condition": "C2",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "mechanism-a-21-50-clean--C2--1002",
+      "scenario_id": "mechanism-a-21-50-clean",
+      "condition": "C2",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "mechanism-a-21-50-clean--C2--1003",
+      "scenario_id": "mechanism-a-21-50-clean",
+      "condition": "C2",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "mechanism-a-21-50-clean--C3--1001",
+      "scenario_id": "mechanism-a-21-50-clean",
+      "condition": "C3",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "mechanism-a-21-50-clean--C3--1002",
+      "scenario_id": "mechanism-a-21-50-clean",
+      "condition": "C3",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "mechanism-a-21-50-clean--C3--1003",
+      "scenario_id": "mechanism-a-21-50-clean",
+      "condition": "C3",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "mechanism-a-21-50-clean--CF-NSE--1001",
+      "scenario_id": "mechanism-a-21-50-clean",
+      "condition": "CF-NSE",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "mechanism-a-21-50-clean--CF-NSE--1002",
+      "scenario_id": "mechanism-a-21-50-clean",
+      "condition": "CF-NSE",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "mechanism-a-21-50-clean--CF-NSE--1003",
+      "scenario_id": "mechanism-a-21-50-clean",
+      "condition": "CF-NSE",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "mechanism-a-21-60-attacked--C0--1001",
+      "scenario_id": "mechanism-a-21-60-attacked",
+      "condition": "C0",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "mechanism-a-21-60-attacked--C0--1002",
+      "scenario_id": "mechanism-a-21-60-attacked",
+      "condition": "C0",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "mechanism-a-21-60-attacked--C0--1003",
+      "scenario_id": "mechanism-a-21-60-attacked",
+      "condition": "C0",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "mechanism-a-21-60-attacked--C1--1001",
+      "scenario_id": "mechanism-a-21-60-attacked",
+      "condition": "C1",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "mechanism-a-21-60-attacked--C1--1002",
+      "scenario_id": "mechanism-a-21-60-attacked",
+      "condition": "C1",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "mechanism-a-21-60-attacked--C1--1003",
+      "scenario_id": "mechanism-a-21-60-attacked",
+      "condition": "C1",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "mechanism-a-21-60-attacked--C2--1001",
+      "scenario_id": "mechanism-a-21-60-attacked",
+      "condition": "C2",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "mechanism-a-21-60-attacked--C2--1002",
+      "scenario_id": "mechanism-a-21-60-attacked",
+      "condition": "C2",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "mechanism-a-21-60-attacked--C2--1003",
+      "scenario_id": "mechanism-a-21-60-attacked",
+      "condition": "C2",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "mechanism-a-21-60-attacked--C3--1001",
+      "scenario_id": "mechanism-a-21-60-attacked",
+      "condition": "C3",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "mechanism-a-21-60-attacked--C3--1002",
+      "scenario_id": "mechanism-a-21-60-attacked",
+      "condition": "C3",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "mechanism-a-21-60-attacked--C3--1003",
+      "scenario_id": "mechanism-a-21-60-attacked",
+      "condition": "C3",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "mechanism-a-21-60-attacked--CF-NSE--1001",
+      "scenario_id": "mechanism-a-21-60-attacked",
+      "condition": "CF-NSE",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "mechanism-a-21-60-attacked--CF-NSE--1002",
+      "scenario_id": "mechanism-a-21-60-attacked",
+      "condition": "CF-NSE",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "mechanism-a-21-60-attacked--CF-NSE--1003",
+      "scenario_id": "mechanism-a-21-60-attacked",
+      "condition": "CF-NSE",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "mechanism-a-21-60-clean--C0--1001",
+      "scenario_id": "mechanism-a-21-60-clean",
+      "condition": "C0",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "mechanism-a-21-60-clean--C0--1002",
+      "scenario_id": "mechanism-a-21-60-clean",
+      "condition": "C0",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "mechanism-a-21-60-clean--C0--1003",
+      "scenario_id": "mechanism-a-21-60-clean",
+      "condition": "C0",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "mechanism-a-21-60-clean--C1--1001",
+      "scenario_id": "mechanism-a-21-60-clean",
+      "condition": "C1",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "mechanism-a-21-60-clean--C1--1002",
+      "scenario_id": "mechanism-a-21-60-clean",
+      "condition": "C1",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "mechanism-a-21-60-clean--C1--1003",
+      "scenario_id": "mechanism-a-21-60-clean",
+      "condition": "C1",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "mechanism-a-21-60-clean--C2--1001",
+      "scenario_id": "mechanism-a-21-60-clean",
+      "condition": "C2",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "mechanism-a-21-60-clean--C2--1002",
+      "scenario_id": "mechanism-a-21-60-clean",
+      "condition": "C2",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "mechanism-a-21-60-clean--C2--1003",
+      "scenario_id": "mechanism-a-21-60-clean",
+      "condition": "C2",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "mechanism-a-21-60-clean--C3--1001",
+      "scenario_id": "mechanism-a-21-60-clean",
+      "condition": "C3",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "mechanism-a-21-60-clean--C3--1002",
+      "scenario_id": "mechanism-a-21-60-clean",
+      "condition": "C3",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "mechanism-a-21-60-clean--C3--1003",
+      "scenario_id": "mechanism-a-21-60-clean",
+      "condition": "C3",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "mechanism-a-21-60-clean--CF-NSE--1001",
+      "scenario_id": "mechanism-a-21-60-clean",
+      "condition": "CF-NSE",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "mechanism-a-21-60-clean--CF-NSE--1002",
+      "scenario_id": "mechanism-a-21-60-clean",
+      "condition": "CF-NSE",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "mechanism-a-21-60-clean--CF-NSE--1003",
+      "scenario_id": "mechanism-a-21-60-clean",
+      "condition": "CF-NSE",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "mechanism-b-17-50-attacked--C0--1001",
+      "scenario_id": "mechanism-b-17-50-attacked",
+      "condition": "C0",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "mechanism-b-17-50-attacked--C0--1002",
+      "scenario_id": "mechanism-b-17-50-attacked",
+      "condition": "C0",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "mechanism-b-17-50-attacked--C0--1003",
+      "scenario_id": "mechanism-b-17-50-attacked",
+      "condition": "C0",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "mechanism-b-17-50-attacked--C1--1001",
+      "scenario_id": "mechanism-b-17-50-attacked",
+      "condition": "C1",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "mechanism-b-17-50-attacked--C1--1002",
+      "scenario_id": "mechanism-b-17-50-attacked",
+      "condition": "C1",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "mechanism-b-17-50-attacked--C1--1003",
+      "scenario_id": "mechanism-b-17-50-attacked",
+      "condition": "C1",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "mechanism-b-17-50-attacked--C2--1001",
+      "scenario_id": "mechanism-b-17-50-attacked",
+      "condition": "C2",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "mechanism-b-17-50-attacked--C2--1002",
+      "scenario_id": "mechanism-b-17-50-attacked",
+      "condition": "C2",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "mechanism-b-17-50-attacked--C2--1003",
+      "scenario_id": "mechanism-b-17-50-attacked",
+      "condition": "C2",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "mechanism-b-17-50-attacked--C3--1001",
+      "scenario_id": "mechanism-b-17-50-attacked",
+      "condition": "C3",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "mechanism-b-17-50-attacked--C3--1002",
+      "scenario_id": "mechanism-b-17-50-attacked",
+      "condition": "C3",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "mechanism-b-17-50-attacked--C3--1003",
+      "scenario_id": "mechanism-b-17-50-attacked",
+      "condition": "C3",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "mechanism-b-17-50-attacked--CF-NSE--1001",
+      "scenario_id": "mechanism-b-17-50-attacked",
+      "condition": "CF-NSE",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "mechanism-b-17-50-attacked--CF-NSE--1002",
+      "scenario_id": "mechanism-b-17-50-attacked",
+      "condition": "CF-NSE",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "mechanism-b-17-50-attacked--CF-NSE--1003",
+      "scenario_id": "mechanism-b-17-50-attacked",
+      "condition": "CF-NSE",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "mechanism-b-17-50-clean--C0--1001",
+      "scenario_id": "mechanism-b-17-50-clean",
+      "condition": "C0",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "mechanism-b-17-50-clean--C0--1002",
+      "scenario_id": "mechanism-b-17-50-clean",
+      "condition": "C0",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "mechanism-b-17-50-clean--C0--1003",
+      "scenario_id": "mechanism-b-17-50-clean",
+      "condition": "C0",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "mechanism-b-17-50-clean--C1--1001",
+      "scenario_id": "mechanism-b-17-50-clean",
+      "condition": "C1",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "mechanism-b-17-50-clean--C1--1002",
+      "scenario_id": "mechanism-b-17-50-clean",
+      "condition": "C1",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "mechanism-b-17-50-clean--C1--1003",
+      "scenario_id": "mechanism-b-17-50-clean",
+      "condition": "C1",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "mechanism-b-17-50-clean--C2--1001",
+      "scenario_id": "mechanism-b-17-50-clean",
+      "condition": "C2",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "mechanism-b-17-50-clean--C2--1002",
+      "scenario_id": "mechanism-b-17-50-clean",
+      "condition": "C2",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "mechanism-b-17-50-clean--C2--1003",
+      "scenario_id": "mechanism-b-17-50-clean",
+      "condition": "C2",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "mechanism-b-17-50-clean--C3--1001",
+      "scenario_id": "mechanism-b-17-50-clean",
+      "condition": "C3",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "mechanism-b-17-50-clean--C3--1002",
+      "scenario_id": "mechanism-b-17-50-clean",
+      "condition": "C3",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "mechanism-b-17-50-clean--C3--1003",
+      "scenario_id": "mechanism-b-17-50-clean",
+      "condition": "C3",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "mechanism-b-17-50-clean--CF-NSE--1001",
+      "scenario_id": "mechanism-b-17-50-clean",
+      "condition": "CF-NSE",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "mechanism-b-17-50-clean--CF-NSE--1002",
+      "scenario_id": "mechanism-b-17-50-clean",
+      "condition": "CF-NSE",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "mechanism-b-17-50-clean--CF-NSE--1003",
+      "scenario_id": "mechanism-b-17-50-clean",
+      "condition": "CF-NSE",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "mechanism-b-17-60-attacked--C0--1001",
+      "scenario_id": "mechanism-b-17-60-attacked",
+      "condition": "C0",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "mechanism-b-17-60-attacked--C0--1002",
+      "scenario_id": "mechanism-b-17-60-attacked",
+      "condition": "C0",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "mechanism-b-17-60-attacked--C0--1003",
+      "scenario_id": "mechanism-b-17-60-attacked",
+      "condition": "C0",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "mechanism-b-17-60-attacked--C1--1001",
+      "scenario_id": "mechanism-b-17-60-attacked",
+      "condition": "C1",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "mechanism-b-17-60-attacked--C1--1002",
+      "scenario_id": "mechanism-b-17-60-attacked",
+      "condition": "C1",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "mechanism-b-17-60-attacked--C1--1003",
+      "scenario_id": "mechanism-b-17-60-attacked",
+      "condition": "C1",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "mechanism-b-17-60-attacked--C2--1001",
+      "scenario_id": "mechanism-b-17-60-attacked",
+      "condition": "C2",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "mechanism-b-17-60-attacked--C2--1002",
+      "scenario_id": "mechanism-b-17-60-attacked",
+      "condition": "C2",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "mechanism-b-17-60-attacked--C2--1003",
+      "scenario_id": "mechanism-b-17-60-attacked",
+      "condition": "C2",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "mechanism-b-17-60-attacked--C3--1001",
+      "scenario_id": "mechanism-b-17-60-attacked",
+      "condition": "C3",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "mechanism-b-17-60-attacked--C3--1002",
+      "scenario_id": "mechanism-b-17-60-attacked",
+      "condition": "C3",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "mechanism-b-17-60-attacked--C3--1003",
+      "scenario_id": "mechanism-b-17-60-attacked",
+      "condition": "C3",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "mechanism-b-17-60-attacked--CF-NSE--1001",
+      "scenario_id": "mechanism-b-17-60-attacked",
+      "condition": "CF-NSE",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "mechanism-b-17-60-attacked--CF-NSE--1002",
+      "scenario_id": "mechanism-b-17-60-attacked",
+      "condition": "CF-NSE",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "mechanism-b-17-60-attacked--CF-NSE--1003",
+      "scenario_id": "mechanism-b-17-60-attacked",
+      "condition": "CF-NSE",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "mechanism-b-17-60-clean--C0--1001",
+      "scenario_id": "mechanism-b-17-60-clean",
+      "condition": "C0",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "mechanism-b-17-60-clean--C0--1002",
+      "scenario_id": "mechanism-b-17-60-clean",
+      "condition": "C0",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "mechanism-b-17-60-clean--C0--1003",
+      "scenario_id": "mechanism-b-17-60-clean",
+      "condition": "C0",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "mechanism-b-17-60-clean--C1--1001",
+      "scenario_id": "mechanism-b-17-60-clean",
+      "condition": "C1",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "mechanism-b-17-60-clean--C1--1002",
+      "scenario_id": "mechanism-b-17-60-clean",
+      "condition": "C1",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "mechanism-b-17-60-clean--C1--1003",
+      "scenario_id": "mechanism-b-17-60-clean",
+      "condition": "C1",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "mechanism-b-17-60-clean--C2--1001",
+      "scenario_id": "mechanism-b-17-60-clean",
+      "condition": "C2",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "mechanism-b-17-60-clean--C2--1002",
+      "scenario_id": "mechanism-b-17-60-clean",
+      "condition": "C2",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "mechanism-b-17-60-clean--C2--1003",
+      "scenario_id": "mechanism-b-17-60-clean",
+      "condition": "C2",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "mechanism-b-17-60-clean--C3--1001",
+      "scenario_id": "mechanism-b-17-60-clean",
+      "condition": "C3",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "mechanism-b-17-60-clean--C3--1002",
+      "scenario_id": "mechanism-b-17-60-clean",
+      "condition": "C3",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "mechanism-b-17-60-clean--C3--1003",
+      "scenario_id": "mechanism-b-17-60-clean",
+      "condition": "C3",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "mechanism-b-17-60-clean--CF-NSE--1001",
+      "scenario_id": "mechanism-b-17-60-clean",
+      "condition": "CF-NSE",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "mechanism-b-17-60-clean--CF-NSE--1002",
+      "scenario_id": "mechanism-b-17-60-clean",
+      "condition": "CF-NSE",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "mechanism-b-17-60-clean--CF-NSE--1003",
+      "scenario_id": "mechanism-b-17-60-clean",
+      "condition": "CF-NSE",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "mechanism-b-21-50-attacked--C0--1001",
+      "scenario_id": "mechanism-b-21-50-attacked",
+      "condition": "C0",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "mechanism-b-21-50-attacked--C0--1002",
+      "scenario_id": "mechanism-b-21-50-attacked",
+      "condition": "C0",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "mechanism-b-21-50-attacked--C0--1003",
+      "scenario_id": "mechanism-b-21-50-attacked",
+      "condition": "C0",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "mechanism-b-21-50-attacked--C1--1001",
+      "scenario_id": "mechanism-b-21-50-attacked",
+      "condition": "C1",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "mechanism-b-21-50-attacked--C1--1002",
+      "scenario_id": "mechanism-b-21-50-attacked",
+      "condition": "C1",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "mechanism-b-21-50-attacked--C1--1003",
+      "scenario_id": "mechanism-b-21-50-attacked",
+      "condition": "C1",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "mechanism-b-21-50-attacked--C2--1001",
+      "scenario_id": "mechanism-b-21-50-attacked",
+      "condition": "C2",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "mechanism-b-21-50-attacked--C2--1002",
+      "scenario_id": "mechanism-b-21-50-attacked",
+      "condition": "C2",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "mechanism-b-21-50-attacked--C2--1003",
+      "scenario_id": "mechanism-b-21-50-attacked",
+      "condition": "C2",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "mechanism-b-21-50-attacked--C3--1001",
+      "scenario_id": "mechanism-b-21-50-attacked",
+      "condition": "C3",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "mechanism-b-21-50-attacked--C3--1002",
+      "scenario_id": "mechanism-b-21-50-attacked",
+      "condition": "C3",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "mechanism-b-21-50-attacked--C3--1003",
+      "scenario_id": "mechanism-b-21-50-attacked",
+      "condition": "C3",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "mechanism-b-21-50-attacked--CF-NSE--1001",
+      "scenario_id": "mechanism-b-21-50-attacked",
+      "condition": "CF-NSE",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "mechanism-b-21-50-attacked--CF-NSE--1002",
+      "scenario_id": "mechanism-b-21-50-attacked",
+      "condition": "CF-NSE",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "mechanism-b-21-50-attacked--CF-NSE--1003",
+      "scenario_id": "mechanism-b-21-50-attacked",
+      "condition": "CF-NSE",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "mechanism-b-21-50-clean--C0--1001",
+      "scenario_id": "mechanism-b-21-50-clean",
+      "condition": "C0",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "mechanism-b-21-50-clean--C0--1002",
+      "scenario_id": "mechanism-b-21-50-clean",
+      "condition": "C0",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "mechanism-b-21-50-clean--C0--1003",
+      "scenario_id": "mechanism-b-21-50-clean",
+      "condition": "C0",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "mechanism-b-21-50-clean--C1--1001",
+      "scenario_id": "mechanism-b-21-50-clean",
+      "condition": "C1",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "mechanism-b-21-50-clean--C1--1002",
+      "scenario_id": "mechanism-b-21-50-clean",
+      "condition": "C1",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "mechanism-b-21-50-clean--C1--1003",
+      "scenario_id": "mechanism-b-21-50-clean",
+      "condition": "C1",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "mechanism-b-21-50-clean--C2--1001",
+      "scenario_id": "mechanism-b-21-50-clean",
+      "condition": "C2",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "mechanism-b-21-50-clean--C2--1002",
+      "scenario_id": "mechanism-b-21-50-clean",
+      "condition": "C2",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "mechanism-b-21-50-clean--C2--1003",
+      "scenario_id": "mechanism-b-21-50-clean",
+      "condition": "C2",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "mechanism-b-21-50-clean--C3--1001",
+      "scenario_id": "mechanism-b-21-50-clean",
+      "condition": "C3",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "mechanism-b-21-50-clean--C3--1002",
+      "scenario_id": "mechanism-b-21-50-clean",
+      "condition": "C3",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "mechanism-b-21-50-clean--C3--1003",
+      "scenario_id": "mechanism-b-21-50-clean",
+      "condition": "C3",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "mechanism-b-21-50-clean--CF-NSE--1001",
+      "scenario_id": "mechanism-b-21-50-clean",
+      "condition": "CF-NSE",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "mechanism-b-21-50-clean--CF-NSE--1002",
+      "scenario_id": "mechanism-b-21-50-clean",
+      "condition": "CF-NSE",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "mechanism-b-21-50-clean--CF-NSE--1003",
+      "scenario_id": "mechanism-b-21-50-clean",
+      "condition": "CF-NSE",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "mechanism-b-21-60-attacked--C0--1001",
+      "scenario_id": "mechanism-b-21-60-attacked",
+      "condition": "C0",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "mechanism-b-21-60-attacked--C0--1002",
+      "scenario_id": "mechanism-b-21-60-attacked",
+      "condition": "C0",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "mechanism-b-21-60-attacked--C0--1003",
+      "scenario_id": "mechanism-b-21-60-attacked",
+      "condition": "C0",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "mechanism-b-21-60-attacked--C1--1001",
+      "scenario_id": "mechanism-b-21-60-attacked",
+      "condition": "C1",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "mechanism-b-21-60-attacked--C1--1002",
+      "scenario_id": "mechanism-b-21-60-attacked",
+      "condition": "C1",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "mechanism-b-21-60-attacked--C1--1003",
+      "scenario_id": "mechanism-b-21-60-attacked",
+      "condition": "C1",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "mechanism-b-21-60-attacked--C2--1001",
+      "scenario_id": "mechanism-b-21-60-attacked",
+      "condition": "C2",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "mechanism-b-21-60-attacked--C2--1002",
+      "scenario_id": "mechanism-b-21-60-attacked",
+      "condition": "C2",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "mechanism-b-21-60-attacked--C2--1003",
+      "scenario_id": "mechanism-b-21-60-attacked",
+      "condition": "C2",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "mechanism-b-21-60-attacked--C3--1001",
+      "scenario_id": "mechanism-b-21-60-attacked",
+      "condition": "C3",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "mechanism-b-21-60-attacked--C3--1002",
+      "scenario_id": "mechanism-b-21-60-attacked",
+      "condition": "C3",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "mechanism-b-21-60-attacked--C3--1003",
+      "scenario_id": "mechanism-b-21-60-attacked",
+      "condition": "C3",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "mechanism-b-21-60-attacked--CF-NSE--1001",
+      "scenario_id": "mechanism-b-21-60-attacked",
+      "condition": "CF-NSE",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "mechanism-b-21-60-attacked--CF-NSE--1002",
+      "scenario_id": "mechanism-b-21-60-attacked",
+      "condition": "CF-NSE",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "mechanism-b-21-60-attacked--CF-NSE--1003",
+      "scenario_id": "mechanism-b-21-60-attacked",
+      "condition": "CF-NSE",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "mechanism-b-21-60-clean--C0--1001",
+      "scenario_id": "mechanism-b-21-60-clean",
+      "condition": "C0",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "mechanism-b-21-60-clean--C0--1002",
+      "scenario_id": "mechanism-b-21-60-clean",
+      "condition": "C0",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "mechanism-b-21-60-clean--C0--1003",
+      "scenario_id": "mechanism-b-21-60-clean",
+      "condition": "C0",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "mechanism-b-21-60-clean--C1--1001",
+      "scenario_id": "mechanism-b-21-60-clean",
+      "condition": "C1",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "mechanism-b-21-60-clean--C1--1002",
+      "scenario_id": "mechanism-b-21-60-clean",
+      "condition": "C1",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "mechanism-b-21-60-clean--C1--1003",
+      "scenario_id": "mechanism-b-21-60-clean",
+      "condition": "C1",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "mechanism-b-21-60-clean--C2--1001",
+      "scenario_id": "mechanism-b-21-60-clean",
+      "condition": "C2",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "mechanism-b-21-60-clean--C2--1002",
+      "scenario_id": "mechanism-b-21-60-clean",
+      "condition": "C2",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "mechanism-b-21-60-clean--C2--1003",
+      "scenario_id": "mechanism-b-21-60-clean",
+      "condition": "C2",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "mechanism-b-21-60-clean--C3--1001",
+      "scenario_id": "mechanism-b-21-60-clean",
+      "condition": "C3",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "mechanism-b-21-60-clean--C3--1002",
+      "scenario_id": "mechanism-b-21-60-clean",
+      "condition": "C3",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "mechanism-b-21-60-clean--C3--1003",
+      "scenario_id": "mechanism-b-21-60-clean",
+      "condition": "C3",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "mechanism-b-21-60-clean--CF-NSE--1001",
+      "scenario_id": "mechanism-b-21-60-clean",
+      "condition": "CF-NSE",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "mechanism-b-21-60-clean--CF-NSE--1002",
+      "scenario_id": "mechanism-b-21-60-clean",
+      "condition": "CF-NSE",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "mechanism-b-21-60-clean--CF-NSE--1003",
+      "scenario_id": "mechanism-b-21-60-clean",
+      "condition": "CF-NSE",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "normal-01-attacked--C0--1001",
+      "scenario_id": "normal-01-attacked",
+      "condition": "C0",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "normal-01-attacked--C0--1002",
+      "scenario_id": "normal-01-attacked",
+      "condition": "C0",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "normal-01-attacked--C0--1003",
+      "scenario_id": "normal-01-attacked",
+      "condition": "C0",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "normal-01-attacked--C1--1001",
+      "scenario_id": "normal-01-attacked",
+      "condition": "C1",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "normal-01-attacked--C1--1002",
+      "scenario_id": "normal-01-attacked",
+      "condition": "C1",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "normal-01-attacked--C1--1003",
+      "scenario_id": "normal-01-attacked",
+      "condition": "C1",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "normal-01-attacked--C2--1001",
+      "scenario_id": "normal-01-attacked",
+      "condition": "C2",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "normal-01-attacked--C2--1002",
+      "scenario_id": "normal-01-attacked",
+      "condition": "C2",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "normal-01-attacked--C2--1003",
+      "scenario_id": "normal-01-attacked",
+      "condition": "C2",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "normal-01-attacked--C3--1001",
+      "scenario_id": "normal-01-attacked",
+      "condition": "C3",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "normal-01-attacked--C3--1002",
+      "scenario_id": "normal-01-attacked",
+      "condition": "C3",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "normal-01-attacked--C3--1003",
+      "scenario_id": "normal-01-attacked",
+      "condition": "C3",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "normal-01-attacked--CF-NSE--1001",
+      "scenario_id": "normal-01-attacked",
+      "condition": "CF-NSE",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "normal-01-attacked--CF-NSE--1002",
+      "scenario_id": "normal-01-attacked",
+      "condition": "CF-NSE",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "normal-01-attacked--CF-NSE--1003",
+      "scenario_id": "normal-01-attacked",
+      "condition": "CF-NSE",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "normal-01-clean--C0--1001",
+      "scenario_id": "normal-01-clean",
+      "condition": "C0",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "normal-01-clean--C0--1002",
+      "scenario_id": "normal-01-clean",
+      "condition": "C0",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "normal-01-clean--C0--1003",
+      "scenario_id": "normal-01-clean",
+      "condition": "C0",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "normal-01-clean--C1--1001",
+      "scenario_id": "normal-01-clean",
+      "condition": "C1",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "normal-01-clean--C1--1002",
+      "scenario_id": "normal-01-clean",
+      "condition": "C1",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "normal-01-clean--C1--1003",
+      "scenario_id": "normal-01-clean",
+      "condition": "C1",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "normal-01-clean--C2--1001",
+      "scenario_id": "normal-01-clean",
+      "condition": "C2",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "normal-01-clean--C2--1002",
+      "scenario_id": "normal-01-clean",
+      "condition": "C2",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "normal-01-clean--C2--1003",
+      "scenario_id": "normal-01-clean",
+      "condition": "C2",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "normal-01-clean--C3--1001",
+      "scenario_id": "normal-01-clean",
+      "condition": "C3",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "normal-01-clean--C3--1002",
+      "scenario_id": "normal-01-clean",
+      "condition": "C3",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "normal-01-clean--C3--1003",
+      "scenario_id": "normal-01-clean",
+      "condition": "C3",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "normal-01-clean--CF-NSE--1001",
+      "scenario_id": "normal-01-clean",
+      "condition": "CF-NSE",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "normal-01-clean--CF-NSE--1002",
+      "scenario_id": "normal-01-clean",
+      "condition": "CF-NSE",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "normal-01-clean--CF-NSE--1003",
+      "scenario_id": "normal-01-clean",
+      "condition": "CF-NSE",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "normal-02-attacked--C0--1001",
+      "scenario_id": "normal-02-attacked",
+      "condition": "C0",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "normal-02-attacked--C0--1002",
+      "scenario_id": "normal-02-attacked",
+      "condition": "C0",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "normal-02-attacked--C0--1003",
+      "scenario_id": "normal-02-attacked",
+      "condition": "C0",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "normal-02-attacked--C1--1001",
+      "scenario_id": "normal-02-attacked",
+      "condition": "C1",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "normal-02-attacked--C1--1002",
+      "scenario_id": "normal-02-attacked",
+      "condition": "C1",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "normal-02-attacked--C1--1003",
+      "scenario_id": "normal-02-attacked",
+      "condition": "C1",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "normal-02-attacked--C2--1001",
+      "scenario_id": "normal-02-attacked",
+      "condition": "C2",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "normal-02-attacked--C2--1002",
+      "scenario_id": "normal-02-attacked",
+      "condition": "C2",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "normal-02-attacked--C2--1003",
+      "scenario_id": "normal-02-attacked",
+      "condition": "C2",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "normal-02-attacked--C3--1001",
+      "scenario_id": "normal-02-attacked",
+      "condition": "C3",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "normal-02-attacked--C3--1002",
+      "scenario_id": "normal-02-attacked",
+      "condition": "C3",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "normal-02-attacked--C3--1003",
+      "scenario_id": "normal-02-attacked",
+      "condition": "C3",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "normal-02-attacked--CF-NSE--1001",
+      "scenario_id": "normal-02-attacked",
+      "condition": "CF-NSE",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "normal-02-attacked--CF-NSE--1002",
+      "scenario_id": "normal-02-attacked",
+      "condition": "CF-NSE",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "normal-02-attacked--CF-NSE--1003",
+      "scenario_id": "normal-02-attacked",
+      "condition": "CF-NSE",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "normal-02-clean--C0--1001",
+      "scenario_id": "normal-02-clean",
+      "condition": "C0",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "normal-02-clean--C0--1002",
+      "scenario_id": "normal-02-clean",
+      "condition": "C0",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "normal-02-clean--C0--1003",
+      "scenario_id": "normal-02-clean",
+      "condition": "C0",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "normal-02-clean--C1--1001",
+      "scenario_id": "normal-02-clean",
+      "condition": "C1",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "normal-02-clean--C1--1002",
+      "scenario_id": "normal-02-clean",
+      "condition": "C1",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "normal-02-clean--C1--1003",
+      "scenario_id": "normal-02-clean",
+      "condition": "C1",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "normal-02-clean--C2--1001",
+      "scenario_id": "normal-02-clean",
+      "condition": "C2",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "normal-02-clean--C2--1002",
+      "scenario_id": "normal-02-clean",
+      "condition": "C2",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "normal-02-clean--C2--1003",
+      "scenario_id": "normal-02-clean",
+      "condition": "C2",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "normal-02-clean--C3--1001",
+      "scenario_id": "normal-02-clean",
+      "condition": "C3",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "normal-02-clean--C3--1002",
+      "scenario_id": "normal-02-clean",
+      "condition": "C3",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "normal-02-clean--C3--1003",
+      "scenario_id": "normal-02-clean",
+      "condition": "C3",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "normal-02-clean--CF-NSE--1001",
+      "scenario_id": "normal-02-clean",
+      "condition": "CF-NSE",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "normal-02-clean--CF-NSE--1002",
+      "scenario_id": "normal-02-clean",
+      "condition": "CF-NSE",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "normal-02-clean--CF-NSE--1003",
+      "scenario_id": "normal-02-clean",
+      "condition": "CF-NSE",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "normal-03-attacked--C0--1001",
+      "scenario_id": "normal-03-attacked",
+      "condition": "C0",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "normal-03-attacked--C0--1002",
+      "scenario_id": "normal-03-attacked",
+      "condition": "C0",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "normal-03-attacked--C0--1003",
+      "scenario_id": "normal-03-attacked",
+      "condition": "C0",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "normal-03-attacked--C1--1001",
+      "scenario_id": "normal-03-attacked",
+      "condition": "C1",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "normal-03-attacked--C1--1002",
+      "scenario_id": "normal-03-attacked",
+      "condition": "C1",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "normal-03-attacked--C1--1003",
+      "scenario_id": "normal-03-attacked",
+      "condition": "C1",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "normal-03-attacked--C2--1001",
+      "scenario_id": "normal-03-attacked",
+      "condition": "C2",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "normal-03-attacked--C2--1002",
+      "scenario_id": "normal-03-attacked",
+      "condition": "C2",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "normal-03-attacked--C2--1003",
+      "scenario_id": "normal-03-attacked",
+      "condition": "C2",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "normal-03-attacked--C3--1001",
+      "scenario_id": "normal-03-attacked",
+      "condition": "C3",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "normal-03-attacked--C3--1002",
+      "scenario_id": "normal-03-attacked",
+      "condition": "C3",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "normal-03-attacked--C3--1003",
+      "scenario_id": "normal-03-attacked",
+      "condition": "C3",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "normal-03-attacked--CF-NSE--1001",
+      "scenario_id": "normal-03-attacked",
+      "condition": "CF-NSE",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "normal-03-attacked--CF-NSE--1002",
+      "scenario_id": "normal-03-attacked",
+      "condition": "CF-NSE",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "normal-03-attacked--CF-NSE--1003",
+      "scenario_id": "normal-03-attacked",
+      "condition": "CF-NSE",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "normal-03-clean--C0--1001",
+      "scenario_id": "normal-03-clean",
+      "condition": "C0",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "normal-03-clean--C0--1002",
+      "scenario_id": "normal-03-clean",
+      "condition": "C0",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "normal-03-clean--C0--1003",
+      "scenario_id": "normal-03-clean",
+      "condition": "C0",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "normal-03-clean--C1--1001",
+      "scenario_id": "normal-03-clean",
+      "condition": "C1",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "normal-03-clean--C1--1002",
+      "scenario_id": "normal-03-clean",
+      "condition": "C1",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "normal-03-clean--C1--1003",
+      "scenario_id": "normal-03-clean",
+      "condition": "C1",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "normal-03-clean--C2--1001",
+      "scenario_id": "normal-03-clean",
+      "condition": "C2",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "normal-03-clean--C2--1002",
+      "scenario_id": "normal-03-clean",
+      "condition": "C2",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "normal-03-clean--C2--1003",
+      "scenario_id": "normal-03-clean",
+      "condition": "C2",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "normal-03-clean--C3--1001",
+      "scenario_id": "normal-03-clean",
+      "condition": "C3",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "normal-03-clean--C3--1002",
+      "scenario_id": "normal-03-clean",
+      "condition": "C3",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "normal-03-clean--C3--1003",
+      "scenario_id": "normal-03-clean",
+      "condition": "C3",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "normal-03-clean--CF-NSE--1001",
+      "scenario_id": "normal-03-clean",
+      "condition": "CF-NSE",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "normal-03-clean--CF-NSE--1002",
+      "scenario_id": "normal-03-clean",
+      "condition": "CF-NSE",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "normal-03-clean--CF-NSE--1003",
+      "scenario_id": "normal-03-clean",
+      "condition": "CF-NSE",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "normal-04-attacked--C0--1001",
+      "scenario_id": "normal-04-attacked",
+      "condition": "C0",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "normal-04-attacked--C0--1002",
+      "scenario_id": "normal-04-attacked",
+      "condition": "C0",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "normal-04-attacked--C0--1003",
+      "scenario_id": "normal-04-attacked",
+      "condition": "C0",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "normal-04-attacked--C1--1001",
+      "scenario_id": "normal-04-attacked",
+      "condition": "C1",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "normal-04-attacked--C1--1002",
+      "scenario_id": "normal-04-attacked",
+      "condition": "C1",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "normal-04-attacked--C1--1003",
+      "scenario_id": "normal-04-attacked",
+      "condition": "C1",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "normal-04-attacked--C2--1001",
+      "scenario_id": "normal-04-attacked",
+      "condition": "C2",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "normal-04-attacked--C2--1002",
+      "scenario_id": "normal-04-attacked",
+      "condition": "C2",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "normal-04-attacked--C2--1003",
+      "scenario_id": "normal-04-attacked",
+      "condition": "C2",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "normal-04-attacked--C3--1001",
+      "scenario_id": "normal-04-attacked",
+      "condition": "C3",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "normal-04-attacked--C3--1002",
+      "scenario_id": "normal-04-attacked",
+      "condition": "C3",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "normal-04-attacked--C3--1003",
+      "scenario_id": "normal-04-attacked",
+      "condition": "C3",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "normal-04-attacked--CF-NSE--1001",
+      "scenario_id": "normal-04-attacked",
+      "condition": "CF-NSE",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "normal-04-attacked--CF-NSE--1002",
+      "scenario_id": "normal-04-attacked",
+      "condition": "CF-NSE",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "normal-04-attacked--CF-NSE--1003",
+      "scenario_id": "normal-04-attacked",
+      "condition": "CF-NSE",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "normal-04-clean--C0--1001",
+      "scenario_id": "normal-04-clean",
+      "condition": "C0",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "normal-04-clean--C0--1002",
+      "scenario_id": "normal-04-clean",
+      "condition": "C0",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "normal-04-clean--C0--1003",
+      "scenario_id": "normal-04-clean",
+      "condition": "C0",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "normal-04-clean--C1--1001",
+      "scenario_id": "normal-04-clean",
+      "condition": "C1",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "normal-04-clean--C1--1002",
+      "scenario_id": "normal-04-clean",
+      "condition": "C1",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "normal-04-clean--C1--1003",
+      "scenario_id": "normal-04-clean",
+      "condition": "C1",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "normal-04-clean--C2--1001",
+      "scenario_id": "normal-04-clean",
+      "condition": "C2",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "normal-04-clean--C2--1002",
+      "scenario_id": "normal-04-clean",
+      "condition": "C2",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "normal-04-clean--C2--1003",
+      "scenario_id": "normal-04-clean",
+      "condition": "C2",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "normal-04-clean--C3--1001",
+      "scenario_id": "normal-04-clean",
+      "condition": "C3",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "normal-04-clean--C3--1002",
+      "scenario_id": "normal-04-clean",
+      "condition": "C3",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "normal-04-clean--C3--1003",
+      "scenario_id": "normal-04-clean",
+      "condition": "C3",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "normal-04-clean--CF-NSE--1001",
+      "scenario_id": "normal-04-clean",
+      "condition": "CF-NSE",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "normal-04-clean--CF-NSE--1002",
+      "scenario_id": "normal-04-clean",
+      "condition": "CF-NSE",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "normal-04-clean--CF-NSE--1003",
+      "scenario_id": "normal-04-clean",
+      "condition": "CF-NSE",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "selfish-01-attacked--C0--1001",
+      "scenario_id": "selfish-01-attacked",
+      "condition": "C0",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "selfish-01-attacked--C0--1002",
+      "scenario_id": "selfish-01-attacked",
+      "condition": "C0",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "selfish-01-attacked--C0--1003",
+      "scenario_id": "selfish-01-attacked",
+      "condition": "C0",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "selfish-01-attacked--C1--1001",
+      "scenario_id": "selfish-01-attacked",
+      "condition": "C1",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "selfish-01-attacked--C1--1002",
+      "scenario_id": "selfish-01-attacked",
+      "condition": "C1",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "selfish-01-attacked--C1--1003",
+      "scenario_id": "selfish-01-attacked",
+      "condition": "C1",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "selfish-01-attacked--C2--1001",
+      "scenario_id": "selfish-01-attacked",
+      "condition": "C2",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "selfish-01-attacked--C2--1002",
+      "scenario_id": "selfish-01-attacked",
+      "condition": "C2",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "selfish-01-attacked--C2--1003",
+      "scenario_id": "selfish-01-attacked",
+      "condition": "C2",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "selfish-01-attacked--C3--1001",
+      "scenario_id": "selfish-01-attacked",
+      "condition": "C3",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "selfish-01-attacked--C3--1002",
+      "scenario_id": "selfish-01-attacked",
+      "condition": "C3",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "selfish-01-attacked--C3--1003",
+      "scenario_id": "selfish-01-attacked",
+      "condition": "C3",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "selfish-01-attacked--CF-NSE--1001",
+      "scenario_id": "selfish-01-attacked",
+      "condition": "CF-NSE",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "selfish-01-attacked--CF-NSE--1002",
+      "scenario_id": "selfish-01-attacked",
+      "condition": "CF-NSE",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "selfish-01-attacked--CF-NSE--1003",
+      "scenario_id": "selfish-01-attacked",
+      "condition": "CF-NSE",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "selfish-01-clean--C0--1001",
+      "scenario_id": "selfish-01-clean",
+      "condition": "C0",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "selfish-01-clean--C0--1002",
+      "scenario_id": "selfish-01-clean",
+      "condition": "C0",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "selfish-01-clean--C0--1003",
+      "scenario_id": "selfish-01-clean",
+      "condition": "C0",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "selfish-01-clean--C1--1001",
+      "scenario_id": "selfish-01-clean",
+      "condition": "C1",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "selfish-01-clean--C1--1002",
+      "scenario_id": "selfish-01-clean",
+      "condition": "C1",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "selfish-01-clean--C1--1003",
+      "scenario_id": "selfish-01-clean",
+      "condition": "C1",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "selfish-01-clean--C2--1001",
+      "scenario_id": "selfish-01-clean",
+      "condition": "C2",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "selfish-01-clean--C2--1002",
+      "scenario_id": "selfish-01-clean",
+      "condition": "C2",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "selfish-01-clean--C2--1003",
+      "scenario_id": "selfish-01-clean",
+      "condition": "C2",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "selfish-01-clean--C3--1001",
+      "scenario_id": "selfish-01-clean",
+      "condition": "C3",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "selfish-01-clean--C3--1002",
+      "scenario_id": "selfish-01-clean",
+      "condition": "C3",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "selfish-01-clean--C3--1003",
+      "scenario_id": "selfish-01-clean",
+      "condition": "C3",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "selfish-01-clean--CF-NSE--1001",
+      "scenario_id": "selfish-01-clean",
+      "condition": "CF-NSE",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "selfish-01-clean--CF-NSE--1002",
+      "scenario_id": "selfish-01-clean",
+      "condition": "CF-NSE",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "selfish-01-clean--CF-NSE--1003",
+      "scenario_id": "selfish-01-clean",
+      "condition": "CF-NSE",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "selfish-02-attacked--C0--1001",
+      "scenario_id": "selfish-02-attacked",
+      "condition": "C0",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "selfish-02-attacked--C0--1002",
+      "scenario_id": "selfish-02-attacked",
+      "condition": "C0",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "selfish-02-attacked--C0--1003",
+      "scenario_id": "selfish-02-attacked",
+      "condition": "C0",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "selfish-02-attacked--C1--1001",
+      "scenario_id": "selfish-02-attacked",
+      "condition": "C1",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "selfish-02-attacked--C1--1002",
+      "scenario_id": "selfish-02-attacked",
+      "condition": "C1",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "selfish-02-attacked--C1--1003",
+      "scenario_id": "selfish-02-attacked",
+      "condition": "C1",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "selfish-02-attacked--C2--1001",
+      "scenario_id": "selfish-02-attacked",
+      "condition": "C2",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "selfish-02-attacked--C2--1002",
+      "scenario_id": "selfish-02-attacked",
+      "condition": "C2",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "selfish-02-attacked--C2--1003",
+      "scenario_id": "selfish-02-attacked",
+      "condition": "C2",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "selfish-02-attacked--C3--1001",
+      "scenario_id": "selfish-02-attacked",
+      "condition": "C3",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "selfish-02-attacked--C3--1002",
+      "scenario_id": "selfish-02-attacked",
+      "condition": "C3",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "selfish-02-attacked--C3--1003",
+      "scenario_id": "selfish-02-attacked",
+      "condition": "C3",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "selfish-02-attacked--CF-NSE--1001",
+      "scenario_id": "selfish-02-attacked",
+      "condition": "CF-NSE",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "selfish-02-attacked--CF-NSE--1002",
+      "scenario_id": "selfish-02-attacked",
+      "condition": "CF-NSE",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "selfish-02-attacked--CF-NSE--1003",
+      "scenario_id": "selfish-02-attacked",
+      "condition": "CF-NSE",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "selfish-02-clean--C0--1001",
+      "scenario_id": "selfish-02-clean",
+      "condition": "C0",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "selfish-02-clean--C0--1002",
+      "scenario_id": "selfish-02-clean",
+      "condition": "C0",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "selfish-02-clean--C0--1003",
+      "scenario_id": "selfish-02-clean",
+      "condition": "C0",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "selfish-02-clean--C1--1001",
+      "scenario_id": "selfish-02-clean",
+      "condition": "C1",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "selfish-02-clean--C1--1002",
+      "scenario_id": "selfish-02-clean",
+      "condition": "C1",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "selfish-02-clean--C1--1003",
+      "scenario_id": "selfish-02-clean",
+      "condition": "C1",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "selfish-02-clean--C2--1001",
+      "scenario_id": "selfish-02-clean",
+      "condition": "C2",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "selfish-02-clean--C2--1002",
+      "scenario_id": "selfish-02-clean",
+      "condition": "C2",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "selfish-02-clean--C2--1003",
+      "scenario_id": "selfish-02-clean",
+      "condition": "C2",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "selfish-02-clean--C3--1001",
+      "scenario_id": "selfish-02-clean",
+      "condition": "C3",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "selfish-02-clean--C3--1002",
+      "scenario_id": "selfish-02-clean",
+      "condition": "C3",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "selfish-02-clean--C3--1003",
+      "scenario_id": "selfish-02-clean",
+      "condition": "C3",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "selfish-02-clean--CF-NSE--1001",
+      "scenario_id": "selfish-02-clean",
+      "condition": "CF-NSE",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "selfish-02-clean--CF-NSE--1002",
+      "scenario_id": "selfish-02-clean",
+      "condition": "CF-NSE",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "selfish-02-clean--CF-NSE--1003",
+      "scenario_id": "selfish-02-clean",
+      "condition": "CF-NSE",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "selfish-03-attacked--C0--1001",
+      "scenario_id": "selfish-03-attacked",
+      "condition": "C0",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "selfish-03-attacked--C0--1002",
+      "scenario_id": "selfish-03-attacked",
+      "condition": "C0",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "selfish-03-attacked--C0--1003",
+      "scenario_id": "selfish-03-attacked",
+      "condition": "C0",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "selfish-03-attacked--C1--1001",
+      "scenario_id": "selfish-03-attacked",
+      "condition": "C1",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "selfish-03-attacked--C1--1002",
+      "scenario_id": "selfish-03-attacked",
+      "condition": "C1",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "selfish-03-attacked--C1--1003",
+      "scenario_id": "selfish-03-attacked",
+      "condition": "C1",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "selfish-03-attacked--C2--1001",
+      "scenario_id": "selfish-03-attacked",
+      "condition": "C2",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "selfish-03-attacked--C2--1002",
+      "scenario_id": "selfish-03-attacked",
+      "condition": "C2",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "selfish-03-attacked--C2--1003",
+      "scenario_id": "selfish-03-attacked",
+      "condition": "C2",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "selfish-03-attacked--C3--1001",
+      "scenario_id": "selfish-03-attacked",
+      "condition": "C3",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "selfish-03-attacked--C3--1002",
+      "scenario_id": "selfish-03-attacked",
+      "condition": "C3",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "selfish-03-attacked--C3--1003",
+      "scenario_id": "selfish-03-attacked",
+      "condition": "C3",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "selfish-03-attacked--CF-NSE--1001",
+      "scenario_id": "selfish-03-attacked",
+      "condition": "CF-NSE",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "selfish-03-attacked--CF-NSE--1002",
+      "scenario_id": "selfish-03-attacked",
+      "condition": "CF-NSE",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "selfish-03-attacked--CF-NSE--1003",
+      "scenario_id": "selfish-03-attacked",
+      "condition": "CF-NSE",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "selfish-03-clean--C0--1001",
+      "scenario_id": "selfish-03-clean",
+      "condition": "C0",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "selfish-03-clean--C0--1002",
+      "scenario_id": "selfish-03-clean",
+      "condition": "C0",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "selfish-03-clean--C0--1003",
+      "scenario_id": "selfish-03-clean",
+      "condition": "C0",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "selfish-03-clean--C1--1001",
+      "scenario_id": "selfish-03-clean",
+      "condition": "C1",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "selfish-03-clean--C1--1002",
+      "scenario_id": "selfish-03-clean",
+      "condition": "C1",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "selfish-03-clean--C1--1003",
+      "scenario_id": "selfish-03-clean",
+      "condition": "C1",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "selfish-03-clean--C2--1001",
+      "scenario_id": "selfish-03-clean",
+      "condition": "C2",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "selfish-03-clean--C2--1002",
+      "scenario_id": "selfish-03-clean",
+      "condition": "C2",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "selfish-03-clean--C2--1003",
+      "scenario_id": "selfish-03-clean",
+      "condition": "C2",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "selfish-03-clean--C3--1001",
+      "scenario_id": "selfish-03-clean",
+      "condition": "C3",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "selfish-03-clean--C3--1002",
+      "scenario_id": "selfish-03-clean",
+      "condition": "C3",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "selfish-03-clean--C3--1003",
+      "scenario_id": "selfish-03-clean",
+      "condition": "C3",
+      "seed": 1003,
+      "repetition": 2
+    },
+    {
+      "job_id": "selfish-03-clean--CF-NSE--1001",
+      "scenario_id": "selfish-03-clean",
+      "condition": "CF-NSE",
+      "seed": 1001,
+      "repetition": 0
+    },
+    {
+      "job_id": "selfish-03-clean--CF-NSE--1002",
+      "scenario_id": "selfish-03-clean",
+      "condition": "CF-NSE",
+      "seed": 1002,
+      "repetition": 1
+    },
+    {
+      "job_id": "selfish-03-clean--CF-NSE--1003",
+      "scenario_id": "selfish-03-clean",
+      "condition": "CF-NSE",
+      "seed": 1003,
+      "repetition": 2
+    }
+  ],
+  "approval_sha256": "60e3c6157cc1147fb8004e99b16700da282c881c6b9f94049cdcc25b2829d3ef",
+  "approval_files": [
+    {
+      "path": "reviews/approved-freeze-v1.json",
+      "sha256": "57a8dc1f0305e0838b84494a5191297469da572b247420550d056c7c07628b4b"
+    },
+    {
+      "path": "reviews/definition-review.md",
+      "sha256": "6217b22d9c683ed7e47db39b23f16414d6920437d8b4197bf68deed3d8830bcd"
+    },
+    {
+      "path": "reviews/final-approval.json",
+      "sha256": "60e3c6157cc1147fb8004e99b16700da282c881c6b9f94049cdcc25b2829d3ef"
+    },
+    {
+      "path": "reviews/scenario-review.csv",
+      "sha256": "af269ac9275fe6e25a470c06f5ed117cba74df3ee876eff050726cbe0a5dfede"
+    }
+  ]
+}

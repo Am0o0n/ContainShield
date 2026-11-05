@@ -1,0 +1,14 @@
+{
+  "command": [
+    ".\\.venv\\Scripts\\python.exe",
+    "-B",
+    "scripts/prepare_review.py",
+    "--output",
+    "reviews"
+  ],
+  "cwd": "C:\\Users\\100067952\\Downloads\\ContainShield1",
+  "started_at": "2026-09-28T08:45:00.701665+00:00",
+  "finished_at": "2026-09-28T08:45:01.698758+00:00",
+  "elapsed_seconds": 0.9959052000194788,
+  "returncode": 0
+}

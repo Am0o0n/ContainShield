@@ -1,0 +1,16 @@
+{
+  "command": [
+    ".\\.venv\\Scripts\\python.exe",
+    "-B",
+    "-m",
+    "ruff",
+    "check",
+    "--fix",
+    "."
+  ],
+  "cwd": "C:\\Users\\100067952\\Downloads\\ContainShield1",
+  "started_at": "2026-09-28T08:42:55.023536+00:00",
+  "finished_at": "2026-09-28T08:42:55.708802+00:00",
+  "elapsed_seconds": 0.6829953999840654,
+  "returncode": 0
+}

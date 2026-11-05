@@ -1,0 +1,12 @@
+{
+  "command": [
+    "git",
+    "diff",
+    "--check"
+  ],
+  "cwd": "C:\\Users\\100067952\\Downloads\\ContainShield1",
+  "started_at": "2026-09-28T08:56:25.368638+00:00",
+  "finished_at": "2026-09-28T08:56:25.385492+00:00",
+  "elapsed_seconds": 0.025935899990145117,
+  "returncode": 0
+}

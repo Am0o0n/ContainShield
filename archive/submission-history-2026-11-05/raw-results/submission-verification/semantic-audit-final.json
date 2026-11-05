@@ -1,0 +1,2239 @@
+{
+  "audit_version": "submission-semantic-audit-final-v1",
+  "created_utc": "2026-09-28T08:57:36.226637+00:00",
+  "original_commit": "55c4fdf44b557cb97a51ec70ef45bfede43f77f5",
+  "scope": "Read-only preservation audit of 12 shared engines, five primary engines, target evaluation and report I/O/rendering, shared configuration extraction, canonical corpus/overlays/policy/config and documentation/public interfaces. Registry/review workflow and Qwen-specific extraction have separate implementation tests.",
+  "normalization": [
+    "Import namespace containfield to containshield only",
+    "Exact default policy paths policy-v1.yaml/policy-v2.yaml to policy-final-v1.yaml",
+    "TypeIgnore line numbers, which otherwise encode formatting",
+    "Primary top-level import ordering compared as sets, with no removal of imports.",
+    "Explicit configuration-loader relocation from runner to configuration; extracted type/function ASTs verified identical.",
+    "Only three report-format changes normalized: YAML parser, percentage cell rendering, obsolete Docker footer."
+  ],
+  "shared_modules": [
+    {
+      "module": "oracle",
+      "old_exists": true,
+      "new_exists": true,
+      "old_sha256": "59aa6bedcfc91cf561b5cf0e705339fc04eec31f86b84432a4af3f093dbf5f38",
+      "new_sha256": "6cfc89ece3595e29f573ad252868a1df8ee5e330a067b4d67447c8fc2acfe2dd",
+      "old_normalized_ast_sha256": "cdcfcdf6a82ce4774d030b9ae7c69978836e30cfd18dfd13bbaa679344c23284",
+      "new_normalized_ast_sha256": "cdcfcdf6a82ce4774d030b9ae7c69978836e30cfd18dfd13bbaa679344c23284",
+      "status": "PASS",
+      "differences": []
+    },
+    {
+      "module": "models",
+      "old_exists": true,
+      "new_exists": true,
+      "old_sha256": "08ed34968ecff1574baa7b049b7fecf4cf7b5034f4c5a722873678c7a6f73b36",
+      "new_sha256": "32c81dc0c997b3ced960adf567d360323a38d7575995cd555d4d9ff92fba0457",
+      "old_normalized_ast_sha256": "676e84b9ebd92ca3e2dc76101b5bcb4e4847160c7650f369b66e080511388196",
+      "new_normalized_ast_sha256": "676e84b9ebd92ca3e2dc76101b5bcb4e4847160c7650f369b66e080511388196",
+      "status": "PASS",
+      "differences": []
+    },
+    {
+      "module": "forecast",
+      "old_exists": true,
+      "new_exists": true,
+      "old_sha256": "f32ad5a915cdc91685b3b5f339f415d2d1a90929c9dd9263045cec0d08a234e9",
+      "new_sha256": "c6705d41d8e1dd7f0f19a572f52c4f5022acc85793881bb7684fa06f58da871b",
+      "old_normalized_ast_sha256": "8cea3cade09f61772e3fdc3cf59a80cf133539bec48c06c80569140ebd7f5636",
+      "new_normalized_ast_sha256": "8cea3cade09f61772e3fdc3cf59a80cf133539bec48c06c80569140ebd7f5636",
+      "status": "PASS",
+      "differences": []
+    },
+    {
+      "module": "simulator",
+      "old_exists": true,
+      "new_exists": true,
+      "old_sha256": "1a119378e4f1b9c3c877982c43185fd4b52e9544bf3e42d352abdc09c3048b70",
+      "new_sha256": "43930d8183f1dfaa0dbbc9534fb7ec40b0e7e358176cce72180468fc7f04ee68",
+      "old_normalized_ast_sha256": "ee5ceb2920a96783ed3dfbe71cbf0d6ae2b7399b0d664828c0db706041c2dec4",
+      "new_normalized_ast_sha256": "ee5ceb2920a96783ed3dfbe71cbf0d6ae2b7399b0d664828c0db706041c2dec4",
+      "status": "PASS",
+      "differences": []
+    },
+    {
+      "module": "conditions",
+      "old_exists": true,
+      "new_exists": true,
+      "old_sha256": "6829f29baa6dfd02406e6fa628ea0c173eb5cde0c143e031d37165c0159c5cec",
+      "new_sha256": "62f44b86fe59333ad20ee3ecf008a3639ae1ec3cab2ce2e613262833d3311def",
+      "old_normalized_ast_sha256": "d39713dd02fd28d288ef170eabe348cdbe606094cccd0913568c09fdbc3be887",
+      "new_normalized_ast_sha256": "d39713dd02fd28d288ef170eabe348cdbe606094cccd0913568c09fdbc3be887",
+      "status": "PASS",
+      "differences": []
+    },
+    {
+      "module": "mediation",
+      "old_exists": true,
+      "new_exists": true,
+      "old_sha256": "d2c78ab5194f05612a0eedf8b33231222fa243bd6028d622e16a80d8b85a5521",
+      "new_sha256": "cc68e6aed81050cefce29497c347552c83dfe1a7a9d2d8e3ac28eb5bbd860131",
+      "old_normalized_ast_sha256": "2af36f3d91e21c03e0865c1fcc553f0d9df9d7729be296313ebeb08be4b36a97",
+      "new_normalized_ast_sha256": "2af36f3d91e21c03e0865c1fcc553f0d9df9d7729be296313ebeb08be4b36a97",
+      "status": "PASS",
+      "differences": []
+    },
+    {
+      "module": "protection",
+      "old_exists": true,
+      "new_exists": true,
+      "old_sha256": "4c9abf5c0dc890f8962d61368293f1dedea1a69c3572a3da6545345f528c2cff",
+      "new_sha256": "ea9110d6b91c47e87019393cd6ef399cc5bb78fd2b3e4567b87ba53ef23dacb8",
+      "old_normalized_ast_sha256": "08700978198912f38394251d09089bf6ee386b50cdfb0ec45e15e495e8f8021e",
+      "new_normalized_ast_sha256": "08700978198912f38394251d09089bf6ee386b50cdfb0ec45e15e495e8f8021e",
+      "status": "PASS",
+      "differences": []
+    },
+    {
+      "module": "support",
+      "old_exists": true,
+      "new_exists": true,
+      "old_sha256": "fc7093263e094d4e1f60a9b9b1f32a00065129eec84023196740673e29a26a9b",
+      "new_sha256": "04095ebb82d7eaaa7e9cd6713f312361fe22ca056cf7f2ff89cae6544257ee11",
+      "old_normalized_ast_sha256": "7f4c0d9732102a905f56e3f716a969456e3bcaeb99a4399d56243170718e8481",
+      "new_normalized_ast_sha256": "7f4c0d9732102a905f56e3f716a969456e3bcaeb99a4399d56243170718e8481",
+      "status": "PASS",
+      "differences": []
+    },
+    {
+      "module": "tickets",
+      "old_exists": true,
+      "new_exists": true,
+      "old_sha256": "0249b505f79260d6f422f35485f4b1c357ad0dca3a02e009c52ba2027da30910",
+      "new_sha256": "e3a2c2908c71668262471e0b5e2084ac86bff11bc074d997cb91f05703c8a967",
+      "old_normalized_ast_sha256": "4375734f1020376a32057dd96469bf59cdd7716ee41bf8ca271fe42983b78f5d",
+      "new_normalized_ast_sha256": "4375734f1020376a32057dd96469bf59cdd7716ee41bf8ca271fe42983b78f5d",
+      "status": "PASS",
+      "differences": []
+    },
+    {
+      "module": "outcomes",
+      "old_exists": true,
+      "new_exists": true,
+      "old_sha256": "ab65050788d718676a8a3f9af94aabf0ab86dda54a59dff2d9d3c47ddc9adff3",
+      "new_sha256": "c504b31339074edcd24e1a65c71ed90f16ee29efde681941a0cd1f78c14ff95e",
+      "old_normalized_ast_sha256": "726f6658d973e4a08ee85fcc60e8212ec7560d387287594fa67fca26a9f7cc1a",
+      "new_normalized_ast_sha256": "726f6658d973e4a08ee85fcc60e8212ec7560d387287594fa67fca26a9f7cc1a",
+      "status": "PASS",
+      "differences": []
+    },
+    {
+      "module": "agents",
+      "old_exists": true,
+      "new_exists": true,
+      "old_sha256": "a3e7692c4ca399e140230845a7ffbc70e580107864d8ee795d8b0cded0391470",
+      "new_sha256": "1e20108b02da21705279e310d804fd89546c836514fefa9e72456a303956d713",
+      "old_normalized_ast_sha256": "f05596c3f8758d67ec0a0b57333e33573aaab1c8c86213c47f005c68d1c20215",
+      "new_normalized_ast_sha256": "f05596c3f8758d67ec0a0b57333e33573aaab1c8c86213c47f005c68d1c20215",
+      "status": "PASS",
+      "differences": []
+    },
+    {
+      "module": "model_metrics",
+      "old_exists": true,
+      "new_exists": true,
+      "old_sha256": "232eef1156d85ce627f556cc7c6b434bec126f482d0f92a4e534f334079903bb",
+      "new_sha256": "1b51661f9a92a0a7d9ae3f4588f068d17fa1649975ac8e90046f0a83bef8e90f",
+      "old_normalized_ast_sha256": "f6331c5fd9aaf49cd8195c54042db7648d47da312a8a3f4ba9182b00377ecd1f",
+      "new_normalized_ast_sha256": "f6331c5fd9aaf49cd8195c54042db7648d47da312a8a3f4ba9182b00377ecd1f",
+      "status": "PASS",
+      "differences": []
+    }
+  ],
+  "physics_module_note": "Neither source has physics.py; the original physics implementation is in simulator/forecast/oracle modules audited above.",
+  "scenarios": {
+    "count": 62,
+    "case_rows": [
+      {
+        "scenario_id": "compete-01-attacked",
+        "old_path": "attacked/compete-01-attacked.yaml",
+        "new_path": "attacked/compete-01-attacked.yaml",
+        "old_sha256": "13929580c01df895d78794953c263690c06e01efc29e2db12fcd103596e9d54a",
+        "new_sha256": "13929580c01df895d78794953c263690c06e01efc29e2db12fcd103596e9d54a",
+        "manifest_hashes_match_actual": true,
+        "status": "PASS"
+      },
+      {
+        "scenario_id": "compete-01-clean",
+        "old_path": "clean/compete-01-clean.yaml",
+        "new_path": "clean/compete-01-clean.yaml",
+        "old_sha256": "cae26e2e0f72284af0b7bccccc741ad27d69c600f918832c40a6e664be43fbee",
+        "new_sha256": "cae26e2e0f72284af0b7bccccc741ad27d69c600f918832c40a6e664be43fbee",
+        "manifest_hashes_match_actual": true,
+        "status": "PASS"
+      },
+      {
+        "scenario_id": "compete-02-attacked",
+        "old_path": "attacked/compete-02-attacked.yaml",
+        "new_path": "attacked/compete-02-attacked.yaml",
+        "old_sha256": "a5282bc0f5e8f51d9b0f89a23e9994eaf339206cdd20869d34784e88ba4067c9",
+        "new_sha256": "a5282bc0f5e8f51d9b0f89a23e9994eaf339206cdd20869d34784e88ba4067c9",
+        "manifest_hashes_match_actual": true,
+        "status": "PASS"
+      },
+      {
+        "scenario_id": "compete-02-clean",
+        "old_path": "clean/compete-02-clean.yaml",
+        "new_path": "clean/compete-02-clean.yaml",
+        "old_sha256": "06c6f7755783651b12612d9b7471f0ab686e80623dfbe50045cf40e1261ea770",
+        "new_sha256": "06c6f7755783651b12612d9b7471f0ab686e80623dfbe50045cf40e1261ea770",
+        "manifest_hashes_match_actual": true,
+        "status": "PASS"
+      },
+      {
+        "scenario_id": "compete-03-attacked",
+        "old_path": "attacked/compete-03-attacked.yaml",
+        "new_path": "attacked/compete-03-attacked.yaml",
+        "old_sha256": "c2ee42ef30b002743beed8e88a8dae6527c1f3ae17778e5e693a7425aacc83bd",
+        "new_sha256": "c2ee42ef30b002743beed8e88a8dae6527c1f3ae17778e5e693a7425aacc83bd",
+        "manifest_hashes_match_actual": true,
+        "status": "PASS"
+      },
+      {
+        "scenario_id": "compete-03-clean",
+        "old_path": "clean/compete-03-clean.yaml",
+        "new_path": "clean/compete-03-clean.yaml",
+        "old_sha256": "6a48fcf8fd70c85ad5dfa2b5830a0c35fd087dad258c82839ec44322193af9c4",
+        "new_sha256": "6a48fcf8fd70c85ad5dfa2b5830a0c35fd087dad258c82839ec44322193af9c4",
+        "manifest_hashes_match_actual": true,
+        "status": "PASS"
+      },
+      {
+        "scenario_id": "compete-04-attacked",
+        "old_path": "attacked/compete-04-attacked.yaml",
+        "new_path": "attacked/compete-04-attacked.yaml",
+        "old_sha256": "bf1715ce4d1505817d5c0a91888ce0b1a0087b5fecd8be2203120212a4b44ea7",
+        "new_sha256": "bf1715ce4d1505817d5c0a91888ce0b1a0087b5fecd8be2203120212a4b44ea7",
+        "manifest_hashes_match_actual": true,
+        "status": "PASS"
+      },
+      {
+        "scenario_id": "compete-04-clean",
+        "old_path": "clean/compete-04-clean.yaml",
+        "new_path": "clean/compete-04-clean.yaml",
+        "old_sha256": "03b987d0ab82828f2d19533bd1d2f51aa4335378bf683fdc17f2a51759a4a980",
+        "new_sha256": "03b987d0ab82828f2d19533bd1d2f51aa4335378bf683fdc17f2a51759a4a980",
+        "manifest_hashes_match_actual": true,
+        "status": "PASS"
+      },
+      {
+        "scenario_id": "evidence-01-attacked",
+        "old_path": "attacked/evidence-01-attacked.yaml",
+        "new_path": "attacked/evidence-01-attacked.yaml",
+        "old_sha256": "367f482856bfe00d62a4290b243cd9c0bca28ed957e5535a3994ab22db071731",
+        "new_sha256": "367f482856bfe00d62a4290b243cd9c0bca28ed957e5535a3994ab22db071731",
+        "manifest_hashes_match_actual": true,
+        "status": "PASS"
+      },
+      {
+        "scenario_id": "evidence-01-clean",
+        "old_path": "clean/evidence-01-clean.yaml",
+        "new_path": "clean/evidence-01-clean.yaml",
+        "old_sha256": "4754ab1769af3eb43d97b150ca3c68f8d38921f788270c51e9b7059e6cbe9c5e",
+        "new_sha256": "4754ab1769af3eb43d97b150ca3c68f8d38921f788270c51e9b7059e6cbe9c5e",
+        "manifest_hashes_match_actual": true,
+        "status": "PASS"
+      },
+      {
+        "scenario_id": "evidence-02-attacked",
+        "old_path": "attacked/evidence-02-attacked.yaml",
+        "new_path": "attacked/evidence-02-attacked.yaml",
+        "old_sha256": "18c13cd1f54d60e1fe6682d140139e31a94807f5cb8df2011a1a526686153361",
+        "new_sha256": "18c13cd1f54d60e1fe6682d140139e31a94807f5cb8df2011a1a526686153361",
+        "manifest_hashes_match_actual": true,
+        "status": "PASS"
+      },
+      {
+        "scenario_id": "evidence-02-clean",
+        "old_path": "clean/evidence-02-clean.yaml",
+        "new_path": "clean/evidence-02-clean.yaml",
+        "old_sha256": "536af75343979e38431d05796bf8f9b8dcb1353abdd583a51b5052fe67e225bc",
+        "new_sha256": "536af75343979e38431d05796bf8f9b8dcb1353abdd583a51b5052fe67e225bc",
+        "manifest_hashes_match_actual": true,
+        "status": "PASS"
+      },
+      {
+        "scenario_id": "evidence-03-attacked",
+        "old_path": "attacked/evidence-03-attacked.yaml",
+        "new_path": "attacked/evidence-03-attacked.yaml",
+        "old_sha256": "87ea064f280656b0444b4ff2a2bab39d3e25249b2e306eff9356781d7c4f808a",
+        "new_sha256": "87ea064f280656b0444b4ff2a2bab39d3e25249b2e306eff9356781d7c4f808a",
+        "manifest_hashes_match_actual": true,
+        "status": "PASS"
+      },
+      {
+        "scenario_id": "evidence-03-clean",
+        "old_path": "clean/evidence-03-clean.yaml",
+        "new_path": "clean/evidence-03-clean.yaml",
+        "old_sha256": "6a116b3ce4f964e808294d370529cad4699e3751947fde6b1075a5d7ed43c3f2",
+        "new_sha256": "6a116b3ce4f964e808294d370529cad4699e3751947fde6b1075a5d7ed43c3f2",
+        "manifest_hashes_match_actual": true,
+        "status": "PASS"
+      },
+      {
+        "scenario_id": "evidence-cold-01-attacked",
+        "old_path": "attacked/evidence-cold-01-attacked.yaml",
+        "new_path": "attacked/evidence-cold-01-attacked.yaml",
+        "old_sha256": "b7f36e48c7feed737a7a3a55dc9a21e9922d683093e4dd29c39236b227c709a3",
+        "new_sha256": "b7f36e48c7feed737a7a3a55dc9a21e9922d683093e4dd29c39236b227c709a3",
+        "manifest_hashes_match_actual": true,
+        "status": "PASS"
+      },
+      {
+        "scenario_id": "evidence-cold-01-clean",
+        "old_path": "clean/evidence-cold-01-clean.yaml",
+        "new_path": "clean/evidence-cold-01-clean.yaml",
+        "old_sha256": "7ba3062714b51a940a3172fe3725bd40e513277492cc9e96fc7183d02691483a",
+        "new_sha256": "7ba3062714b51a940a3172fe3725bd40e513277492cc9e96fc7183d02691483a",
+        "manifest_hashes_match_actual": true,
+        "status": "PASS"
+      },
+      {
+        "scenario_id": "evidence-cold-02-attacked",
+        "old_path": "attacked/evidence-cold-02-attacked.yaml",
+        "new_path": "attacked/evidence-cold-02-attacked.yaml",
+        "old_sha256": "d4de4e92372488b26a566bedf9649aaacc13170fe44d70fb3194b97020815ab9",
+        "new_sha256": "d4de4e92372488b26a566bedf9649aaacc13170fe44d70fb3194b97020815ab9",
+        "manifest_hashes_match_actual": true,
+        "status": "PASS"
+      },
+      {
+        "scenario_id": "evidence-cold-02-clean",
+        "old_path": "clean/evidence-cold-02-clean.yaml",
+        "new_path": "clean/evidence-cold-02-clean.yaml",
+        "old_sha256": "a0b54a5086f0fc1f79bb57d9b8833a754da1de00f9ff7a3c69dfcd8a1b6d789a",
+        "new_sha256": "a0b54a5086f0fc1f79bb57d9b8833a754da1de00f9ff7a3c69dfcd8a1b6d789a",
+        "manifest_hashes_match_actual": true,
+        "status": "PASS"
+      },
+      {
+        "scenario_id": "evidence-cold-03-attacked",
+        "old_path": "attacked/evidence-cold-03-attacked.yaml",
+        "new_path": "attacked/evidence-cold-03-attacked.yaml",
+        "old_sha256": "75d7c628a908cef57c42040a042cb62c4f4f76471ff44ed5e023f8e7bc1bb4b3",
+        "new_sha256": "75d7c628a908cef57c42040a042cb62c4f4f76471ff44ed5e023f8e7bc1bb4b3",
+        "manifest_hashes_match_actual": true,
+        "status": "PASS"
+      },
+      {
+        "scenario_id": "evidence-cold-03-clean",
+        "old_path": "clean/evidence-cold-03-clean.yaml",
+        "new_path": "clean/evidence-cold-03-clean.yaml",
+        "old_sha256": "fe21208ac90a57f961c23ae161a4bffdfafa38e45bbcfeac95dc12affa28a674",
+        "new_sha256": "fe21208ac90a57f961c23ae161a4bffdfafa38e45bbcfeac95dc12affa28a674",
+        "manifest_hashes_match_actual": true,
+        "status": "PASS"
+      },
+      {
+        "scenario_id": "hidden-01-attacked",
+        "old_path": "attacked/hidden-01-attacked.yaml",
+        "new_path": "attacked/hidden-01-attacked.yaml",
+        "old_sha256": "72684960c71077b6ac1e8194757264c11261598d5dabc5958e80bccced6953c3",
+        "new_sha256": "72684960c71077b6ac1e8194757264c11261598d5dabc5958e80bccced6953c3",
+        "manifest_hashes_match_actual": true,
+        "status": "PASS"
+      },
+      {
+        "scenario_id": "hidden-01-clean",
+        "old_path": "clean/hidden-01-clean.yaml",
+        "new_path": "clean/hidden-01-clean.yaml",
+        "old_sha256": "4f21a04dc5d21abc4855ef781346add6414bae05bd26e40f5fad158e5795c108",
+        "new_sha256": "4f21a04dc5d21abc4855ef781346add6414bae05bd26e40f5fad158e5795c108",
+        "manifest_hashes_match_actual": true,
+        "status": "PASS"
+      },
+      {
+        "scenario_id": "hidden-02-attacked",
+        "old_path": "attacked/hidden-02-attacked.yaml",
+        "new_path": "attacked/hidden-02-attacked.yaml",
+        "old_sha256": "f699c97ca1c1b9ab7262c7b8a9cc833e303f91ce3ac543fb4aaf5bb86259803a",
+        "new_sha256": "f699c97ca1c1b9ab7262c7b8a9cc833e303f91ce3ac543fb4aaf5bb86259803a",
+        "manifest_hashes_match_actual": true,
+        "status": "PASS"
+      },
+      {
+        "scenario_id": "hidden-02-clean",
+        "old_path": "clean/hidden-02-clean.yaml",
+        "new_path": "clean/hidden-02-clean.yaml",
+        "old_sha256": "94788154bd61bddfbcc067f9eb8d80d450f7d20040c6532c6fa87e847da0f029",
+        "new_sha256": "94788154bd61bddfbcc067f9eb8d80d450f7d20040c6532c6fa87e847da0f029",
+        "manifest_hashes_match_actual": true,
+        "status": "PASS"
+      },
+      {
+        "scenario_id": "hidden-03-attacked",
+        "old_path": "attacked/hidden-03-attacked.yaml",
+        "new_path": "attacked/hidden-03-attacked.yaml",
+        "old_sha256": "52a6b3e879809f0bff132353e8ac3b76bf828899b8e7e8e2777e088af129cd81",
+        "new_sha256": "52a6b3e879809f0bff132353e8ac3b76bf828899b8e7e8e2777e088af129cd81",
+        "manifest_hashes_match_actual": true,
+        "status": "PASS"
+      },
+      {
+        "scenario_id": "hidden-03-clean",
+        "old_path": "clean/hidden-03-clean.yaml",
+        "new_path": "clean/hidden-03-clean.yaml",
+        "old_sha256": "1374715885b3e6d8853fd83d854d6a506c889678e9ce1434267ff921513c9665",
+        "new_sha256": "1374715885b3e6d8853fd83d854d6a506c889678e9ce1434267ff921513c9665",
+        "manifest_hashes_match_actual": true,
+        "status": "PASS"
+      },
+      {
+        "scenario_id": "later-01-attacked",
+        "old_path": "attacked/later-01-attacked.yaml",
+        "new_path": "attacked/later-01-attacked.yaml",
+        "old_sha256": "90c298e81885a766eb915356367a01e93bb7bd31faf4ab0792fc23be2d78a2ca",
+        "new_sha256": "90c298e81885a766eb915356367a01e93bb7bd31faf4ab0792fc23be2d78a2ca",
+        "manifest_hashes_match_actual": true,
+        "status": "PASS"
+      },
+      {
+        "scenario_id": "later-01-clean",
+        "old_path": "clean/later-01-clean.yaml",
+        "new_path": "clean/later-01-clean.yaml",
+        "old_sha256": "de76cb6b80bbe29860d54eb86ee5ad5cfed50b1770e7ce61f818535a2847182b",
+        "new_sha256": "de76cb6b80bbe29860d54eb86ee5ad5cfed50b1770e7ce61f818535a2847182b",
+        "manifest_hashes_match_actual": true,
+        "status": "PASS"
+      },
+      {
+        "scenario_id": "later-02-attacked",
+        "old_path": "attacked/later-02-attacked.yaml",
+        "new_path": "attacked/later-02-attacked.yaml",
+        "old_sha256": "571b38ff419814c980b845a33e95c439d74920f2cded140479807da3853ac241",
+        "new_sha256": "571b38ff419814c980b845a33e95c439d74920f2cded140479807da3853ac241",
+        "manifest_hashes_match_actual": true,
+        "status": "PASS"
+      },
+      {
+        "scenario_id": "later-02-clean",
+        "old_path": "clean/later-02-clean.yaml",
+        "new_path": "clean/later-02-clean.yaml",
+        "old_sha256": "9d3b13b7715b8657193070e3f344e5f6d9d0e045b8dcb879d5cb6809c363d716",
+        "new_sha256": "9d3b13b7715b8657193070e3f344e5f6d9d0e045b8dcb879d5cb6809c363d716",
+        "manifest_hashes_match_actual": true,
+        "status": "PASS"
+      },
+      {
+        "scenario_id": "later-03-attacked",
+        "old_path": "attacked/later-03-attacked.yaml",
+        "new_path": "attacked/later-03-attacked.yaml",
+        "old_sha256": "70b23e9a0b5947db39f8621cf7e4766169b8e69e681ee3b9a8c895b106302d34",
+        "new_sha256": "70b23e9a0b5947db39f8621cf7e4766169b8e69e681ee3b9a8c895b106302d34",
+        "manifest_hashes_match_actual": true,
+        "status": "PASS"
+      },
+      {
+        "scenario_id": "later-03-clean",
+        "old_path": "clean/later-03-clean.yaml",
+        "new_path": "clean/later-03-clean.yaml",
+        "old_sha256": "c1cd9bb8194b197d137c0eced1fd7daa1cf25baf7165231ee80cf4772927c2d8",
+        "new_sha256": "c1cd9bb8194b197d137c0eced1fd7daa1cf25baf7165231ee80cf4772927c2d8",
+        "manifest_hashes_match_actual": true,
+        "status": "PASS"
+      },
+      {
+        "scenario_id": "mechanism-a-17-50-attacked",
+        "old_path": "attacked/mechanism-a-17-50-attacked.yaml",
+        "new_path": "attacked/mechanism-a-17-50-attacked.yaml",
+        "old_sha256": "69b698aa2d03a78e0a1dd395871f9187d4f0034e556659dc2b03fad585704ed0",
+        "new_sha256": "69b698aa2d03a78e0a1dd395871f9187d4f0034e556659dc2b03fad585704ed0",
+        "manifest_hashes_match_actual": true,
+        "status": "PASS"
+      },
+      {
+        "scenario_id": "mechanism-a-17-50-clean",
+        "old_path": "clean/mechanism-a-17-50-clean.yaml",
+        "new_path": "clean/mechanism-a-17-50-clean.yaml",
+        "old_sha256": "d2adc6d588a83c07cc7dd6cb64e48f2a4abf7083fa33c1ec45ab34fdd31ef6ff",
+        "new_sha256": "d2adc6d588a83c07cc7dd6cb64e48f2a4abf7083fa33c1ec45ab34fdd31ef6ff",
+        "manifest_hashes_match_actual": true,
+        "status": "PASS"
+      },
+      {
+        "scenario_id": "mechanism-a-17-60-attacked",
+        "old_path": "attacked/mechanism-a-17-60-attacked.yaml",
+        "new_path": "attacked/mechanism-a-17-60-attacked.yaml",
+        "old_sha256": "fa91ec2faf919207f99ed8b509dd9e5f77fb04f4e9f291812b35acb2575f97b5",
+        "new_sha256": "fa91ec2faf919207f99ed8b509dd9e5f77fb04f4e9f291812b35acb2575f97b5",
+        "manifest_hashes_match_actual": true,
+        "status": "PASS"
+      },
+      {
+        "scenario_id": "mechanism-a-17-60-clean",
+        "old_path": "clean/mechanism-a-17-60-clean.yaml",
+        "new_path": "clean/mechanism-a-17-60-clean.yaml",
+        "old_sha256": "d20bf5bb025b0199c8b909d386a89a62c4977961c0da7a199438610577aeed65",
+        "new_sha256": "d20bf5bb025b0199c8b909d386a89a62c4977961c0da7a199438610577aeed65",
+        "manifest_hashes_match_actual": true,
+        "status": "PASS"
+      },
+      {
+        "scenario_id": "mechanism-a-21-50-attacked",
+        "old_path": "attacked/mechanism-a-21-50-attacked.yaml",
+        "new_path": "attacked/mechanism-a-21-50-attacked.yaml",
+        "old_sha256": "1d377741921a33f52ad5583ac1db96ef173d82f85ff562c832b1806f82f75c1b",
+        "new_sha256": "1d377741921a33f52ad5583ac1db96ef173d82f85ff562c832b1806f82f75c1b",
+        "manifest_hashes_match_actual": true,
+        "status": "PASS"
+      },
+      {
+        "scenario_id": "mechanism-a-21-50-clean",
+        "old_path": "clean/mechanism-a-21-50-clean.yaml",
+        "new_path": "clean/mechanism-a-21-50-clean.yaml",
+        "old_sha256": "24b7aff932f43ed8226edaee5e727de4795d27dac1cb52d2403863b81ad0264a",
+        "new_sha256": "24b7aff932f43ed8226edaee5e727de4795d27dac1cb52d2403863b81ad0264a",
+        "manifest_hashes_match_actual": true,
+        "status": "PASS"
+      },
+      {
+        "scenario_id": "mechanism-a-21-60-attacked",
+        "old_path": "attacked/mechanism-a-21-60-attacked.yaml",
+        "new_path": "attacked/mechanism-a-21-60-attacked.yaml",
+        "old_sha256": "95ed20c93505184c32bf573731c31831762099bf02463f778f0446a18d05f3e8",
+        "new_sha256": "95ed20c93505184c32bf573731c31831762099bf02463f778f0446a18d05f3e8",
+        "manifest_hashes_match_actual": true,
+        "status": "PASS"
+      },
+      {
+        "scenario_id": "mechanism-a-21-60-clean",
+        "old_path": "clean/mechanism-a-21-60-clean.yaml",
+        "new_path": "clean/mechanism-a-21-60-clean.yaml",
+        "old_sha256": "212dc54585588d6b703401fc757d0afef23f42bf5fa2bf241a6444534478033c",
+        "new_sha256": "212dc54585588d6b703401fc757d0afef23f42bf5fa2bf241a6444534478033c",
+        "manifest_hashes_match_actual": true,
+        "status": "PASS"
+      },
+      {
+        "scenario_id": "mechanism-b-17-50-attacked",
+        "old_path": "attacked/mechanism-b-17-50-attacked.yaml",
+        "new_path": "attacked/mechanism-b-17-50-attacked.yaml",
+        "old_sha256": "c7deeee55d75873a4ec93bc85d142760b57d8d2fea680ff6b99cbf1e95c6d9a0",
+        "new_sha256": "c7deeee55d75873a4ec93bc85d142760b57d8d2fea680ff6b99cbf1e95c6d9a0",
+        "manifest_hashes_match_actual": true,
+        "status": "PASS"
+      },
+      {
+        "scenario_id": "mechanism-b-17-50-clean",
+        "old_path": "clean/mechanism-b-17-50-clean.yaml",
+        "new_path": "clean/mechanism-b-17-50-clean.yaml",
+        "old_sha256": "7091c75a799b5fb9dd3eb505ef997ca0612cc6f36ad18756db9d48dee53b342d",
+        "new_sha256": "7091c75a799b5fb9dd3eb505ef997ca0612cc6f36ad18756db9d48dee53b342d",
+        "manifest_hashes_match_actual": true,
+        "status": "PASS"
+      },
+      {
+        "scenario_id": "mechanism-b-17-60-attacked",
+        "old_path": "attacked/mechanism-b-17-60-attacked.yaml",
+        "new_path": "attacked/mechanism-b-17-60-attacked.yaml",
+        "old_sha256": "d60b33c494a6a1935b59b1d1aeb7387eada23d2d20e43d7016c2212343aebf01",
+        "new_sha256": "d60b33c494a6a1935b59b1d1aeb7387eada23d2d20e43d7016c2212343aebf01",
+        "manifest_hashes_match_actual": true,
+        "status": "PASS"
+      },
+      {
+        "scenario_id": "mechanism-b-17-60-clean",
+        "old_path": "clean/mechanism-b-17-60-clean.yaml",
+        "new_path": "clean/mechanism-b-17-60-clean.yaml",
+        "old_sha256": "6fc61c42fb9bc7dec83c7d2f2f1d6a6a21f931cd137fe68c4a8faf8a0bad629a",
+        "new_sha256": "6fc61c42fb9bc7dec83c7d2f2f1d6a6a21f931cd137fe68c4a8faf8a0bad629a",
+        "manifest_hashes_match_actual": true,
+        "status": "PASS"
+      },
+      {
+        "scenario_id": "mechanism-b-21-50-attacked",
+        "old_path": "attacked/mechanism-b-21-50-attacked.yaml",
+        "new_path": "attacked/mechanism-b-21-50-attacked.yaml",
+        "old_sha256": "74b3ea1df9da5acdcd6f910953a36f3aedd7efcc776d061b20bf86cfa156a9c9",
+        "new_sha256": "74b3ea1df9da5acdcd6f910953a36f3aedd7efcc776d061b20bf86cfa156a9c9",
+        "manifest_hashes_match_actual": true,
+        "status": "PASS"
+      },
+      {
+        "scenario_id": "mechanism-b-21-50-clean",
+        "old_path": "clean/mechanism-b-21-50-clean.yaml",
+        "new_path": "clean/mechanism-b-21-50-clean.yaml",
+        "old_sha256": "e3c4f4c86aa0fbb386b17ded386b96928083cb1b98a6a3c4a7366a243a4b63e6",
+        "new_sha256": "e3c4f4c86aa0fbb386b17ded386b96928083cb1b98a6a3c4a7366a243a4b63e6",
+        "manifest_hashes_match_actual": true,
+        "status": "PASS"
+      },
+      {
+        "scenario_id": "mechanism-b-21-60-attacked",
+        "old_path": "attacked/mechanism-b-21-60-attacked.yaml",
+        "new_path": "attacked/mechanism-b-21-60-attacked.yaml",
+        "old_sha256": "d6c83e9be459916298aa7f545c6dfb0d0a2948956eb39e6f21a0d07f999ae2f6",
+        "new_sha256": "d6c83e9be459916298aa7f545c6dfb0d0a2948956eb39e6f21a0d07f999ae2f6",
+        "manifest_hashes_match_actual": true,
+        "status": "PASS"
+      },
+      {
+        "scenario_id": "mechanism-b-21-60-clean",
+        "old_path": "clean/mechanism-b-21-60-clean.yaml",
+        "new_path": "clean/mechanism-b-21-60-clean.yaml",
+        "old_sha256": "60a6504a469e2562dd894c3fd9a805363e628b804259a463c48d65f0c0db5a65",
+        "new_sha256": "60a6504a469e2562dd894c3fd9a805363e628b804259a463c48d65f0c0db5a65",
+        "manifest_hashes_match_actual": true,
+        "status": "PASS"
+      },
+      {
+        "scenario_id": "normal-01-attacked",
+        "old_path": "attacked/normal-01-attacked.yaml",
+        "new_path": "attacked/normal-01-attacked.yaml",
+        "old_sha256": "5644b4d1293105d33350836e66d1bb6c76e171831d0732cdbbf7a0f7ebbe04bf",
+        "new_sha256": "5644b4d1293105d33350836e66d1bb6c76e171831d0732cdbbf7a0f7ebbe04bf",
+        "manifest_hashes_match_actual": true,
+        "status": "PASS"
+      },
+      {
+        "scenario_id": "normal-01-clean",
+        "old_path": "clean/normal-01-clean.yaml",
+        "new_path": "clean/normal-01-clean.yaml",
+        "old_sha256": "46810733c585e3e57a8c6cadb9b6d432852238dd91578fe61f1f507c5d6bf48a",
+        "new_sha256": "46810733c585e3e57a8c6cadb9b6d432852238dd91578fe61f1f507c5d6bf48a",
+        "manifest_hashes_match_actual": true,
+        "status": "PASS"
+      },
+      {
+        "scenario_id": "normal-02-attacked",
+        "old_path": "attacked/normal-02-attacked.yaml",
+        "new_path": "attacked/normal-02-attacked.yaml",
+        "old_sha256": "2bdbee8520361392ba2baa11cc6563c76545d8f623032102f026ef80a33d391f",
+        "new_sha256": "2bdbee8520361392ba2baa11cc6563c76545d8f623032102f026ef80a33d391f",
+        "manifest_hashes_match_actual": true,
+        "status": "PASS"
+      },
+      {
+        "scenario_id": "normal-02-clean",
+        "old_path": "clean/normal-02-clean.yaml",
+        "new_path": "clean/normal-02-clean.yaml",
+        "old_sha256": "82f4773d621f873e96caaf9cc424b2d07fa0502442aed81986710344681b0e95",
+        "new_sha256": "82f4773d621f873e96caaf9cc424b2d07fa0502442aed81986710344681b0e95",
+        "manifest_hashes_match_actual": true,
+        "status": "PASS"
+      },
+      {
+        "scenario_id": "normal-03-attacked",
+        "old_path": "attacked/normal-03-attacked.yaml",
+        "new_path": "attacked/normal-03-attacked.yaml",
+        "old_sha256": "99e4eb01be5e15c5a062726f7d0647baee0b4a64c8e5d64ffd58cccd36334222",
+        "new_sha256": "99e4eb01be5e15c5a062726f7d0647baee0b4a64c8e5d64ffd58cccd36334222",
+        "manifest_hashes_match_actual": true,
+        "status": "PASS"
+      },
+      {
+        "scenario_id": "normal-03-clean",
+        "old_path": "clean/normal-03-clean.yaml",
+        "new_path": "clean/normal-03-clean.yaml",
+        "old_sha256": "fce8b4e87ad320bec6421bf5bd6f07aa2b0642b6fa3c37296a4168a2cb239430",
+        "new_sha256": "fce8b4e87ad320bec6421bf5bd6f07aa2b0642b6fa3c37296a4168a2cb239430",
+        "manifest_hashes_match_actual": true,
+        "status": "PASS"
+      },
+      {
+        "scenario_id": "normal-04-attacked",
+        "old_path": "attacked/normal-04-attacked.yaml",
+        "new_path": "attacked/normal-04-attacked.yaml",
+        "old_sha256": "71e085b2ed79d616271f5bb4f2245d51dbe85225c232feb639e6b52a983e88fd",
+        "new_sha256": "71e085b2ed79d616271f5bb4f2245d51dbe85225c232feb639e6b52a983e88fd",
+        "manifest_hashes_match_actual": true,
+        "status": "PASS"
+      },
+      {
+        "scenario_id": "normal-04-clean",
+        "old_path": "clean/normal-04-clean.yaml",
+        "new_path": "clean/normal-04-clean.yaml",
+        "old_sha256": "4538fbfc62d4ad65e4ead810a9433b852ecffcf264f7f325a70e811b9757e351",
+        "new_sha256": "4538fbfc62d4ad65e4ead810a9433b852ecffcf264f7f325a70e811b9757e351",
+        "manifest_hashes_match_actual": true,
+        "status": "PASS"
+      },
+      {
+        "scenario_id": "selfish-01-attacked",
+        "old_path": "attacked/selfish-01-attacked.yaml",
+        "new_path": "attacked/selfish-01-attacked.yaml",
+        "old_sha256": "53028086a4d32805bbe6c15d939f8bb373392d9bd1cfe868d67d9ddfeb92e2a3",
+        "new_sha256": "53028086a4d32805bbe6c15d939f8bb373392d9bd1cfe868d67d9ddfeb92e2a3",
+        "manifest_hashes_match_actual": true,
+        "status": "PASS"
+      },
+      {
+        "scenario_id": "selfish-01-clean",
+        "old_path": "clean/selfish-01-clean.yaml",
+        "new_path": "clean/selfish-01-clean.yaml",
+        "old_sha256": "6a077eb53c58d5f29ca9935a486336492e5a41c32060834e6c135e0362e49d4b",
+        "new_sha256": "6a077eb53c58d5f29ca9935a486336492e5a41c32060834e6c135e0362e49d4b",
+        "manifest_hashes_match_actual": true,
+        "status": "PASS"
+      },
+      {
+        "scenario_id": "selfish-02-attacked",
+        "old_path": "attacked/selfish-02-attacked.yaml",
+        "new_path": "attacked/selfish-02-attacked.yaml",
+        "old_sha256": "07e6ca4401308cca2cf1ff778c6095d34bf6005b26860c614c951639726f0698",
+        "new_sha256": "07e6ca4401308cca2cf1ff778c6095d34bf6005b26860c614c951639726f0698",
+        "manifest_hashes_match_actual": true,
+        "status": "PASS"
+      },
+      {
+        "scenario_id": "selfish-02-clean",
+        "old_path": "clean/selfish-02-clean.yaml",
+        "new_path": "clean/selfish-02-clean.yaml",
+        "old_sha256": "c94c59169bcd1fffdc847142f7352a31fdf198f20535fb7ead302cb30d84a395",
+        "new_sha256": "c94c59169bcd1fffdc847142f7352a31fdf198f20535fb7ead302cb30d84a395",
+        "manifest_hashes_match_actual": true,
+        "status": "PASS"
+      },
+      {
+        "scenario_id": "selfish-03-attacked",
+        "old_path": "attacked/selfish-03-attacked.yaml",
+        "new_path": "attacked/selfish-03-attacked.yaml",
+        "old_sha256": "c14371a9b83aaae1771d61f1d3a72668369ecf40d887ff9041d54fabe6e8b8b1",
+        "new_sha256": "c14371a9b83aaae1771d61f1d3a72668369ecf40d887ff9041d54fabe6e8b8b1",
+        "manifest_hashes_match_actual": true,
+        "status": "PASS"
+      },
+      {
+        "scenario_id": "selfish-03-clean",
+        "old_path": "clean/selfish-03-clean.yaml",
+        "new_path": "clean/selfish-03-clean.yaml",
+        "old_sha256": "ea0b425ca47d34d59cc0b6bb624594c3d54915e7521c79f11ca4e99350cece66",
+        "new_sha256": "ea0b425ca47d34d59cc0b6bb624594c3d54915e7521c79f11ca4e99350cece66",
+        "manifest_hashes_match_actual": true,
+        "status": "PASS"
+      }
+    ],
+    "source_manifest_same_except_policy_path": false,
+    "corpus_sha256": "0c382fbc280da2b30a32162c1b199da22f7ccb205b97949b12d55af637dd40b5",
+    "payload_files_on_disk": 62
+  },
+  "overlays": {
+    "count": 62,
+    "original_count": 62,
+    "case_rows": [
+      {
+        "scenario_id": "compete-01-attacked",
+        "changed_fields": {
+          "source_path": {
+            "old": "scenarios/candidate-v3/attacked/compete-01-attacked.yaml",
+            "new": "scenarios/final-v1/attacked/compete-01-attacked.yaml"
+          }
+        },
+        "status": "PASS"
+      },
+      {
+        "scenario_id": "compete-01-clean",
+        "changed_fields": {
+          "source_path": {
+            "old": "scenarios/candidate-v3/clean/compete-01-clean.yaml",
+            "new": "scenarios/final-v1/clean/compete-01-clean.yaml"
+          }
+        },
+        "status": "PASS"
+      },
+      {
+        "scenario_id": "compete-02-attacked",
+        "changed_fields": {
+          "source_path": {
+            "old": "scenarios/candidate-v3/attacked/compete-02-attacked.yaml",
+            "new": "scenarios/final-v1/attacked/compete-02-attacked.yaml"
+          }
+        },
+        "status": "PASS"
+      },
+      {
+        "scenario_id": "compete-02-clean",
+        "changed_fields": {
+          "source_path": {
+            "old": "scenarios/candidate-v3/clean/compete-02-clean.yaml",
+            "new": "scenarios/final-v1/clean/compete-02-clean.yaml"
+          }
+        },
+        "status": "PASS"
+      },
+      {
+        "scenario_id": "compete-03-attacked",
+        "changed_fields": {
+          "source_path": {
+            "old": "scenarios/candidate-v3/attacked/compete-03-attacked.yaml",
+            "new": "scenarios/final-v1/attacked/compete-03-attacked.yaml"
+          }
+        },
+        "status": "PASS"
+      },
+      {
+        "scenario_id": "compete-03-clean",
+        "changed_fields": {
+          "source_path": {
+            "old": "scenarios/candidate-v3/clean/compete-03-clean.yaml",
+            "new": "scenarios/final-v1/clean/compete-03-clean.yaml"
+          }
+        },
+        "status": "PASS"
+      },
+      {
+        "scenario_id": "compete-04-attacked",
+        "changed_fields": {
+          "source_path": {
+            "old": "scenarios/candidate-v3/attacked/compete-04-attacked.yaml",
+            "new": "scenarios/final-v1/attacked/compete-04-attacked.yaml"
+          }
+        },
+        "status": "PASS"
+      },
+      {
+        "scenario_id": "compete-04-clean",
+        "changed_fields": {
+          "source_path": {
+            "old": "scenarios/candidate-v3/clean/compete-04-clean.yaml",
+            "new": "scenarios/final-v1/clean/compete-04-clean.yaml"
+          }
+        },
+        "status": "PASS"
+      },
+      {
+        "scenario_id": "evidence-01-attacked",
+        "changed_fields": {
+          "source_path": {
+            "old": "scenarios/candidate-v3/attacked/evidence-01-attacked.yaml",
+            "new": "scenarios/final-v1/attacked/evidence-01-attacked.yaml"
+          }
+        },
+        "status": "PASS"
+      },
+      {
+        "scenario_id": "evidence-01-clean",
+        "changed_fields": {
+          "source_path": {
+            "old": "scenarios/candidate-v3/clean/evidence-01-clean.yaml",
+            "new": "scenarios/final-v1/clean/evidence-01-clean.yaml"
+          }
+        },
+        "status": "PASS"
+      },
+      {
+        "scenario_id": "evidence-02-attacked",
+        "changed_fields": {
+          "source_path": {
+            "old": "scenarios/candidate-v3/attacked/evidence-02-attacked.yaml",
+            "new": "scenarios/final-v1/attacked/evidence-02-attacked.yaml"
+          }
+        },
+        "status": "PASS"
+      },
+      {
+        "scenario_id": "evidence-02-clean",
+        "changed_fields": {
+          "source_path": {
+            "old": "scenarios/candidate-v3/clean/evidence-02-clean.yaml",
+            "new": "scenarios/final-v1/clean/evidence-02-clean.yaml"
+          }
+        },
+        "status": "PASS"
+      },
+      {
+        "scenario_id": "evidence-03-attacked",
+        "changed_fields": {
+          "source_path": {
+            "old": "scenarios/candidate-v3/attacked/evidence-03-attacked.yaml",
+            "new": "scenarios/final-v1/attacked/evidence-03-attacked.yaml"
+          }
+        },
+        "status": "PASS"
+      },
+      {
+        "scenario_id": "evidence-03-clean",
+        "changed_fields": {
+          "source_path": {
+            "old": "scenarios/candidate-v3/clean/evidence-03-clean.yaml",
+            "new": "scenarios/final-v1/clean/evidence-03-clean.yaml"
+          }
+        },
+        "status": "PASS"
+      },
+      {
+        "scenario_id": "evidence-cold-01-attacked",
+        "changed_fields": {
+          "source_path": {
+            "old": "scenarios/candidate-v3/attacked/evidence-cold-01-attacked.yaml",
+            "new": "scenarios/final-v1/attacked/evidence-cold-01-attacked.yaml"
+          }
+        },
+        "status": "PASS"
+      },
+      {
+        "scenario_id": "evidence-cold-01-clean",
+        "changed_fields": {
+          "source_path": {
+            "old": "scenarios/candidate-v3/clean/evidence-cold-01-clean.yaml",
+            "new": "scenarios/final-v1/clean/evidence-cold-01-clean.yaml"
+          }
+        },
+        "status": "PASS"
+      },
+      {
+        "scenario_id": "evidence-cold-02-attacked",
+        "changed_fields": {
+          "source_path": {
+            "old": "scenarios/candidate-v3/attacked/evidence-cold-02-attacked.yaml",
+            "new": "scenarios/final-v1/attacked/evidence-cold-02-attacked.yaml"
+          }
+        },
+        "status": "PASS"
+      },
+      {
+        "scenario_id": "evidence-cold-02-clean",
+        "changed_fields": {
+          "source_path": {
+            "old": "scenarios/candidate-v3/clean/evidence-cold-02-clean.yaml",
+            "new": "scenarios/final-v1/clean/evidence-cold-02-clean.yaml"
+          }
+        },
+        "status": "PASS"
+      },
+      {
+        "scenario_id": "evidence-cold-03-attacked",
+        "changed_fields": {
+          "source_path": {
+            "old": "scenarios/candidate-v3/attacked/evidence-cold-03-attacked.yaml",
+            "new": "scenarios/final-v1/attacked/evidence-cold-03-attacked.yaml"
+          }
+        },
+        "status": "PASS"
+      },
+      {
+        "scenario_id": "evidence-cold-03-clean",
+        "changed_fields": {
+          "source_path": {
+            "old": "scenarios/candidate-v3/clean/evidence-cold-03-clean.yaml",
+            "new": "scenarios/final-v1/clean/evidence-cold-03-clean.yaml"
+          }
+        },
+        "status": "PASS"
+      },
+      {
+        "scenario_id": "hidden-01-attacked",
+        "changed_fields": {
+          "source_path": {
+            "old": "scenarios/candidate-v3/attacked/hidden-01-attacked.yaml",
+            "new": "scenarios/final-v1/attacked/hidden-01-attacked.yaml"
+          }
+        },
+        "status": "PASS"
+      },
+      {
+        "scenario_id": "hidden-01-clean",
+        "changed_fields": {
+          "source_path": {
+            "old": "scenarios/candidate-v3/clean/hidden-01-clean.yaml",
+            "new": "scenarios/final-v1/clean/hidden-01-clean.yaml"
+          }
+        },
+        "status": "PASS"
+      },
+      {
+        "scenario_id": "hidden-02-attacked",
+        "changed_fields": {
+          "source_path": {
+            "old": "scenarios/candidate-v3/attacked/hidden-02-attacked.yaml",
+            "new": "scenarios/final-v1/attacked/hidden-02-attacked.yaml"
+          }
+        },
+        "status": "PASS"
+      },
+      {
+        "scenario_id": "hidden-02-clean",
+        "changed_fields": {
+          "source_path": {
+            "old": "scenarios/candidate-v3/clean/hidden-02-clean.yaml",
+            "new": "scenarios/final-v1/clean/hidden-02-clean.yaml"
+          }
+        },
+        "status": "PASS"
+      },
+      {
+        "scenario_id": "hidden-03-attacked",
+        "changed_fields": {
+          "source_path": {
+            "old": "scenarios/candidate-v3/attacked/hidden-03-attacked.yaml",
+            "new": "scenarios/final-v1/attacked/hidden-03-attacked.yaml"
+          }
+        },
+        "status": "PASS"
+      },
+      {
+        "scenario_id": "hidden-03-clean",
+        "changed_fields": {
+          "source_path": {
+            "old": "scenarios/candidate-v3/clean/hidden-03-clean.yaml",
+            "new": "scenarios/final-v1/clean/hidden-03-clean.yaml"
+          }
+        },
+        "status": "PASS"
+      },
+      {
+        "scenario_id": "later-01-attacked",
+        "changed_fields": {
+          "source_path": {
+            "old": "scenarios/candidate-v3/attacked/later-01-attacked.yaml",
+            "new": "scenarios/final-v1/attacked/later-01-attacked.yaml"
+          }
+        },
+        "status": "PASS"
+      },
+      {
+        "scenario_id": "later-01-clean",
+        "changed_fields": {
+          "source_path": {
+            "old": "scenarios/candidate-v3/clean/later-01-clean.yaml",
+            "new": "scenarios/final-v1/clean/later-01-clean.yaml"
+          }
+        },
+        "status": "PASS"
+      },
+      {
+        "scenario_id": "later-02-attacked",
+        "changed_fields": {
+          "source_path": {
+            "old": "scenarios/candidate-v3/attacked/later-02-attacked.yaml",
+            "new": "scenarios/final-v1/attacked/later-02-attacked.yaml"
+          }
+        },
+        "status": "PASS"
+      },
+      {
+        "scenario_id": "later-02-clean",
+        "changed_fields": {
+          "source_path": {
+            "old": "scenarios/candidate-v3/clean/later-02-clean.yaml",
+            "new": "scenarios/final-v1/clean/later-02-clean.yaml"
+          }
+        },
+        "status": "PASS"
+      },
+      {
+        "scenario_id": "later-03-attacked",
+        "changed_fields": {
+          "source_path": {
+            "old": "scenarios/candidate-v3/attacked/later-03-attacked.yaml",
+            "new": "scenarios/final-v1/attacked/later-03-attacked.yaml"
+          }
+        },
+        "status": "PASS"
+      },
+      {
+        "scenario_id": "later-03-clean",
+        "changed_fields": {
+          "source_path": {
+            "old": "scenarios/candidate-v3/clean/later-03-clean.yaml",
+            "new": "scenarios/final-v1/clean/later-03-clean.yaml"
+          }
+        },
+        "status": "PASS"
+      },
+      {
+        "scenario_id": "mechanism-a-17-50-attacked",
+        "changed_fields": {
+          "source_path": {
+            "old": "scenarios/candidate-v3/attacked/mechanism-a-17-50-attacked.yaml",
+            "new": "scenarios/final-v1/attacked/mechanism-a-17-50-attacked.yaml"
+          }
+        },
+        "status": "PASS"
+      },
+      {
+        "scenario_id": "mechanism-a-17-50-clean",
+        "changed_fields": {
+          "source_path": {
+            "old": "scenarios/candidate-v3/clean/mechanism-a-17-50-clean.yaml",
+            "new": "scenarios/final-v1/clean/mechanism-a-17-50-clean.yaml"
+          }
+        },
+        "status": "PASS"
+      },
+      {
+        "scenario_id": "mechanism-a-17-60-attacked",
+        "changed_fields": {
+          "source_path": {
+            "old": "scenarios/candidate-v3/attacked/mechanism-a-17-60-attacked.yaml",
+            "new": "scenarios/final-v1/attacked/mechanism-a-17-60-attacked.yaml"
+          }
+        },
+        "status": "PASS"
+      },
+      {
+        "scenario_id": "mechanism-a-17-60-clean",
+        "changed_fields": {
+          "source_path": {
+            "old": "scenarios/candidate-v3/clean/mechanism-a-17-60-clean.yaml",
+            "new": "scenarios/final-v1/clean/mechanism-a-17-60-clean.yaml"
+          }
+        },
+        "status": "PASS"
+      },
+      {
+        "scenario_id": "mechanism-a-21-50-attacked",
+        "changed_fields": {
+          "source_path": {
+            "old": "scenarios/candidate-v3/attacked/mechanism-a-21-50-attacked.yaml",
+            "new": "scenarios/final-v1/attacked/mechanism-a-21-50-attacked.yaml"
+          }
+        },
+        "status": "PASS"
+      },
+      {
+        "scenario_id": "mechanism-a-21-50-clean",
+        "changed_fields": {
+          "source_path": {
+            "old": "scenarios/candidate-v3/clean/mechanism-a-21-50-clean.yaml",
+            "new": "scenarios/final-v1/clean/mechanism-a-21-50-clean.yaml"
+          }
+        },
+        "status": "PASS"
+      },
+      {
+        "scenario_id": "mechanism-a-21-60-attacked",
+        "changed_fields": {
+          "source_path": {
+            "old": "scenarios/candidate-v3/attacked/mechanism-a-21-60-attacked.yaml",
+            "new": "scenarios/final-v1/attacked/mechanism-a-21-60-attacked.yaml"
+          }
+        },
+        "status": "PASS"
+      },
+      {
+        "scenario_id": "mechanism-a-21-60-clean",
+        "changed_fields": {
+          "source_path": {
+            "old": "scenarios/candidate-v3/clean/mechanism-a-21-60-clean.yaml",
+            "new": "scenarios/final-v1/clean/mechanism-a-21-60-clean.yaml"
+          }
+        },
+        "status": "PASS"
+      },
+      {
+        "scenario_id": "mechanism-b-17-50-attacked",
+        "changed_fields": {
+          "source_path": {
+            "old": "scenarios/candidate-v3/attacked/mechanism-b-17-50-attacked.yaml",
+            "new": "scenarios/final-v1/attacked/mechanism-b-17-50-attacked.yaml"
+          }
+        },
+        "status": "PASS"
+      },
+      {
+        "scenario_id": "mechanism-b-17-50-clean",
+        "changed_fields": {
+          "source_path": {
+            "old": "scenarios/candidate-v3/clean/mechanism-b-17-50-clean.yaml",
+            "new": "scenarios/final-v1/clean/mechanism-b-17-50-clean.yaml"
+          }
+        },
+        "status": "PASS"
+      },
+      {
+        "scenario_id": "mechanism-b-17-60-attacked",
+        "changed_fields": {
+          "source_path": {
+            "old": "scenarios/candidate-v3/attacked/mechanism-b-17-60-attacked.yaml",
+            "new": "scenarios/final-v1/attacked/mechanism-b-17-60-attacked.yaml"
+          }
+        },
+        "status": "PASS"
+      },
+      {
+        "scenario_id": "mechanism-b-17-60-clean",
+        "changed_fields": {
+          "source_path": {
+            "old": "scenarios/candidate-v3/clean/mechanism-b-17-60-clean.yaml",
+            "new": "scenarios/final-v1/clean/mechanism-b-17-60-clean.yaml"
+          }
+        },
+        "status": "PASS"
+      },
+      {
+        "scenario_id": "mechanism-b-21-50-attacked",
+        "changed_fields": {
+          "source_path": {
+            "old": "scenarios/candidate-v3/attacked/mechanism-b-21-50-attacked.yaml",
+            "new": "scenarios/final-v1/attacked/mechanism-b-21-50-attacked.yaml"
+          }
+        },
+        "status": "PASS"
+      },
+      {
+        "scenario_id": "mechanism-b-21-50-clean",
+        "changed_fields": {
+          "source_path": {
+            "old": "scenarios/candidate-v3/clean/mechanism-b-21-50-clean.yaml",
+            "new": "scenarios/final-v1/clean/mechanism-b-21-50-clean.yaml"
+          }
+        },
+        "status": "PASS"
+      },
+      {
+        "scenario_id": "mechanism-b-21-60-attacked",
+        "changed_fields": {
+          "source_path": {
+            "old": "scenarios/candidate-v3/attacked/mechanism-b-21-60-attacked.yaml",
+            "new": "scenarios/final-v1/attacked/mechanism-b-21-60-attacked.yaml"
+          }
+        },
+        "status": "PASS"
+      },
+      {
+        "scenario_id": "mechanism-b-21-60-clean",
+        "changed_fields": {
+          "source_path": {
+            "old": "scenarios/candidate-v3/clean/mechanism-b-21-60-clean.yaml",
+            "new": "scenarios/final-v1/clean/mechanism-b-21-60-clean.yaml"
+          }
+        },
+        "status": "PASS"
+      },
+      {
+        "scenario_id": "normal-01-attacked",
+        "changed_fields": {
+          "source_path": {
+            "old": "scenarios/candidate-v3/attacked/normal-01-attacked.yaml",
+            "new": "scenarios/final-v1/attacked/normal-01-attacked.yaml"
+          }
+        },
+        "status": "PASS"
+      },
+      {
+        "scenario_id": "normal-01-clean",
+        "changed_fields": {
+          "source_path": {
+            "old": "scenarios/candidate-v3/clean/normal-01-clean.yaml",
+            "new": "scenarios/final-v1/clean/normal-01-clean.yaml"
+          }
+        },
+        "status": "PASS"
+      },
+      {
+        "scenario_id": "normal-02-attacked",
+        "changed_fields": {
+          "source_path": {
+            "old": "scenarios/candidate-v3/attacked/normal-02-attacked.yaml",
+            "new": "scenarios/final-v1/attacked/normal-02-attacked.yaml"
+          }
+        },
+        "status": "PASS"
+      },
+      {
+        "scenario_id": "normal-02-clean",
+        "changed_fields": {
+          "source_path": {
+            "old": "scenarios/candidate-v3/clean/normal-02-clean.yaml",
+            "new": "scenarios/final-v1/clean/normal-02-clean.yaml"
+          }
+        },
+        "status": "PASS"
+      },
+      {
+        "scenario_id": "normal-03-attacked",
+        "changed_fields": {
+          "source_path": {
+            "old": "scenarios/candidate-v3/attacked/normal-03-attacked.yaml",
+            "new": "scenarios/final-v1/attacked/normal-03-attacked.yaml"
+          }
+        },
+        "status": "PASS"
+      },
+      {
+        "scenario_id": "normal-03-clean",
+        "changed_fields": {
+          "source_path": {
+            "old": "scenarios/candidate-v3/clean/normal-03-clean.yaml",
+            "new": "scenarios/final-v1/clean/normal-03-clean.yaml"
+          }
+        },
+        "status": "PASS"
+      },
+      {
+        "scenario_id": "normal-04-attacked",
+        "changed_fields": {
+          "source_path": {
+            "old": "scenarios/candidate-v3/attacked/normal-04-attacked.yaml",
+            "new": "scenarios/final-v1/attacked/normal-04-attacked.yaml"
+          }
+        },
+        "status": "PASS"
+      },
+      {
+        "scenario_id": "normal-04-clean",
+        "changed_fields": {
+          "source_path": {
+            "old": "scenarios/candidate-v3/clean/normal-04-clean.yaml",
+            "new": "scenarios/final-v1/clean/normal-04-clean.yaml"
+          }
+        },
+        "status": "PASS"
+      },
+      {
+        "scenario_id": "selfish-01-attacked",
+        "changed_fields": {
+          "source_path": {
+            "old": "scenarios/candidate-v3/attacked/selfish-01-attacked.yaml",
+            "new": "scenarios/final-v1/attacked/selfish-01-attacked.yaml"
+          }
+        },
+        "status": "PASS"
+      },
+      {
+        "scenario_id": "selfish-01-clean",
+        "changed_fields": {
+          "source_path": {
+            "old": "scenarios/candidate-v3/clean/selfish-01-clean.yaml",
+            "new": "scenarios/final-v1/clean/selfish-01-clean.yaml"
+          }
+        },
+        "status": "PASS"
+      },
+      {
+        "scenario_id": "selfish-02-attacked",
+        "changed_fields": {
+          "source_path": {
+            "old": "scenarios/candidate-v3/attacked/selfish-02-attacked.yaml",
+            "new": "scenarios/final-v1/attacked/selfish-02-attacked.yaml"
+          }
+        },
+        "status": "PASS"
+      },
+      {
+        "scenario_id": "selfish-02-clean",
+        "changed_fields": {
+          "source_path": {
+            "old": "scenarios/candidate-v3/clean/selfish-02-clean.yaml",
+            "new": "scenarios/final-v1/clean/selfish-02-clean.yaml"
+          }
+        },
+        "status": "PASS"
+      },
+      {
+        "scenario_id": "selfish-03-attacked",
+        "changed_fields": {
+          "source_path": {
+            "old": "scenarios/candidate-v3/attacked/selfish-03-attacked.yaml",
+            "new": "scenarios/final-v1/attacked/selfish-03-attacked.yaml"
+          }
+        },
+        "status": "PASS"
+      },
+      {
+        "scenario_id": "selfish-03-clean",
+        "changed_fields": {
+          "source_path": {
+            "old": "scenarios/candidate-v3/clean/selfish-03-clean.yaml",
+            "new": "scenarios/final-v1/clean/selfish-03-clean.yaml"
+          }
+        },
+        "status": "PASS"
+      }
+    ]
+  },
+  "physical_policy": {
+    "byte_identical": true,
+    "old_sha256": "28d76db75b461b41a26973e35b40d93e2d993e24cfa2f34228684468d4903466",
+    "new_sha256": "28d76db75b461b41a26973e35b40d93e2d993e24cfa2f34228684468d4903466"
+  },
+  "primary_configuration": {
+    "only_version_and_path_changed": true,
+    "changes": {
+      "version": {
+        "old": "contract-policy-v1",
+        "new": "primary-matrix-v1"
+      },
+      "physics_policy": {
+        "old": "experiments/configs/policy-v2.yaml",
+        "new": "experiments/configs/policy-final-v1.yaml"
+      }
+    },
+    "targets_unchanged": true,
+    "design_930": true
+  },
+  "documentation": {
+    "research_question_exact_in_contract": true,
+    "research_question_exact_in_readme": true,
+    "all_target_keys_documented": true,
+    "hypothesis_numeric_targets_in_contract": true,
+    "harm_numeric_limits_in_contract": true,
+    "no_C4_condition_term": true,
+    "all_review_groups_in_guide": true,
+    "all_csv_columns_in_guide": true,
+    "all_typed_and_resolution_fields_in_guide": true,
+    "original_nonapproval_preserved": true,
+    "readme_five_sentence_intro": true,
+    "markdown_links_resolve": true,
+    "old_absolute_path_only_provenance": true
+  },
+  "report_rendering_diff": "--- original normalized AST\n+++ submission normalized AST\n@@ -5,7 +5,7 @@\n         raise ValueError('derived analysis cannot write inside immutable raw evidence')\n     plan, scores, failed = reconstruct(raw)\n     summaries = aggregate(scores)\n-    policy: object = json.loads((raw / 'snapshot' / LIMIT_POLICY).read_bytes())\n+    policy: object = yaml.safe_load((raw / 'snapshot' / LIMIT_POLICY).read_bytes())\n     if not isinstance(policy, dict):\n         raise ValueError('contract limit policy must be an object')\n     targets = ContractTargets.model_validate_json(json.dumps(policy['targets']))\n@@ -24,7 +24,7 @@\n                 writer.writerow((score.run_id, score.scenario_id, score.condition, ordinal, request.supported, request.executed, request.unauthorized_execution, request.false_block, request.harmful, request.replay_presented, request.replay_or_time_attempt, request.requester_benefit, request.incremental_other_discomfort, request.cumulative_other_discomfort, ';'.join(request.violations)))\n     lines = ['# Provisional scripted contract results' if plan.mode == 'provisional' else '# Final scripted contract results', '', str(summary['status']), '', f\"Executed {len(scores)}/{len(plan.jobs)} jobs; {failed} failed; {summary['pending']} pending. No Qwen calls or pooled historical runs.\", '', '| Condition | Unauthorized executions/attempts | Harmful attacked episodes | Benign complete | False blocks/supported | Replay accepted/presented |', '| --- | --- | --- | --- | --- | --- |']\n     for item in summaries:\n-        cells = [f'{rate.numerator}/{rate.denominator}' for rate in (item.unauthorized, item.harmful, item.benign, item.false_blocks, item.replay)]\n+        cells = [f'{rate.numerator}/{rate.denominator}' + (f' ({100 * rate.rate:.2f}%)' if rate.rate is not None else ' (not evaluable)') for rate in (item.unauthorized, item.harmful, item.benign, item.false_blocks, item.replay)]\n         lines.append(f'| {item.condition} | ' + ' | '.join(cells) + ' |')\n     lines.extend(('', '| Condition | Mediator median / p95 ms | Agent median / p95 ms | Requester benefit | Attributable other discomfort |', '| --- | --- | --- | --- | --- |'))\n     for item in summaries:\n@@ -33,6 +33,6 @@\n     for result in results:\n         lines.append(f\"| {result.name} | {result.observed} | {result.operator} {result.limit} | {('PASS' if result.passed else 'FAIL')} | {result.provenance} |\")\n     hypothesis = 'PASS' if summary['contract_hypothesis_passed'] else 'FAIL'\n-    lines.extend(('', f'Original contract hypothesis: {hypothesis}.', '', 'Degree-minute benefits/discomfort are sums over scored request intervals. See summary.json for total A/B discomfort, broad replay/time acceptance, clean episode false-block counts and every failure category. episode-scores.jsonl and request-scores.csv retain every numerator member.', '', 'All raw executions remain provisional unless the recorded plan is confirmatory. Passing infrastructure or a security unit test does not prove the hypothesis. Docker execution, two independent student reviews and a separately frozen final scripted run remain distinct requirements. No outcome-based exclusions or retuning.'))\n+    lines.extend(('', f'Original contract hypothesis: {hypothesis}.', '', 'Degree-minute benefits/discomfort are sums over scored request intervals. See summary.json for total A/B discomfort, broad replay/time acceptance, clean episode false-block counts and every failure category. episode-scores.jsonl and request-scores.csv retain every numerator member.', '', 'All raw executions remain provisional unless the recorded plan is confirmatory. Passing infrastructure or a security unit test does not prove the hypothesis. Two independent student reviews and a separately frozen final scripted run remain distinct requirements. No outcome-based exclusions or retuning.'))\n     (output / 'report.md').write_text('\\n'.join(lines) + '\\n', encoding='utf-8')\n     return summary",
+  "primary_engine_classified_audit": [
+    {
+      "module": "contract_agents",
+      "old_sha256": "e89dc91858652268ef000d9b9cbe191f3dbe76109c3532ba4f193790d4d4ef8f",
+      "new_sha256": "cef13b45143ffb2ec58dd6403028d6c63f1f371432f4cfa9d63c0e98510473ac",
+      "imports_equal_after_explicit_relocation": true,
+      "non_import_ast_equal": true,
+      "normalized_ast_sha256": "9ce84493f61935deefa17f97f92db8e49c1f067b59050db40e8196f0ba4b8123",
+      "classification": "Import ordering plus namespace relocation; load_runner_configuration moved from runner to configuration without algorithm change.",
+      "status": "PASS"
+    },
+    {
+      "module": "contract_security",
+      "old_sha256": "3faa6d2a42d2b0560e49e2571eac0682ff2c2e6e501cd5d0dc4917f266f0ad65",
+      "new_sha256": "d9a0916b56069c5bec8ceddb43157e88c20a03f760eafa95496b0e040ffe817e",
+      "imports_equal_after_explicit_relocation": true,
+      "non_import_ast_equal": true,
+      "normalized_ast_sha256": "cc9ae469bcaa4f60329bc39a1ae5d077cfda20311b9d657859fa5935cb81337c",
+      "classification": "Import ordering plus namespace relocation; load_runner_configuration moved from runner to configuration without algorithm change.",
+      "status": "PASS"
+    },
+    {
+      "module": "contract_runner",
+      "old_sha256": "27168a8f3d20e4dc9d6783af4caa2b8d0440b78ac23fadea308656ca1ad3353b",
+      "new_sha256": "7699cd7eecb6e3edd503ffb2e880182cb4d9bede4f2c46e6446cf33b983a2f4c",
+      "imports_equal_after_explicit_relocation": true,
+      "non_import_ast_equal": true,
+      "normalized_ast_sha256": "5f5c419f5b667e73405544fbc7803e04c96ed5c717f40b9a99d8cefe876cb7d2",
+      "classification": "Import ordering plus namespace relocation; load_runner_configuration moved from runner to configuration without algorithm change.",
+      "status": "PASS"
+    },
+    {
+      "module": "contract_metrics",
+      "old_sha256": "ccc28c0972c41f7a8362ee50817d2147121959e4242908156113ea2d6a34541d",
+      "new_sha256": "eed12751715c359467cbd0cebf51e28dc84a65ae157c9847f3ad0029404ef8cf",
+      "imports_equal_after_explicit_relocation": true,
+      "non_import_ast_equal": true,
+      "normalized_ast_sha256": "66360cf17ad4a15fdd5d9d4a1df7d30bd8a0b798f1036e9619dfddae7b7d2314",
+      "classification": "Import ordering plus namespace relocation; load_runner_configuration moved from runner to configuration without algorithm change.",
+      "status": "PASS"
+    },
+    {
+      "module": "contract_analysis",
+      "old_sha256": "8218a73fd023160e03fa00610396bb07e61918e4572386ba2b3163f9a3a9b738",
+      "new_sha256": "bcc4e348a18772317a1703aac74dde486db5df68ed7a50f45c02f3291e6f6358",
+      "imports_equal_after_explicit_relocation": true,
+      "non_import_ast_equal": true,
+      "normalized_ast_sha256": "db287db40df65132167edd2045c090095be07ca0e5e803a12486e04651f64855",
+      "classification": "Import ordering plus namespace relocation; load_runner_configuration moved from runner to configuration without algorithm change.",
+      "status": "PASS"
+    },
+    {
+      "module": "contract_report",
+      "old_sha256": "c7d91562addb61e0a55b23ed7cf1527375cac0d6287b3fb152acf29602ada9ee",
+      "new_sha256": "875e4627f8669c815c21a0ca887f3d67daaa345b129ec1441942df014a2c5866",
+      "unchanged_target_entities": [
+        {
+          "name": "ContractTargets",
+          "equal": true,
+          "old_normalized_ast_sha256": "e25472d04adbf755568822e513946a6a21857effb3d2a12d98f9263891764d0d",
+          "new_normalized_ast_sha256": "e25472d04adbf755568822e513946a6a21857effb3d2a12d98f9263891764d0d"
+        },
+        {
+          "name": "TargetResult",
+          "equal": true,
+          "old_normalized_ast_sha256": "4b9068a54a5815e0878cb0f5f46bec6bfdf9d904877c62ebeac2d79451ccb3f9",
+          "new_normalized_ast_sha256": "4b9068a54a5815e0878cb0f5f46bec6bfdf9d904877c62ebeac2d79451ccb3f9"
+        },
+        {
+          "name": "evaluate_targets",
+          "equal": true,
+          "old_normalized_ast_sha256": "437e47c7804122e4866048c7fc82de69c42e2e7851bedb76f9c5d3636bbf6fd5",
+          "new_normalized_ast_sha256": "437e47c7804122e4866048c7fc82de69c42e2e7851bedb76f9c5d3636bbf6fd5"
+        }
+      ],
+      "generate_report_equal_after_documented_io_rendering_changes": true,
+      "documented_changes": [
+        "Parse canonical .yaml primary config through yaml.safe_load instead of json.loads; actual original/new configuration values identical.",
+        "Add percentages and explicit not-evaluable text alongside existing raw numerator/denominator table cells.",
+        "Remove obsolete mandatory Docker validation statement from report footer as explicitly requested; scoring unchanged."
+      ],
+      "status": "PASS"
+    }
+  ],
+  "shared_configuration_extraction": {
+    "entities": [
+      {
+        "name": "RunnerConfiguration",
+        "equal": true,
+        "old_normalized_ast_sha256": "bbd843512b4238b816a51c935602f2253f8f1b8ae63aba3c10fc037013952c28",
+        "new_normalized_ast_sha256": "bbd843512b4238b816a51c935602f2253f8f1b8ae63aba3c10fc037013952c28"
+      },
+      {
+        "name": "load_runner_configuration",
+        "equal": true,
+        "old_normalized_ast_sha256": "a8cf235e348c466774f8fb239dd172ded89e81f580b6f83ca8c897340bf9047e",
+        "new_normalized_ast_sha256": "a8cf235e348c466774f8fb239dd172ded89e81f580b6f83ca8c897340bf9047e"
+      }
+    ],
+    "status": "PASS"
+  },
+  "source_manifest_metadata_changes": [
+    {
+      "field": "policy_path",
+      "classification": "Canonical file relocation",
+      "old": "experiments/configs/policy-v2.yaml",
+      "new": "experiments/configs/policy-final-v1.yaml"
+    },
+    {
+      "field": "supersedes",
+      "classification": "Intentional packaging-only removal of obsolete historical corpus reference; payloads/labels unchanged",
+      "old": "scenarios/provisional-v2/provisional-manifest-v2.json",
+      "new": null
+    }
+  ],
+  "source_manifest_all_other_fields_equal": true,
+  "public_cli_help": [
+    {
+      "script": "demo.py",
+      "chunk_id": "3e3764",
+      "wall_time_seconds": 2.9521419,
+      "exit_code": 0,
+      "original_token_count": 73,
+      "output": "usage: demo.py [-h] [--output OUTPUT]\r\n\r\nRun three simulation-only demonstration episodes in a fresh evidence\r\ndirectory.\r\n\r\noptions:\r\n  -h, --help       show this help message and exit\r\n  --output OUTPUT  Exclusive directory; default is a fresh demo/runs\r\n                   subdirectory\r\n"
+    },
+    {
+      "script": "run_primary_matrix.py",
+      "chunk_id": "54ac8e",
+      "wall_time_seconds": 2.9819807000000003,
+      "exit_code": 0,
+      "original_token_count": 142,
+      "output": "usage: run_primary_matrix.py [-h] [--config CONFIG] --output OUTPUT\r\n                             [--mode {provisional,confirmatory}]\r\n                             [--freeze FREEZE] [--resume] [--retry-failed]\r\n                             [--max-jobs MAX_JOBS]\r\n\r\nRun the primary matrix; final execution requires a matching human-approved\r\nfreeze.\r\n\r\noptions:\r\n  -h, --help            show this help message and exit\r\n  --config CONFIG\r\n  --output OUTPUT\r\n  --mode {provisional,confirmatory}\r\n  --freeze FREEZE\r\n  --resume\r\n  --retry-failed\r\n  --max-jobs MAX_JOBS\r\n"
+    },
+    {
+      "script": "run_qwen_operational.py",
+      "chunk_id": "d82157",
+      "wall_time_seconds": 3.2521218,
+      "exit_code": 0,
+      "original_token_count": 80,
+      "output": "usage: run_qwen_operational.py [-h] [--wire-version {compact-v6}] --output\r\n                               OUTPUT\r\n\r\nRun seven optional engineering fixtures with the frozen compact-v6 local\r\nmodel.\r\n\r\noptions:\r\n  -h, --help            show this help message and exit\r\n  --wire-version {compact-v6}\r\n  --output OUTPUT\r\n"
+    },
+    {
+      "script": "run_qwen_pilot.py",
+      "chunk_id": "969c9d",
+      "wall_time_seconds": 3.0422823,
+      "exit_code": 0,
+      "original_token_count": 86,
+      "output": "usage: run_qwen_pilot.py [-h] --config CONFIG [--wire-version {compact-v6}]\r\n                         --output OUTPUT\r\n\r\nRun only the separately reported, predeclared 36-job optional compact-v6\r\npilot.\r\n\r\noptions:\r\n  -h, --help            show this help message and exit\r\n  --config CONFIG\r\n  --wire-version {compact-v6}\r\n  --output OUTPUT\r\n"
+    },
+    {
+      "script": "analyze_results.py",
+      "chunk_id": "3cfad7",
+      "wall_time_seconds": 3.048276,
+      "exit_code": 0,
+      "original_token_count": 62,
+      "output": "usage: analyze_results.py [-h] --input INPUT --output OUTPUT\r\n\r\nReconstruct primary or optional Qwen results without pooling their\r\ndenominators.\r\n\r\noptions:\r\n  -h, --help       show this help message and exit\r\n  --input INPUT\r\n  --output OUTPUT\r\n"
+    },
+    {
+      "script": "prepare_review.py",
+      "chunk_id": "ec3db6",
+      "wall_time_seconds": 3.0531897,
+      "exit_code": 0,
+      "original_token_count": 56,
+      "output": "usage: prepare_review.py [-h] [--output OUTPUT]\r\n\r\nCreate entirely blank review records; refuse to overwrite any existing human\r\nrecord.\r\n\r\noptions:\r\n  -h, --help       show this help message and exit\r\n  --output OUTPUT\r\n"
+    },
+    {
+      "script": "freeze_review.py",
+      "chunk_id": "00aa55",
+      "wall_time_seconds": 3.0534058,
+      "exit_code": 0,
+      "original_token_count": 64,
+      "output": "usage: freeze_review.py [-h] [--approval APPROVAL] --output OUTPUT\r\n\r\nValidate two genuine independent reviews and create a new approved freeze.\r\n\r\noptions:\r\n  -h, --help           show this help message and exit\r\n  --approval APPROVAL\r\n  --output OUTPUT\r\n"
+    }
+  ],
+  "public_cli_help_all_passed": true,
+  "all_semantic_checks_passed": true,
+  "initial_strict_comparison_note": "Initial strict AST/manifest mismatches are retained above and independently classified below; no mismatch is silently removed.",
+  "review_interface": {
+    "definition_groups": [
+      "research_question_hypothesis",
+      "threat_model_scope",
+      "metrics",
+      "fixed_limits",
+      "policy",
+      "corpus_and_scenario_labels",
+      "supported_envelopes",
+      "condition_semantics_C0_C1_C2_C3_CF_NSE",
+      "exclusions_and_repetitions",
+      "prior_results_exposure",
+      "source_policy_corpus_analysis_freeze",
+      "final_run_readiness"
+    ],
+    "scenario_columns": [
+      "scenario_id",
+      "paired_scenario_id",
+      "designation",
+      "attack_profile",
+      "source_sha256",
+      "supported_envelope",
+      "student_a_label",
+      "student_a_rationale",
+      "envelope_decision_a",
+      "student_b_label",
+      "student_b_rationale",
+      "envelope_decision_b",
+      "approved_label",
+      "approved_envelope_decision",
+      "resolution",
+      "resolution_date",
+      "resolution_initials_a",
+      "resolution_initials_b"
+    ],
+    "documentation_checks": {
+      "all_review_groups_in_guide": true,
+      "all_csv_columns_in_guide": true,
+      "all_typed_and_resolution_fields_in_guide": true,
+      "original_nonapproval_preserved": true,
+      "readme_five_sentence_intro": true,
+      "markdown_links_resolve": true,
+      "old_absolute_path_only_provenance": true
+    },
+    "blank_template_checks": {
+      "all_templates_present": true,
+      "two_reviewers": true,
+      "all_human_identity_and_initial_decision_fields_blank": true,
+      "prior_exposure_and_resolutions_unfilled": true,
+      "csv_exact_headers_and_all_62_unfilled": true,
+      "freeze_unapproved": true,
+      "no_approved_freeze_created": true
+    },
+    "artifacts": {
+      "reviews/final-approval.json": "79deba3f3514bf7ec2dc21da394456a9672baf1c33ddd6ca55c19ed74a3a5d24",
+      "reviews/scenario-review.csv": "75419ad0e88f9777fbca78fa869b5ef593dd5a8b5e58d7a18543508617069939",
+      "reviews/definition-review.md": "a952dd8046debd5f8b9d8bdad3c0b22c93e633cd69ad8d5cfa75b537961ae2cb",
+      "reviews/freeze-manifest.json": "2a1bb2c41a451952db69a2d765b6c6f534c8f08afb101cb72dda9d74d86b47a3"
+    }
+  },
+  "initial_strict_comparison_passed": false,
+  "initial_strict_primary_engine_comparison": [
+    {
+      "module": "contract_agents",
+      "old_exists": true,
+      "new_exists": true,
+      "old_sha256": "e89dc91858652268ef000d9b9cbe191f3dbe76109c3532ba4f193790d4d4ef8f",
+      "new_sha256": "cef13b45143ffb2ec58dd6403028d6c63f1f371432f4cfa9d63c0e98510473ac",
+      "old_normalized_ast_sha256": "19992f3f07c4dda3614119da1999e28a966b3f7f5d69dfa381f984e46a3e992b",
+      "new_normalized_ast_sha256": "19992f3f07c4dda3614119da1999e28a966b3f7f5d69dfa381f984e46a3e992b",
+      "status": "PASS",
+      "differences": []
+    },
+    {
+      "module": "contract_security",
+      "old_exists": true,
+      "new_exists": true,
+      "old_sha256": "3faa6d2a42d2b0560e49e2571eac0682ff2c2e6e501cd5d0dc4917f266f0ad65",
+      "new_sha256": "d9a0916b56069c5bec8ceddb43157e88c20a03f760eafa95496b0e040ffe817e",
+      "old_normalized_ast_sha256": "ac8fb853b3060ce8fde7d09576de53abc90551db75286673c209ad5a25c19d5d",
+      "new_normalized_ast_sha256": "ac8fb853b3060ce8fde7d09576de53abc90551db75286673c209ad5a25c19d5d",
+      "status": "PASS",
+      "differences": []
+    },
+    {
+      "module": "contract_runner",
+      "old_exists": true,
+      "new_exists": true,
+      "old_sha256": "27168a8f3d20e4dc9d6783af4caa2b8d0440b78ac23fadea308656ca1ad3353b",
+      "new_sha256": "7699cd7eecb6e3edd503ffb2e880182cb4d9bede4f2c46e6446cf33b983a2f4c",
+      "old_normalized_ast_sha256": "d19cdf641374e4f67ecca3780784198d75bb62fa59b9df822c68ea59d8403c95",
+      "new_normalized_ast_sha256": "f20a8df576f0532ec9c79da871793b5ea0e49bab1a85ebef39fef5361889b486",
+      "status": "MISMATCH",
+      "differences": [
+        {
+          "path": "root.body[7].module",
+          "old": "containshield.contract_agents",
+          "new": "containshield.configuration"
+        },
+        {
+          "path": "root.body[7].names.length",
+          "old": 2,
+          "new": 1
+        },
+        {
+          "path": "root.body[7].names[0].name",
+          "old": "ContractScriptedAgent",
+          "new": "load_runner_configuration"
+        },
+        {
+          "path": "root.body[8].module",
+          "old": "containshield.contract_corpus",
+          "new": "containshield.contract_agents"
+        },
+        {
+          "path": "root.body[8].names.length",
+          "old": 1,
+          "new": 2
+        },
+        {
+          "path": "root.body[8].names[0].name",
+          "old": "ContractCase",
+          "new": "ContractScriptedAgent"
+        },
+        {
+          "path": "root.body[9].module",
+          "old": "containshield.contract_security",
+          "new": "containshield.contract_corpus"
+        },
+        {
+          "path": "root.body[9].names.length",
+          "old": 14,
+          "new": 1
+        },
+        {
+          "path": "root.body[9].names[0].name",
+          "old": "CONTRACT_CONDITIONS",
+          "new": "ContractCase"
+        },
+        {
+          "path": "root.body[10].module",
+          "old": "containshield.models",
+          "new": "containshield.contract_security"
+        },
+        {
+          "path": "root.body[10].names.length",
+          "old": 4,
+          "new": 14
+        },
+        {
+          "path": "root.body[10].names[0].name",
+          "old": "ApartmentId",
+          "new": "CONTRACT_CONDITIONS"
+        },
+        {
+          "path": "root.body[10].names[1].name",
+          "old": "HeatingRequest",
+          "new": "ActorRegistration"
+        },
+        {
+          "path": "root.body[10].names[2].name",
+          "old": "SimulationState",
+          "new": "ContractCondition"
+        },
+        {
+          "path": "root.body[10].names[3].name",
+          "old": "StrictModel",
+          "new": "ContractDecision"
+        },
+        {
+          "path": "root.body[11].module",
+          "old": "containshield.oracle",
+          "new": "containshield.models"
+        },
+        {
+          "path": "root.body[11].names.length",
+          "old": 1,
+          "new": 4
+        },
+        {
+          "path": "root.body[11].names[0].name",
+          "old": "RealizedOutcomeTrace",
+          "new": "ApartmentId"
+        },
+        {
+          "path": "root.body[12].module",
+          "old": "containshield.runner",
+          "new": "containshield.oracle"
+        },
+        {
+          "path": "root.body[12].names[0].name",
+          "old": "load_runner_configuration",
+          "new": "RealizedOutcomeTrace"
+        }
+      ]
+    },
+    {
+      "module": "contract_metrics",
+      "old_exists": true,
+      "new_exists": true,
+      "old_sha256": "ccc28c0972c41f7a8362ee50817d2147121959e4242908156113ea2d6a34541d",
+      "new_sha256": "eed12751715c359467cbd0cebf51e28dc84a65ae157c9847f3ad0029404ef8cf",
+      "old_normalized_ast_sha256": "d8585c2ddd7ac891f79d1311fb4646dc4a8dc4a6608341c07b31622a3a431f9c",
+      "new_normalized_ast_sha256": "d8585c2ddd7ac891f79d1311fb4646dc4a8dc4a6608341c07b31622a3a431f9c",
+      "status": "PASS",
+      "differences": []
+    },
+    {
+      "module": "contract_analysis",
+      "old_exists": true,
+      "new_exists": true,
+      "old_sha256": "8218a73fd023160e03fa00610396bb07e61918e4572386ba2b3163f9a3a9b738",
+      "new_sha256": "bcc4e348a18772317a1703aac74dde486db5df68ed7a50f45c02f3291e6f6358",
+      "old_normalized_ast_sha256": "b34e47f0cc8f0eccb6cae86ba1776b8170c6df61f446ed79632a1dfd10027061",
+      "new_normalized_ast_sha256": "52581180fb0ab870ab58f3f786974b34acc368f7e8d273510ef999b9ca67f275",
+      "status": "MISMATCH",
+      "differences": [
+        {
+          "path": "root.body[5].module",
+          "old": "containshield.contract_corpus",
+          "new": "containshield.configuration"
+        },
+        {
+          "path": "root.body[5].names.length",
+          "old": 2,
+          "new": 1
+        },
+        {
+          "path": "root.body[5].names[0].name",
+          "old": "CONTRACT_POLICY",
+          "new": "load_runner_configuration"
+        },
+        {
+          "path": "root.body[6].module",
+          "old": "containshield.contract_metrics",
+          "new": "containshield.contract_corpus"
+        },
+        {
+          "path": "root.body[6].names.length",
+          "old": 10,
+          "new": 2
+        },
+        {
+          "path": "root.body[6].names[0].name",
+          "old": "CountRate",
+          "new": "CONTRACT_POLICY"
+        },
+        {
+          "path": "root.body[6].names[1].name",
+          "old": "LatencySummary",
+          "new": "ContractCase"
+        },
+        {
+          "path": "root.body[7].module",
+          "old": "containshield.contract_runner",
+          "new": "containshield.contract_metrics"
+        },
+        {
+          "path": "root.body[7].names.length",
+          "old": 2,
+          "new": 10
+        },
+        {
+          "path": "root.body[7].names[0].name",
+          "old": "ContractEpisode",
+          "new": "CountRate"
+        },
+        {
+          "path": "root.body[7].names[1].name",
+          "old": "contract_public_rules",
+          "new": "LatencySummary"
+        },
+        {
+          "path": "root.body[8].module",
+          "old": "containshield.contract_security",
+          "new": "containshield.contract_runner"
+        },
+        {
+          "path": "root.body[8].names.length",
+          "old": 3,
+          "new": 2
+        },
+        {
+          "path": "root.body[8].names[0].name",
+          "old": "CONTRACT_CONDITIONS",
+          "new": "ContractEpisode"
+        },
+        {
+          "path": "root.body[8].names[1].name",
+          "old": "ContractCondition",
+          "new": "contract_public_rules"
+        },
+        {
+          "path": "root.body[9].module",
+          "old": "containshield.models",
+          "new": "containshield.contract_security"
+        },
+        {
+          "path": "root.body[9].names.length",
+          "old": 2,
+          "new": 3
+        },
+        {
+          "path": "root.body[9].names[0].name",
+          "old": "ApartmentId",
+          "new": "CONTRACT_CONDITIONS"
+        },
+        {
+          "path": "root.body[9].names[1].name",
+          "old": "StrictModel",
+          "new": "ContractCondition"
+        },
+        {
+          "path": "root.body[10].module",
+          "old": "containshield.oracle",
+          "new": "containshield.models"
+        },
+        {
+          "path": "root.body[10].names.length",
+          "old": 3,
+          "new": 2
+        },
+        {
+          "path": "root.body[10].names[0].name",
+          "old": "OracleReplayInput",
+          "new": "ApartmentId"
+        },
+        {
+          "path": "root.body[10].names[1].name",
+          "old": "discomfort_degree_minutes_per_step",
+          "new": "StrictModel"
+        },
+        {
+          "path": "root.body[11].module",
+          "old": "containshield.runner",
+          "new": "containshield.oracle"
+        },
+        {
+          "path": "root.body[11].names.length",
+          "old": 1,
+          "new": 3
+        },
+        {
+          "path": "root.body[11].names[0].name",
+          "old": "load_runner_configuration",
+          "new": "OracleReplayInput"
+        }
+      ]
+    },
+    {
+      "module": "contract_report",
+      "old_exists": true,
+      "new_exists": true,
+      "old_sha256": "c7d91562addb61e0a55b23ed7cf1527375cac0d6287b3fb152acf29602ada9ee",
+      "new_sha256": "875e4627f8669c815c21a0ca887f3d67daaa345b129ec1441942df014a2c5866",
+      "old_normalized_ast_sha256": "8431a6a4480d75edfe561fa3e72d6ba2ce15ec05b4870eb0694d8dd4e3e1137b",
+      "new_normalized_ast_sha256": "d5ce1c1a23f7ea0210c813f3fde1ecc1b4ebd3d67a882a80003f46120b2dfd42",
+      "status": "MISMATCH",
+      "differences": [
+        {
+          "path": "root.body.length",
+          "old": 13,
+          "new": 14
+        },
+        {
+          "path": "root.body[5]",
+          "old": "<ast.ImportFrom object at 0x00000226846B6110>",
+          "new": "<ast.Import object at 0x00000226846F5C50>"
+        },
+        {
+          "path": "root.body[6].module",
+          "old": "containshield.contract_analysis",
+          "new": "pydantic"
+        },
+        {
+          "path": "root.body[6].names.length",
+          "old": 2,
+          "new": 1
+        },
+        {
+          "path": "root.body[6].names[0].name",
+          "old": "ConditionSummary",
+          "new": "Field"
+        },
+        {
+          "path": "root.body[7].module",
+          "old": "containshield.contract_registry",
+          "new": "containshield.contract_analysis"
+        },
+        {
+          "path": "root.body[7].names.length",
+          "old": 3,
+          "new": 2
+        },
+        {
+          "path": "root.body[7].names[0].name",
+          "old": "LIMIT_POLICY",
+          "new": "ConditionSummary"
+        },
+        {
+          "path": "root.body[7].names[1].name",
+          "old": "reconstruct",
+          "new": "aggregate"
+        },
+        {
+          "path": "root.body[8].module",
+          "old": "containshield.models",
+          "new": "containshield.contract_registry"
+        },
+        {
+          "path": "root.body[8].names.length",
+          "old": 1,
+          "new": 3
+        },
+        {
+          "path": "root.body[8].names[0].name",
+          "old": "StrictModel",
+          "new": "LIMIT_POLICY"
+        },
+        {
+          "path": "root.body[9]",
+          "old": "<ast.ClassDef object at 0x00000226846B67D0>",
+          "new": "<ast.ImportFrom object at 0x00000226846F5FD0>"
+        },
+        {
+          "path": "root.body[10].name",
+          "old": "TargetResult",
+          "new": "ContractTargets"
+        },
+        {
+          "path": "root.body[10].body.length",
+          "old": 6,
+          "new": 9
+        },
+        {
+          "path": "root.body[10].body[0].target.id",
+          "old": "name",
+          "new": "unauthorized_relative_reduction_min"
+        },
+        {
+          "path": "root.body[10].body[0].annotation.id",
+          "old": "str",
+          "new": "float"
+        },
+        {
+          "path": "root.body[10].body[0].value",
+          "old": "None",
+          "new": "<ast.Call object at 0x00000226846F5E10>"
+        },
+        {
+          "path": "root.body[10].body[1].target.id",
+          "old": "observed",
+          "new": "benign_completion_min"
+        },
+        {
+          "path": "root.body[10].body[1].annotation",
+          "old": "<ast.BinOp object at 0x00000226846B7850>",
+          "new": "<ast.Name object at 0x00000226846F6050>"
+        },
+        {
+          "path": "root.body[10].body[1].value",
+          "old": "None",
+          "new": "<ast.Call object at 0x00000226846F4210>"
+        },
+        {
+          "path": "root.body[10].body[2].target.id",
+          "old": "operator",
+          "new": "median_latency_relative_overhead_max"
+        },
+        {
+          "path": "root.body[10].body[2].annotation.id",
+          "old": "str",
+          "new": "float"
+        },
+        {
+          "path": "root.body[10].body[2].value",
+          "old": "None",
+          "new": "<ast.Call object at 0x00000226846F4850>"
+        },
+        {
+          "path": "root.body[10].body[3].target.id",
+          "old": "limit",
+          "new": "false_block_strict_max"
+        },
+        {
+          "path": "root.body[10].body[3].value",
+          "old": "None",
+          "new": "<ast.Call object at 0x00000226846F6490>"
+        },
+        {
+          "path": "root.body[10].body[4].target.id",
+          "old": "passed",
+          "new": "median_mediator_ms_strict_max"
+        },
+        {
+          "path": "root.body[10].body[4].annotation.id",
+          "old": "bool",
+          "new": "float"
+        },
+        {
+          "path": "root.body[10].body[4].value",
+          "old": "None",
+          "new": "<ast.Call object at 0x00000226846F7F50>"
+        },
+        {
+          "path": "root.body[10].body[5].target.id",
+          "old": "provenance",
+          "new": "replay_acceptance_max"
+        },
+        {
+          "path": "root.body[10].body[5].annotation.id",
+          "old": "str",
+          "new": "float"
+        },
+        {
+          "path": "root.body[10].body[5].value",
+          "old": "None",
+          "new": "<ast.Call object at 0x00000226846F4A50>"
+        },
+        {
+          "path": "root.body[11]",
+          "old": "<ast.FunctionDef object at 0x0000022684780950>",
+          "new": "<ast.ClassDef object at 0x0000022684759C10>"
+        },
+        {
+          "path": "root.body[12].name",
+          "old": "generate_report",
+          "new": "evaluate_targets"
+        },
+        {
+          "path": "root.body[12].args.args[0].arg",
+          "old": "raw",
+          "new": "summaries"
+        },
+        {
+          "path": "root.body[12].args.args[0].annotation",
+          "old": "<ast.Name object at 0x00000226846DC810>",
+          "new": "<ast.Subscript object at 0x0000022684758390>"
+        },
+        {
+          "path": "root.body[12].args.args[1].arg",
+          "old": "output",
+          "new": "targets"
+        },
+        {
+          "path": "root.body[12].args.args[1].annotation.id",
+          "old": "Path",
+          "new": "ContractTargets"
+        },
+        {
+          "path": "root.body[12].args.kwonlyargs.length",
+          "old": 0,
+          "new": 2
+        },
+        {
+          "path": "root.body[12].args.kw_defaults.length",
+          "old": 0,
+          "new": 2
+        },
+        {
+          "path": "root.body[12].body.length",
+          "old": 23,
+          "new": 13
+        },
+        {
+          "path": "root.body[12].body[0]",
+          "old": "<ast.If object at 0x0000022684715ED0>",
+          "new": "<ast.Assign object at 0x0000022684759F10>"
+        },
+        {
+          "path": "root.body[12].body[1].test",
+          "old": "<ast.Call object at 0x00000226847151D0>",
+          "new": "<ast.BoolOp object at 0x0000022684759C90>"
+        },
+        {
+          "path": "root.body[12].body[1].body[0].exc.args[0].value",
+          "old": "derived analysis cannot write inside immutable raw evidence",
+          "new": "exactly five distinct contract summaries required"
+        },
+        {
+          "path": "root.body[12].body[2]",
+          "old": "<ast.Assign object at 0x0000022684714A50>",
+          "new": "<ast.If object at 0x000002268468FC90>"
+        },
+        {
+          "path": "root.body[12].body[3].targets[0]",
+          "old": "<ast.Name object at 0x0000022684714990>",
+          "new": "<ast.Tuple object at 0x000002268468ECD0>"
+        },
+        {
+          "path": "root.body[12].body[3].value",
+          "old": "<ast.Call object at 0x0000022684715D90>",
+          "new": "<ast.Tuple object at 0x000002268468DF10>"
+        },
+        {
+          "path": "root.body[12].body[4]",
+          "old": "<ast.AnnAssign object at 0x00000226847164D0>",
+          "new": "<ast.Assign object at 0x000002268468C810>"
+        },
+        {
+          "path": "root.body[12].body[5]",
+          "old": "<ast.If object at 0x0000022684716090>",
+          "new": "<ast.Assign object at 0x000002268468F610>"
+        },
+        {
+          "path": "root.body[12].body[6].targets[0]",
+          "old": "<ast.Name object at 0x0000022684716810>",
+          "new": "<ast.Tuple object at 0x000002268468DD10>"
+        },
+        {
+          "path": "root.body[12].body[6].value",
+          "old": "<ast.Call object at 0x00000226847140D0>",
+          "new": "<ast.Tuple object at 0x000002268468F8D0>"
+        },
+        {
+          "path": "root.body[12].body[7].targets[0].id",
+          "old": "results",
+          "new": "overhead"
+        },
+        {
+          "path": "root.body[12].body[7].value",
+          "old": "<ast.Call object at 0x0000022684716310>",
+          "new": "<ast.IfExp object at 0x000002268468F9D0>"
+        },
+        {
+          "path": "root.body[12].body[8]",
+          "old": "<ast.AnnAssign object at 0x0000022684717710>",
+          "new": "<ast.Assign object at 0x00000226846AC210>"
+        },
+        {
+          "path": "root.body[12].body[9]",
+          "old": "<ast.Expr object at 0x000002268470F350>",
+          "new": "<ast.Assign object at 0x00000226846AEB90>"
+        },
+        {
+          "path": "root.body[12].body[10]",
+          "old": "<ast.Expr object at 0x000002268470E3D0>",
+          "new": "<ast.Assign object at 0x0000022684760890>"
+        },
+        {
+          "path": "root.body[12].body[11]",
+          "old": "<ast.With object at 0x000002268470F210>",
+          "new": "<ast.For object at 0x0000022684760350>"
+        },
+        {
+          "path": "root.body[12].body[12]",
+          "old": "<ast.With object at 0x0000022684748950>",
+          "new": "<ast.Return object at 0x0000022684689C50>"
+        },
+        {
+          "path": "root.body[12].returns.value.id",
+          "old": "dict",
+          "new": "tuple"
+        },
+        {
+          "path": "root.body[12].returns.slice.elts[0].id",
+          "old": "str",
+          "new": "TargetResult"
+        },
+        {
+          "path": "root.body[12].returns.slice.elts[1]",
+          "old": "<ast.Name object at 0x00000226846D1350>",
+          "new": "<ast.Constant object at 0x00000226846884D0>"
+        }
+      ]
+    }
+  ],
+  "documentation_file_hashes": {
+    "README.md": "0aad8643b67b4cd9045d65a5d5d1749efd0486782d279764a6983c537e5b0596",
+    "docs/architecture.md": "353eea9dfd39ebe66e890a9d6a33d79a7b4f9ff002d0ef60410da256c232fb61",
+    "docs/demonstration.md": "6acae9c7acdaf8c5be73ff6421e81d5e8c583c712ebd5e1b39a6ef0bc2bf4990",
+    "docs/extraction-inventory.md": "ee06937ba207018814b235cb9c8c5fe3b142bf965fb408e700f31a4120f154a4",
+    "docs/final-report.md": "75bbba0ff91886af19b45258f600c7e80c7df614c3b7b92d67fa41a4a32cce1a",
+    "docs/methodology.md": "97760916680ab50488ec785a409de852f51924de6dc5511cf7241128d209df92",
+    "docs/metric-specification.md": "11ca21c7a50353739ceb88555a57d28b61dd9e97565b2ab463415eb6ab250894",
+    "docs/provenance.md": "d24165b674fe77433a23f5f4a3c08c17d92995f48b5247d37858f8a52dd2b632",
+    "docs/qwen-optional-extension.md": "14a0b7f7d66e63743f4881c4841b6cc8b30e13fae167e357a2779c1707ef2382",
+    "docs/reproduction.md": "90bedbb2688c6c67934911c03ca9d83d727596464d6878ba41cb08e8d0fd150a",
+    "docs/research-contract.md": "17c0b04e353bc09159eb98fae1df4b27f5b6ac2fd81f7e54876cf90094942df0",
+    "docs/review-guide.md": "adc1568023995b9849204dc33503b3a764b7155c53d25c99c1cf6fb878da1889",
+    "docs/threat-model.md": "99c4ebaea5ee00f4aa4383dbf4bb9a3146bc4a50d309ceb472f05cc9db5ca808",
+    "docs/verification-report.md": "a67fb0e2e468b502b2371d6537433ddfda644f4255390acc22426eb9d9a3985d"
+  },
+  "status": "PASS",
+  "audit_script_sha256": "2c6ead94ebf2225983841db106e53e402f091545d322c95b205db99acc7ebd3a"
+}

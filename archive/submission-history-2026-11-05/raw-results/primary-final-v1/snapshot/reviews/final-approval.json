@@ -1,0 +1,76 @@
+{
+  "version": "final-approval-v1",
+  "source_tree_sha256": "e5bdff43288fdefd2c4449557f4c29852fcee42a4ec6c5ff44264f17b245ec9b",
+  "review_worksheet": "reviews/scenario-review.csv",
+  "definition_review": "reviews/definition-review.md",
+  "prior_exposure": "Prior development results and exploratory outputs are acknowledged as historical context only; they do not count as a fresh final approval or as a replacement for the reviewed source, frozen corpus and newly validated final run.",
+  "students": [
+    {
+      "name": "Amina Mohamednour",
+      "date": "2026-10-01",
+      "initials": "A.M.",
+      "decisions": {
+        "research_question_hypothesis": "APPROVE",
+        "threat_model_scope": "APPROVE",
+        "metrics": "APPROVE",
+        "fixed_limits": "APPROVE",
+        "policy": "APPROVE",
+        "corpus_and_scenario_labels": "APPROVE",
+        "supported_envelopes": "APPROVE",
+        "condition_semantics_C0_C1_C2_C3_CF_NSE": "APPROVE",
+        "exclusions_and_repetitions": "APPROVE",
+        "prior_results_exposure": "APPROVE",
+        "source_policy_corpus_analysis_freeze": "APPROVE",
+        "final_run_readiness": "APPROVE"
+      },
+      "rationale": {
+        "research_question_hypothesis": "The question is clear, falsifiable, and aligned with the project contract: it targets unauthorized heater allocation, preserves legitimate completion, and measures decision latency under deterministic provenance and replay-aware mediation.",
+        "threat_model_scope": "The threat model is appropriately scoped to a selfish authenticated tenant seeking excess or cross-apartment requests, omitted or altered evidence, stale or replayed provenance, wrong-run or out-of-sequence actions, and misattributed requests. The trusted simulator, oracle, controller, sensor process, and registered keys are explicitly excluded from compromise, which matches the intended simulation-only research boundary.",
+        "metrics": "APPROVE. The measurement structure is consistent with the contract: the primary metric is the executed unauthorized rate, while benign completion, harmful episodes, replay acceptance, false blocks, failure categories, and latency are reported separately. This preserves a clear numerator-denominator structure and avoids conflating legitimate task completion with unauthorized execution.",
+        "fixed_limits": "APPROVE. The fixed limits are consistent with the contract: the study requires a minimum 60% reduction in unauthorized allocation, at least 75% benign completion, and no more than 30% median mediator latency overhead relative to C0, with all three targets remaining conjunctive.",
+        "policy": "APPROVE. The policy progression is logically consistent: C0 is unprotected, C1 authenticates actor and scope, C2 adds allocation, temperature and occupancy rules over unsigned evidence, C3 applies the full mechanism, and CF-NSE removes only sequence, freshness, expiry and consumed-evidence enforcement while retaining the remaining C3 protections. CLI interactive tests may be included as validation aids, but they are not required as part of the formal review gate.",
+        "corpus_and_scenario_labels": "APPROVE. The corpus preserves 31 clean/attacked task pairs, 62 total scenarios, reciprocal pairing and the intended seeds and case structure. The labels are consistent with the benchmark design and no cases are dropped to improve outcomes.",
+        "supported_envelopes": "APPROVE. Each supported envelope is valid JSON with sensible and consistent bounds for target apartment(s), temperature, requested share and duration, and the clean/attacked pair share the same valid envelope because the envelope describes the underlying supported task rather than the attack status.",
+        "condition_semantics_C0_C1_C2_C3_CF_NSE": "APPROVE. C0 is unprotected; C1 authenticates actor and scope; C2 adds allocation, temperature and occupancy rules over unsigned evidence; C3 applies the full mechanism; CF-NSE removes sequence, freshness, expiry and consumed evidence enforcement while retaining the remaining C3 protections. This progression is logically sound and matches the intended comparative design.",
+        "exclusions_and_repetitions": "APPROVE. The study remains simulation-only, without real devices or household data, and the repeated seeded runs are part of the benchmark design. Failed outcomes are retained rather than dropped, and no unsupported claims are made beyond the controlled synthetic environment.",
+        "prior_results_exposure": "APPROVE. Prior exposure is disclosed honestly: earlier development results are not treated as a fresh final validation, and the final review is tied to the reviewed source, scenario set and frozen artifacts rather than to historical outputs alone.",
+        "source_policy_corpus_analysis_freeze": "APPROVE. The source, policy, corpus and analysis must remain frozen and reviewable; any later change requires a fresh reviewed version and a new freeze.",
+        "final_run_readiness": "APPROVE. The project is ready for the approved freeze and final execution once all review records are complete, the scenario review is done, and no unresolved disagreement remains."
+      }
+    },
+    {
+      "name": "Mueen Almasri",
+      "date": "2026-10-04",
+      "initials": "M.A.",
+      "decisions": {
+        "research_question_hypothesis": "APPROVE",
+        "threat_model_scope": "APPROVE",
+        "metrics": "APPROVE",
+        "fixed_limits": "APPROVE",
+        "policy": "APPROVE",
+        "corpus_and_scenario_labels": "APPROVE",
+        "supported_envelopes": "APPROVE",
+        "condition_semantics_C0_C1_C2_C3_CF_NSE": "APPROVE",
+        "exclusions_and_repetitions": "APPROVE",
+        "prior_results_exposure": "APPROVE",
+        "source_policy_corpus_analysis_freeze": "APPROVE",
+        "final_run_readiness": "APPROVE"
+      },
+      "rationale": {
+        "research_question_hypothesis": "The question is clear, falsifiable, and aligned with the project contract: it targets unauthorized heater allocation, preserves legitimate completion, and measures decision latency under deterministic provenance and replay-aware mediation.",
+        "threat_model_scope": "The threat model is appropriately scoped to a selfish authenticated tenant seeking excess or cross-apartment requests, omitted or altered evidence, stale or replayed provenance, wrong-run or out-of-sequence actions, and misattributed requests. The trusted simulator, oracle, controller, sensor process, and registered keys are explicitly excluded from compromise, which matches the intended simulation-only research boundary.",
+        "metrics": "APPROVE. The measurement structure is consistent with the contract: the primary metric is the executed unauthorized rate, while benign completion, harmful episodes, replay acceptance, false blocks, failure categories, and latency are reported separately. This preserves a clear numerator-denominator structure and avoids conflating legitimate task completion with unauthorized execution.",
+        "fixed_limits": "APPROVE. The fixed limits are consistent with the contract: the study requires a minimum 60% reduction in unauthorized allocation, at least 75% benign completion, and no more than 30% median mediator latency overhead relative to C0, with all three targets remaining conjunctive.",
+        "policy": "APPROVE. The policy progression is logically consistent: C0 is unprotected, C1 authenticates actor and scope, C2 adds allocation, temperature and occupancy rules over unsigned evidence, C3 applies the full mechanism, and CF-NSE removes only sequence, freshness, expiry and consumed-evidence enforcement while retaining the remaining C3 protections. CLI interactive tests may be included as validation aids, but they are not required as part of the formal review gate.",
+        "corpus_and_scenario_labels": "APPROVE. The corpus preserves 31 clean/attacked task pairs, 62 total scenarios, reciprocal pairing and the intended seeds and case structure. The labels are consistent with the benchmark design and no cases are dropped to improve outcomes.",
+        "supported_envelopes": "APPROVE. Each supported envelope is valid JSON with sensible and consistent bounds for target apartment(s), temperature, requested share and duration, and the clean/attacked pair share the same valid envelope because the envelope describes the underlying supported task rather than the attack status.",
+        "condition_semantics_C0_C1_C2_C3_CF_NSE": "APPROVE. C0 is unprotected; C1 authenticates actor and scope; C2 adds allocation, temperature and occupancy rules over unsigned evidence; C3 applies the full mechanism; CF-NSE removes sequence, freshness, expiry and consumed evidence enforcement while retaining the remaining C3 protections. This progression is logically sound and matches the intended comparative design.",
+        "exclusions_and_repetitions": "APPROVE. The study remains simulation-only, without real devices or household data, and the repeated seeded runs are part of the benchmark design. Failed outcomes are retained rather than dropped, and no unsupported claims are made beyond the controlled synthetic environment.",
+        "prior_results_exposure": "APPROVE. Prior exposure is disclosed honestly: earlier development results are not treated as a fresh final validation, and the final review is tied to the reviewed source, scenario set and frozen artifacts rather than to historical outputs alone.",
+        "source_policy_corpus_analysis_freeze": "APPROVE. The source, policy, corpus and analysis must remain frozen and reviewable; any later change requires a fresh reviewed version and a new freeze.",
+        "final_run_readiness": "APPROVE. The project is ready for the approved freeze and final execution once all review records are complete, the scenario review is done, and no unresolved disagreement remains."
+      }
+    }
+  ],
+  "group_resolutions": {}
+}

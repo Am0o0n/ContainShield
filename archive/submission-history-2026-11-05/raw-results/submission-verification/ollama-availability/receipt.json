@@ -1,0 +1,12 @@
+{
+  "checked_at": "2026-09-28T08:19:01.269412+00:00",
+  "request": "GET http://127.0.0.1:11434/api/tags",
+  "generation_requested": false,
+  "available": true,
+  "matching_models": [
+    {
+      "name": "qwen3:4b",
+      "digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7"
+    }
+  ]
+}

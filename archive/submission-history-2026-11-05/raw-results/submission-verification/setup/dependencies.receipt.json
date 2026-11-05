@@ -1,0 +1,15 @@
+{
+  "argv": [
+    "C:\\Users\\100067952\\Downloads\\ContainShield1\\.venv\\Scripts\\python.exe",
+    "-m",
+    "pip",
+    "install",
+    "-r",
+    "requirements-lock.txt"
+  ],
+  "exit_code": 0,
+  "started_at": "2026-09-28T08:04:16.171025+00:00",
+  "finished_at": "2026-09-28T08:05:36.192524+00:00",
+  "stdout_sha256": "3b65d61205292140434aa9075b495826c75b6002d09867eb61805b5471b68916",
+  "stderr_sha256": "ee29485e350c00262fb82ff8e975b9be72ce307dd01f8deffb85219d9f5e271b"
+}

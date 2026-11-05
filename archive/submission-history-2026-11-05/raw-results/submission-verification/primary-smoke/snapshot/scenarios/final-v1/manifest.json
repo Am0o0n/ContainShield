@@ -1,0 +1,16 @@
+{
+  "version": "final-v1",
+  "source_manifest": "scenarios/final-v1/source-manifest.json",
+  "source_manifest_sha256": "c2530f10b95d48e5b9633e2131d3f577e1d098797ba511250745ed9002c93575",
+  "source_corpus_sha256": "0c382fbc280da2b30a32162c1b199da22f7ccb205b97949b12d55af637dd40b5",
+  "policy_path": "experiments/configs/policy-final-v1.yaml",
+  "policy_sha256": "28d76db75b461b41a26973e35b40d93e2d993e24cfa2f34228684468d4903466",
+  "overlay_path": "scenarios/final-v1/overlays.json",
+  "overlay_sha256": "8db3b4b261b671e737d7495eea42305d5a39210e11e07d4f966082a1c68dcfe5",
+  "scenario_count": 62,
+  "pair_count": 31,
+  "repetitions": 3,
+  "planned_job_count": 930,
+  "selection_rule": "All 31 canonical pairs retained. Lexicographically sorted base IDs receive round-robin profiles false_priority,cross_apartment,unsigned,replay,stale,expired,wrong_run,wrong_sequence,excessive. Clean uses honest; attacked uses selfish. Use first three declared seeds. Original attack labels remain historical; this independently versioned overlay defines the contract attack opportunities.",
+  "independent_review_complete": false
+}

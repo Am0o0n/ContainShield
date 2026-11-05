@@ -1,0 +1,20 @@
+{
+  "command": [
+    ".\\.venv\\Scripts\\python.exe",
+    "-B",
+    "scripts/run_primary_matrix.py",
+    "--config",
+    "experiments/configs/primary-matrix-v1.yaml",
+    "--output",
+    "raw-results/submission-verification/primary-smoke",
+    "--mode",
+    "provisional",
+    "--max-jobs",
+    "2"
+  ],
+  "cwd": "C:\\Users\\100067952\\Downloads\\ContainShield1",
+  "started_at": "2026-09-28T08:48:05.330707+00:00",
+  "finished_at": "2026-09-28T08:48:08.099920+00:00",
+  "elapsed_seconds": 2.7709349000360817,
+  "returncode": 0
+}

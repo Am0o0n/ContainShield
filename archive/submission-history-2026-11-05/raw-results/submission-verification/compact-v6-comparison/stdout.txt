@@ -1,0 +1,1 @@
+{"payload_cases": 144, "mock_sequences": 6, "all_identical": true, "real_model_calls": 0}

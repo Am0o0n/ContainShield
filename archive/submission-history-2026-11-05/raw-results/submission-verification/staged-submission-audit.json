@@ -1,0 +1,9 @@
+{
+  "status": "PASS",
+  "staged_files": 192,
+  "total_bytes": 3304102,
+  "index_bytes_match_worktree": true,
+  "retained_inventory_matches_index": true,
+  "forbidden_files_or_detected_secret_material": [],
+  "scope": "File-category audit and known private-key/token signatures, plus review of retained configs; ephemeral generated public signing evidence is intentional."
+}

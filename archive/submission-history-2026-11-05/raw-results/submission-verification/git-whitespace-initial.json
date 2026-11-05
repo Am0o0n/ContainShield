@@ -1,0 +1,14 @@
+{
+  "command": [
+    "git",
+    "diff",
+    "--cached",
+    "--check"
+  ],
+  "returncode": 1,
+  "observed_findings": [
+    "src/containshield/configuration.py:60: new blank line at EOF.",
+    "src/containshield/provenance.py:65: new blank line at EOF."
+  ],
+  "preserved_from_observed_tool_output": true
+}

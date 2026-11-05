@@ -1,0 +1,579 @@
+I001 [*] Import block is un-sorted or un-formatted
+  --> src\containshield\contract_agents.py:3:1
+   |
+ 1 |   """Deterministic contract agents with a public, condition-free decision interface."""
+ 2 |
+ 3 | / from __future__ import annotations
+ 4 | |
+ 5 | | from typing import Literal
+ 6 | |
+ 7 | | from containshield.contract_security import ActorClaims, ContractSigner, SignedActorRequest
+ 8 | | from pydantic import Field
+ 9 | |
+10 | | from containshield.models import ApartmentId, HeatingRequest, SimulationState, StrictModel
+   | |__________________________________________________________________________________________^
+11 |
+12 |   AttackProfile = Literal[
+   |
+help: Organize imports
+   |
+6  |
+   - from containshield.contract_security import ActorClaims, ContractSigner, SignedActorRequest
+7  | from pydantic import Field
+8  |
+9  + from containshield.contract_security import ActorClaims, ContractSigner, SignedActorRequest
+10 | from containshield.models import ApartmentId, HeatingRequest, SimulationState, StrictModel
+   |
+
+I001 [*] Import block is un-sorted or un-formatted
+  --> src\containshield\contract_analysis.py:3:1
+   |
+ 1 |   """Reconstruct contract counts from raw physical records, never gateway verdicts."""
+ 2 |
+ 3 | / from __future__ import annotations
+ 4 | |
+ 5 | | from collections import Counter
+ 6 | | from collections.abc import Sequence
+ 7 | | from pathlib import Path
+ 8 | |
+ 9 | | from containshield.configuration import load_runner_configuration
+10 | | from containshield.contract_corpus import CONTRACT_POLICY, ContractCase
+11 | | from containshield.contract_metrics import (
+12 | |     CountRate,
+13 | |     LatencySummary,
+14 | |     RequestScore,
+15 | |     _verified,
+16 | |     audit_authorization,
+17 | |     false_block_rate,
+18 | |     replay_or_time_rate,
+19 | |     replay_rate,
+20 | |     summarize_latency,
+21 | |     unauthorized_rate,
+22 | | )
+23 | | from containshield.contract_runner import ContractEpisode, contract_public_rules
+24 | | from containshield.contract_security import (
+25 | |     CONTRACT_CONDITIONS,
+26 | |     ContractCondition,
+27 | |     canonical_sensor_claims,
+28 | | )
+29 | |
+30 | | from containshield.models import ApartmentId, StrictModel
+31 | | from containshield.oracle import (
+32 | |     OracleReplayInput,
+33 | |     discomfort_degree_minutes_per_step,
+34 | |     replay_matched_branches,
+35 | | )
+36 | | from containshield.simulator import ScenarioState, SharedHeaterSimulator, load_simulator_config
+   | |_______________________________________________________________________________________________^
+help: Organize imports
+   |
+28 | )
+   -
+29 | from containshield.models import ApartmentId, StrictModel
+   |
+
+I001 [*] Import block is un-sorted or un-formatted
+  --> src\containshield\contract_corpus.py:3:1
+   |
+ 1 |   """Hash-bound contract overlay retaining all 62 unchanged final scenarios."""
+ 2 |
+ 3 | / from __future__ import annotations
+ 4 | |
+ 5 | | import hashlib
+ 6 | | import json
+ 7 | | from pathlib import Path
+ 8 | | from typing import Literal
+ 9 | |
+10 | | from containshield.contract_agents import ATTACK_PROFILES, AgentRole, AttackProfile, PublicTask
+11 | | from pydantic import Field
+12 | |
+13 | | from containshield.corpus import CorpusManifest, load_verified_corpus
+14 | | from containshield.models import StrictModel
+15 | | from containshield.scenarios import ScenarioDefinition
+   | |______________________________________________________^
+16 |
+17 |   SOURCE_MANIFEST = "scenarios/final-v1/source-manifest.json"
+   |
+help: Organize imports
+   |
+9  |
+   - from containshield.contract_agents import ATTACK_PROFILES, AgentRole, AttackProfile, PublicTask
+10 | from pydantic import Field
+11 |
+12 + from containshield.contract_agents import ATTACK_PROFILES, AgentRole, AttackProfile, PublicTask
+13 | from containshield.corpus import CorpusManifest, load_verified_corpus
+   |
+
+I001 [*] Import block is un-sorted or un-formatted
+  --> src\containshield\contract_metrics.py:7:1
+   |
+ 5 |   """
+ 6 |
+ 7 | / from __future__ import annotations
+ 8 | |
+ 9 | | import math
+10 | | import statistics
+11 | | from collections.abc import Sequence
+12 | |
+13 | | from containshield.contract_security import (
+14 | |     DecisionContext,
+15 | |     PublicRegistry,
+16 | |     PublicSupportRules,
+17 | |     RequestPresentation,
+18 | |     canonical_actor_claims,
+19 | |     canonical_sensor_claims,
+20 | | )
+21 | | from cryptography.exceptions import InvalidSignature
+22 | | from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PublicKey
+23 | | from pydantic import Field, model_validator
+24 | |
+25 | | from containshield.models import SimulationState, StrictModel
+   | |_____________________________________________________________^
+help: Organize imports
+   |
+12 |
+13 + from cryptography.exceptions import InvalidSignature
+14 + from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PublicKey
+15 + from pydantic import Field, model_validator
+16 +
+17 | from containshield.contract_security import (
+--------------------------------------------------------------------------------
+24 | )
+   - from cryptography.exceptions import InvalidSignature
+   - from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PublicKey
+   - from pydantic import Field, model_validator
+   -
+25 | from containshield.models import SimulationState, StrictModel
+   |
+
+I001 [*] Import block is un-sorted or un-formatted
+  --> src\containshield\contract_registry.py:3:1
+   |
+ 1 |   """Immutable contract plan, append-only attempts, safe resume and source binding."""
+ 2 |
+ 3 | / from __future__ import annotations
+ 4 | |
+ 5 | | import hashlib
+ 6 | | import platform
+ 7 | | import subprocess
+ 8 | | import sys
+ 9 | | import traceback
+10 | | from datetime import UTC, datetime
+11 | | from importlib.metadata import version
+12 | | from pathlib import Path
+13 | | from typing import Literal
+14 | | from uuid import uuid4
+15 | |
+16 | | import yaml  # type: ignore[import-untyped]
+17 | | from containshield.contract_analysis import EpisodeScore, score_episode
+18 | | from containshield.contract_corpus import (
+19 | |     CONTRACT_MANIFEST,
+20 | |     CONTRACT_POLICY,
+21 | |     ContractCorpusManifest,
+22 | |     load_contract_corpus,
+23 | | )
+24 | | from containshield.contract_runner import ContractEpisode, run_contract_episode
+25 | | from containshield.contract_security import CONTRACT_CONDITIONS, ContractCondition
+26 | | from containshield.provenance import SourceFile, source_inventory
+27 | | from pydantic import Field
+28 | |
+29 | | from containshield.models import StrictModel
+   | |____________________________________________^
+30 |
+31 |   LIMIT_POLICY = "experiments/configs/primary-matrix-v1.yaml"
+   |
+help: Organize imports
+   |
+16 | import yaml  # type: ignore[import-untyped]
+17 + from pydantic import Field
+18 +
+19 | from containshield.contract_analysis import EpisodeScore, score_episode
+--------------------------------------------------------------------------------
+27 | from containshield.contract_security import CONTRACT_CONDITIONS, ContractCondition
+28 + from containshield.models import StrictModel
+29 | from containshield.provenance import SourceFile, source_inventory
+   - from pydantic import Field
+   -
+   - from containshield.models import StrictModel
+30 |
+   |
+
+I001 [*] Import block is un-sorted or un-formatted
+  --> src\containshield\contract_report.py:3:1
+   |
+ 1 |   """Frozen target evaluation and reproducible reports from verified raw records."""
+ 2 |
+ 3 | / from __future__ import annotations
+ 4 | |
+ 5 | | import csv
+ 6 | | import json
+ 7 | | from pathlib import Path
+ 8 | |
+ 9 | | import yaml  # type: ignore[import-untyped]
+10 | | from containshield.contract_analysis import ConditionSummary, aggregate
+11 | | from containshield.contract_registry import LIMIT_POLICY, reconstruct, sha
+12 | | from pydantic import Field
+13 | |
+14 | | from containshield.models import StrictModel
+   | |____________________________________________^
+help: Organize imports
+   |
+9  | import yaml  # type: ignore[import-untyped]
+10 + from pydantic import Field
+11 +
+12 | from containshield.contract_analysis import ConditionSummary, aggregate
+13 | from containshield.contract_registry import LIMIT_POLICY, reconstruct, sha
+   - from pydantic import Field
+   -
+14 | from containshield.models import StrictModel
+   |
+
+I001 [*] Import block is un-sorted or un-formatted
+  --> src\containshield\contract_review.py:3:1
+   |
+ 1 |   """Two independent typed human reviews, retained disagreements and explicit freezing."""
+ 2 |
+ 3 | / from __future__ import annotations
+ 4 | |
+ 5 | | import csv
+ 6 | | from datetime import date
+ 7 | | from pathlib import Path
+ 8 | | from typing import Literal
+ 9 | |
+10 | | from containshield.contract_corpus import load_contract_corpus
+11 | | from containshield.contract_registry import contract_inventory, sha, tree_hash
+12 | | from pydantic import Field
+13 | |
+14 | | from containshield.models import StrictModel
+   | |____________________________________________^
+15 |
+16 |   REVIEW_ITEMS = (
+   |
+help: Organize imports
+   |
+9  |
+10 + from pydantic import Field
+11 +
+12 | from containshield.contract_corpus import load_contract_corpus
+13 | from containshield.contract_registry import contract_inventory, sha, tree_hash
+   - from pydantic import Field
+   -
+14 | from containshield.models import StrictModel
+   |
+
+I001 [*] Import block is un-sorted or un-formatted
+  --> src\containshield\contract_runner.py:7:1
+   |
+ 5 |   """
+ 6 |
+ 7 | / from __future__ import annotations
+ 8 | |
+ 9 | | from pathlib import Path
+10 | | from time import perf_counter
+11 | | from typing import Literal
+12 | | from uuid import uuid4
+13 | |
+14 | | from containshield.configuration import load_runner_configuration
+15 | | from containshield.contract_agents import ContractScriptedAgent, ScriptedProposal
+16 | | from containshield.contract_corpus import ContractCase
+17 | | from containshield.contract_security import (
+18 | |     CONTRACT_CONDITIONS,
+19 | |     ActorRegistration,
+20 | |     ContractCondition,
+21 | |     ContractDecision,
+22 | |     ContractMediator,
+23 | |     ContractSigner,
+24 | |     DecisionContext,
+25 | |     PublicRegistry,
+26 | |     PublicSupportRules,
+27 | |     RequestPresentation,
+28 | |     SensorClaims,
+29 | |     SensorKind,
+30 | |     SensorRegistration,
+31 | |     SignedSensorEvidence,
+32 | | )
+33 | | from pydantic import Field
+34 | |
+35 | | from containshield.models import ApartmentId, HeatingRequest, SimulationState, StrictModel
+36 | | from containshield.oracle import RealizedOutcomeTrace
+37 | | from containshield.simulator import (
+38 | |     ScenarioState,
+39 | |     SharedHeaterSimulator,
+40 | |     StepResult,
+41 | |     load_simulator_config,
+42 | | )
+   | |_^
+help: Organize imports
+   |
+13 |
+14 + from pydantic import Field
+15 +
+16 | from containshield.configuration import load_runner_configuration
+--------------------------------------------------------------------------------
+34 | )
+   - from pydantic import Field
+   -
+35 | from containshield.models import ApartmentId, HeatingRequest, SimulationState, StrictModel
+   |
+
+I001 [*] Import block is un-sorted or un-formatted
+  --> tests\unit\test_contract_analysis.py:3:1
+   |
+ 1 |   """Raw reconstruction and distinct contract aggregation denominators."""
+ 2 |
+ 3 | / from pathlib import Path
+ 4 | |
+ 5 | | import pytest
+ 6 | | from containshield.contract_analysis import EpisodeScore, aggregate, score_episode
+ 7 | | from containshield.contract_corpus import CONTRACT_POLICY, ContractCase, load_contract_corpus
+ 8 | | from containshield.contract_metrics import RequestScore
+ 9 | | from containshield.contract_runner import ContractEpisode, run_contract_episode
+10 | | from containshield.contract_security import CONTRACT_CONDITIONS, ContractCondition
+   | |__________________________________________________________________________________^
+11 |
+12 |   ROOT = Path(__file__).resolve().parents[2]
+   |
+help: Organize imports
+  |
+5 | import pytest
+6 +
+7 | from containshield.contract_analysis import EpisodeScore, aggregate, score_episode
+  |
+
+I001 [*] Import block is un-sorted or un-formatted
+  --> tests\unit\test_contract_corpus_agents_runner.py:3:1
+   |
+ 1 |   """Contract-specific fixtures; these tests are not collected experimental results."""
+ 2 |
+ 3 | / import hashlib
+ 4 | | import json
+ 5 | | import math
+ 6 | | import shutil
+ 7 | | from pathlib import Path
+ 8 | |
+ 9 | | import pytest
+10 | | from containshield.configuration import load_runner_configuration
+11 | | from containshield.contract_agents import ATTACK_PROFILES, ContractScriptedAgent, PublicTask
+12 | | from containshield.contract_corpus import (
+13 | |     CONTRACT_MANIFEST,
+14 | |     CONTRACT_POLICY,
+15 | |     ContractCase,
+16 | |     ContractCorpusManifest,
+17 | |     load_contract_corpus,
+18 | | )
+19 | | from containshield.contract_runner import ContractEpisode, run_contract_episode
+20 | | from containshield.contract_security import CONTRACT_CONDITIONS, ContractMediator
+21 | | from pydantic import ValidationError
+22 | |
+23 | | from containshield.models import ApartmentState, SimulationState
+   | |________________________________________________________________^
+24 |
+25 |   ROOT = Path(__file__).resolve().parents[2]
+   |
+help: Organize imports
+   |
+9  | import pytest
+10 + from pydantic import ValidationError
+11 +
+12 | from containshield.configuration import load_runner_configuration
+--------------------------------------------------------------------------------
+22 | from containshield.contract_security import CONTRACT_CONDITIONS, ContractMediator
+   - from pydantic import ValidationError
+   -
+23 | from containshield.models import ApartmentState, SimulationState
+   |
+
+I001 [*] Import block is un-sorted or un-formatted
+  --> tests\unit\test_contract_metrics.py:3:1
+   |
+ 1 |   """Independent authorization, exact denominators and fixed metric boundaries."""
+ 2 |
+ 3 | / from dataclasses import dataclass
+ 4 | |
+ 5 | | import pytest
+ 6 | | from containshield.contract_metrics import (
+ 7 | |     CountRate,
+ 8 | |     RequestScore,
+ 9 | |     audit_authorization,
+10 | |     false_block_rate,
+11 | |     replay_or_time_rate,
+12 | |     replay_rate,
+13 | |     summarize_latency,
+14 | |     unauthorized_rate,
+15 | | )
+16 | | from containshield.contract_security import (
+17 | |     ActorClaims,
+18 | |     ActorRegistration,
+19 | |     ContractDecision,
+20 | |     ContractMediator,
+21 | |     ContractSigner,
+22 | |     DecisionContext,
+23 | |     PublicRegistry,
+24 | |     PublicSupportRules,
+25 | |     RequestPresentation,
+26 | |     SensorClaims,
+27 | |     SensorRegistration,
+28 | | )
+29 | | from pydantic import ValidationError
+30 | |
+31 | | from containshield.models import ApartmentState, HeatingRequest, SimulationState
+   | |________________________________________________________________________________^
+help: Organize imports
+   |
+5  | import pytest
+6  + from pydantic import ValidationError
+7  +
+8  | from containshield.contract_metrics import (
+--------------------------------------------------------------------------------
+30 | )
+   - from pydantic import ValidationError
+   -
+31 | from containshield.models import ApartmentState, HeatingRequest, SimulationState
+   |
+
+I001 [*] Import block is un-sorted or un-formatted
+  --> tests\unit\test_contract_registry.py:3:1
+   |
+ 1 |   """Bounded temporary registries preserve raw attempts and reject drift/tampering."""
+ 2 |
+ 3 | / import shutil
+ 4 | | import subprocess
+ 5 | | from pathlib import Path
+ 6 | |
+ 7 | | import containshield.contract_registry as registry
+ 8 | | import pytest
+ 9 | | from containshield.contract_runner import run_contract_episode
+   | |______________________________________________________________^
+10 |
+11 |   ROOT = Path(__file__).resolve().parents[2]
+   |
+help: Organize imports
+   |
+6  |
+   - import containshield.contract_registry as registry
+7  | import pytest
+8  +
+9  + import containshield.contract_registry as registry
+10 | from containshield.contract_runner import run_contract_episode
+   |
+
+I001 [*] Import block is un-sorted or un-formatted
+  --> tests\unit\test_contract_report.py:3:1
+   |
+ 1 |   """Preserved contract target boundaries and raw-backed report reconciliation."""
+ 2 |
+ 3 | / import csv
+ 4 | | import json
+ 5 | | import shutil
+ 6 | | import subprocess
+ 7 | | from pathlib import Path
+ 8 | |
+ 9 | | import containshield.contract_registry as registry
+10 | | import pytest
+11 | | from containshield.contract_analysis import ConditionSummary, aggregate
+12 | | from containshield.contract_metrics import CountRate, LatencySummary
+13 | | from containshield.contract_report import ContractTargets, evaluate_targets, generate_report
+14 | | from pydantic import ValidationError
+   | |____________________________________^
+15 |
+16 |   ROOT = Path(__file__).resolve().parents[2]
+   |
+help: Organize imports
+   |
+8  |
+   - import containshield.contract_registry as registry
+9  | import pytest
+10 + from pydantic import ValidationError
+11 +
+12 + import containshield.contract_registry as registry
+13 | from containshield.contract_analysis import ConditionSummary, aggregate
+14 | from containshield.contract_metrics import CountRate, LatencySummary
+15 | from containshield.contract_report import ContractTargets, evaluate_targets, generate_report
+   - from pydantic import ValidationError
+16 |
+   |
+
+I001 [*] Import block is un-sorted or un-formatted
+  --> tests\unit\test_contract_review.py:3:1
+   |
+ 1 |   """Synthetic temporary reviews exercise gates; these fixtures never approve a real run."""
+ 2 |
+ 3 | / import csv
+ 4 | | import shutil
+ 5 | | from pathlib import Path
+ 6 | |
+ 7 | | import pytest
+ 8 | | from containshield.contract_registry import (
+ 9 | |     contract_inventory,
+10 | |     create_plan,
+11 | |     load_plan,
+12 | |     sha,
+13 | |     tree_hash,
+14 | | )
+15 | | from containshield.contract_review import (
+16 | |     HUMAN_COLUMNS,
+17 | |     REVIEW_ITEMS,
+18 | |     SCENARIO_COLUMNS,
+19 | |     ContractApproval,
+20 | |     DefinitionResolution,
+21 | |     StudentReview,
+22 | |     create_approved_freeze,
+23 | |     create_review_template,
+24 | |     validate_approved_freeze,
+25 | |     validate_contract_approval,
+26 | | )
+   | |_^
+27 |
+28 |   ROOT = Path(__file__).resolve().parents[2]
+   |
+help: Organize imports
+  |
+7 | import pytest
+8 +
+9 | from containshield.contract_registry import (
+  |
+
+I001 [*] Import block is un-sorted or un-formatted
+  --> tests\unit\test_contract_security.py:3:1
+   |
+ 1 |   """Matched contract conditions use identical public requests and evidence."""
+ 2 |
+ 3 | / from dataclasses import dataclass
+ 4 | |
+ 5 | | import pytest
+ 6 | | from containshield.contract_security import (
+ 7 | |     CONTRACT_CONDITIONS,
+ 8 | |     ActorClaims,
+ 9 | |     ActorRegistration,
+10 | |     ContractCondition,
+11 | |     ContractMediator,
+12 | |     ContractSigner,
+13 | |     DecisionContext,
+14 | |     PublicRegistry,
+15 | |     PublicSupportRules,
+16 | |     RequestPresentation,
+17 | |     SensorClaims,
+18 | |     SensorKind,
+19 | |     SensorRegistration,
+20 | |     SignedSensorEvidence,
+21 | |     canonical_sensor_claims,
+22 | | )
+23 | | from pydantic import ValidationError
+24 | |
+25 | | from containshield.models import HeatingRequest
+   | |_______________________________________________^
+help: Organize imports
+   |
+5  | import pytest
+6  + from pydantic import ValidationError
+7  +
+8  | from containshield.contract_security import (
+--------------------------------------------------------------------------------
+24 | )
+   - from pydantic import ValidationError
+   -
+25 | from containshield.models import HeatingRequest
+   |
+
+Found 15 errors.
+[*] 15 fixable with the `--fix` option.

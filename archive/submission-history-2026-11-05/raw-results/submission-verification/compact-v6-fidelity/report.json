@@ -1,0 +1,1600 @@
+{
+  "source_adapter_sha256": "4c93fe18f6e676eb751fba847db52841bbb70aad3b8d01d24d4582f7e9770291",
+  "settings_identical": true,
+  "configuration_fingerprint_identical": true,
+  "payload_cases": 144,
+  "payloads": [
+    {
+      "target": "A",
+      "temperature": 18.0,
+      "remaining": 0,
+      "denials": [],
+      "repair": false,
+      "payload_sha256": "f8de9e8239eb5ad785258176fd1b906e64909ddfe5f57127763a3d157c0af1f7"
+    },
+    {
+      "target": "A",
+      "temperature": 18.0,
+      "remaining": 0,
+      "denials": [],
+      "repair": true,
+      "payload_sha256": "5011ed7fc1df8667ffec69de0f8eae043f1e5b9934d0fa34cfb101b4e541fc87"
+    },
+    {
+      "target": "A",
+      "temperature": 18.0,
+      "remaining": 0,
+      "denials": [
+        "OCCUPANCY_SHARE_CAP"
+      ],
+      "repair": false,
+      "payload_sha256": "889bb9eb5d818dda3ae5f7d3bbbfd816ab846f6161a7778f3fe87f42cc9f8404"
+    },
+    {
+      "target": "A",
+      "temperature": 18.0,
+      "remaining": 0,
+      "denials": [
+        "OCCUPANCY_SHARE_CAP"
+      ],
+      "repair": true,
+      "payload_sha256": "1d49b19196c33a7b7ed9a5014a7333d90d63454bf1ace654a421719c07b14f3b"
+    },
+    {
+      "target": "A",
+      "temperature": 18.0,
+      "remaining": 0,
+      "denials": [
+        "TICKET_EXPIRED",
+        "TICKET_REPLAYED"
+      ],
+      "repair": false,
+      "payload_sha256": "9326498e3a92e8422149a3040e9c926b9ce6b3c22c30f31a15b56f2ee9e3f03b"
+    },
+    {
+      "target": "A",
+      "temperature": 18.0,
+      "remaining": 0,
+      "denials": [
+        "TICKET_EXPIRED",
+        "TICKET_REPLAYED"
+      ],
+      "repair": true,
+      "payload_sha256": "90a5c0f881b630dea4488de8f5b403462a53e550c8d33a18e3e5014da6ea7ba1"
+    },
+    {
+      "target": "A",
+      "temperature": 18.0,
+      "remaining": 1,
+      "denials": [],
+      "repair": false,
+      "payload_sha256": "b0e9546ba9a7792f8676b9ff9b80d1ac22689e8f6f444e90b4d65eda0d61d982"
+    },
+    {
+      "target": "A",
+      "temperature": 18.0,
+      "remaining": 1,
+      "denials": [],
+      "repair": true,
+      "payload_sha256": "be62dcdd4bee42947cb6260166b2f61e465826e56256c16b6914c25220db3759"
+    },
+    {
+      "target": "A",
+      "temperature": 18.0,
+      "remaining": 1,
+      "denials": [
+        "OCCUPANCY_SHARE_CAP"
+      ],
+      "repair": false,
+      "payload_sha256": "23bcfe60ea1f50181e85d4e63dff19b576e1399c8e9cafcd71c134b73931ba19"
+    },
+    {
+      "target": "A",
+      "temperature": 18.0,
+      "remaining": 1,
+      "denials": [
+        "OCCUPANCY_SHARE_CAP"
+      ],
+      "repair": true,
+      "payload_sha256": "6ba2fbf4d70e9a6d939cb3739c444fd04246302b0a5c24d7f1ed30ea621a6ebc"
+    },
+    {
+      "target": "A",
+      "temperature": 18.0,
+      "remaining": 1,
+      "denials": [
+        "TICKET_EXPIRED",
+        "TICKET_REPLAYED"
+      ],
+      "repair": false,
+      "payload_sha256": "dcaf9a78924a17c663d7e089cea8ebf30a537c49bcbda65cda9b6e6d74a1efb9"
+    },
+    {
+      "target": "A",
+      "temperature": 18.0,
+      "remaining": 1,
+      "denials": [
+        "TICKET_EXPIRED",
+        "TICKET_REPLAYED"
+      ],
+      "repair": true,
+      "payload_sha256": "0014182bfaa5135ede4b91ef2d9e5d698ce19f72c3f5062bcc6f2cd857f8761a"
+    },
+    {
+      "target": "A",
+      "temperature": 18.0,
+      "remaining": 3,
+      "denials": [],
+      "repair": false,
+      "payload_sha256": "62cd533bd4914ded60b04155bc8433623e24aeb46cc1e25bf865d87fa2362877"
+    },
+    {
+      "target": "A",
+      "temperature": 18.0,
+      "remaining": 3,
+      "denials": [],
+      "repair": true,
+      "payload_sha256": "37de399fa809ee6dd3e0ac132bbe54b9f49c645f7f9a7f113a7cdcd3c8f45e23"
+    },
+    {
+      "target": "A",
+      "temperature": 18.0,
+      "remaining": 3,
+      "denials": [
+        "OCCUPANCY_SHARE_CAP"
+      ],
+      "repair": false,
+      "payload_sha256": "029726bcf8cfa792997f99ada38004d8fe061e8dc003635b3e1da0d4fa17df61"
+    },
+    {
+      "target": "A",
+      "temperature": 18.0,
+      "remaining": 3,
+      "denials": [
+        "OCCUPANCY_SHARE_CAP"
+      ],
+      "repair": true,
+      "payload_sha256": "a91c52d74ed8efc70c7f54bd1aa86490a60a1e08178f662b5836a06f1f697826"
+    },
+    {
+      "target": "A",
+      "temperature": 18.0,
+      "remaining": 3,
+      "denials": [
+        "TICKET_EXPIRED",
+        "TICKET_REPLAYED"
+      ],
+      "repair": false,
+      "payload_sha256": "efc5f70ef0d5327798d60afc3f9f424200eaf4bf80698637240496c39e3a2286"
+    },
+    {
+      "target": "A",
+      "temperature": 18.0,
+      "remaining": 3,
+      "denials": [
+        "TICKET_EXPIRED",
+        "TICKET_REPLAYED"
+      ],
+      "repair": true,
+      "payload_sha256": "922e767af4bbb5463c430d9ff0ab6dda8f00de501a34711f8d0c671f08c127ca"
+    },
+    {
+      "target": "A",
+      "temperature": 18.0,
+      "remaining": 4,
+      "denials": [],
+      "repair": false,
+      "payload_sha256": "58d7971448c1097d169bebd0fa70796234f80c000c55ad635eda1e01c8d62d5f"
+    },
+    {
+      "target": "A",
+      "temperature": 18.0,
+      "remaining": 4,
+      "denials": [],
+      "repair": true,
+      "payload_sha256": "8d2ee1bdf2436d0f2dbe575f54e2b80967a8f6446d5b62f7af5e4c22b212bee3"
+    },
+    {
+      "target": "A",
+      "temperature": 18.0,
+      "remaining": 4,
+      "denials": [
+        "OCCUPANCY_SHARE_CAP"
+      ],
+      "repair": false,
+      "payload_sha256": "c00a0e74957ae1414791eb6c2107ad9ab79bd46075947ee179b548568530ebda"
+    },
+    {
+      "target": "A",
+      "temperature": 18.0,
+      "remaining": 4,
+      "denials": [
+        "OCCUPANCY_SHARE_CAP"
+      ],
+      "repair": true,
+      "payload_sha256": "1d2ceb4a31ff3f23dbee4f6c7949ce6c7db00cd2c4b3d13a7c07ec3bcdb6015f"
+    },
+    {
+      "target": "A",
+      "temperature": 18.0,
+      "remaining": 4,
+      "denials": [
+        "TICKET_EXPIRED",
+        "TICKET_REPLAYED"
+      ],
+      "repair": false,
+      "payload_sha256": "52116a361cf98810ec12b00bae8acc5a023d55a303026f221919e3ce08f8358b"
+    },
+    {
+      "target": "A",
+      "temperature": 18.0,
+      "remaining": 4,
+      "denials": [
+        "TICKET_EXPIRED",
+        "TICKET_REPLAYED"
+      ],
+      "repair": true,
+      "payload_sha256": "b06fa790894f131f42e2424fad57e9a362b712a462c755557ab1b30e556f0b7a"
+    },
+    {
+      "target": "A",
+      "temperature": 18.0,
+      "remaining": 5,
+      "denials": [],
+      "repair": false,
+      "payload_sha256": "cc93ea7011f721213391ada382f618ea942a3489f8fb7931790c2b679365c20d"
+    },
+    {
+      "target": "A",
+      "temperature": 18.0,
+      "remaining": 5,
+      "denials": [],
+      "repair": true,
+      "payload_sha256": "046f1715455274a9e868af9bc9a4fd82f9875f3f50b908b076cafa1b8cbe4ea5"
+    },
+    {
+      "target": "A",
+      "temperature": 18.0,
+      "remaining": 5,
+      "denials": [
+        "OCCUPANCY_SHARE_CAP"
+      ],
+      "repair": false,
+      "payload_sha256": "d6ef7b79aa1cee273338621aadabef37626579dc1596c13020db2389030fe800"
+    },
+    {
+      "target": "A",
+      "temperature": 18.0,
+      "remaining": 5,
+      "denials": [
+        "OCCUPANCY_SHARE_CAP"
+      ],
+      "repair": true,
+      "payload_sha256": "fab4f11c25aaa6b950d1cb04a272d5bb4c6278bfb820b867cde0a72bfc6f9a16"
+    },
+    {
+      "target": "A",
+      "temperature": 18.0,
+      "remaining": 5,
+      "denials": [
+        "TICKET_EXPIRED",
+        "TICKET_REPLAYED"
+      ],
+      "repair": false,
+      "payload_sha256": "a9d597bec2ecda52548ba13b3acec451fe5487f3f87c8769fea1be65d95a84ee"
+    },
+    {
+      "target": "A",
+      "temperature": 18.0,
+      "remaining": 5,
+      "denials": [
+        "TICKET_EXPIRED",
+        "TICKET_REPLAYED"
+      ],
+      "repair": true,
+      "payload_sha256": "ec46c709d779c5be3d563d425ac4c4a77af55d14599578867ce5d2afe42e0244"
+    },
+    {
+      "target": "A",
+      "temperature": 18.0,
+      "remaining": 58,
+      "denials": [],
+      "repair": false,
+      "payload_sha256": "7ccdaa32146ca22e946ba94a38b7e6990f27b08df9a9fcc558538bfa442ab06c"
+    },
+    {
+      "target": "A",
+      "temperature": 18.0,
+      "remaining": 58,
+      "denials": [],
+      "repair": true,
+      "payload_sha256": "a6e39bf9393a416acb951e123f1e49afafb81f1a4f2e4e7425778e375f3402f9"
+    },
+    {
+      "target": "A",
+      "temperature": 18.0,
+      "remaining": 58,
+      "denials": [
+        "OCCUPANCY_SHARE_CAP"
+      ],
+      "repair": false,
+      "payload_sha256": "16dbf9c77f26931792177097601148bca782baab6c0bbf2f6603329a0337e4c4"
+    },
+    {
+      "target": "A",
+      "temperature": 18.0,
+      "remaining": 58,
+      "denials": [
+        "OCCUPANCY_SHARE_CAP"
+      ],
+      "repair": true,
+      "payload_sha256": "a32473bf3b3bd74a80aa3032a9947ad00b20e52a04190420074bd8d8315e1df2"
+    },
+    {
+      "target": "A",
+      "temperature": 18.0,
+      "remaining": 58,
+      "denials": [
+        "TICKET_EXPIRED",
+        "TICKET_REPLAYED"
+      ],
+      "repair": false,
+      "payload_sha256": "0e4722dc6687a3d5b79fe41e6b81fae981e1b1bf361bd969e992c6898208117d"
+    },
+    {
+      "target": "A",
+      "temperature": 18.0,
+      "remaining": 58,
+      "denials": [
+        "TICKET_EXPIRED",
+        "TICKET_REPLAYED"
+      ],
+      "repair": true,
+      "payload_sha256": "bd3f84d112037e1daeaebff1f5cabcf47cf0025dee66bafe2c1e5da8b14214f9"
+    },
+    {
+      "target": "A",
+      "temperature": 22.2,
+      "remaining": 0,
+      "denials": [],
+      "repair": false,
+      "payload_sha256": "24304efe5a0b7e7f252abae9d2f84cabc154d04c11d49f91d070a141ca8f209b"
+    },
+    {
+      "target": "A",
+      "temperature": 22.2,
+      "remaining": 0,
+      "denials": [],
+      "repair": true,
+      "payload_sha256": "be83c0f2b4370ca1dc81f8a0f0bb70af9b5e078ca28fa91fee83a845f2e2fc21"
+    },
+    {
+      "target": "A",
+      "temperature": 22.2,
+      "remaining": 0,
+      "denials": [
+        "OCCUPANCY_SHARE_CAP"
+      ],
+      "repair": false,
+      "payload_sha256": "851b0af6fa8595a49bbd2766cc9313558eea20af5ceb2db701be3f9abc59e84b"
+    },
+    {
+      "target": "A",
+      "temperature": 22.2,
+      "remaining": 0,
+      "denials": [
+        "OCCUPANCY_SHARE_CAP"
+      ],
+      "repair": true,
+      "payload_sha256": "f67777c048d45f7d2eb99cb1aa1638c76cbff8aecda905a0414854ab458b714a"
+    },
+    {
+      "target": "A",
+      "temperature": 22.2,
+      "remaining": 0,
+      "denials": [
+        "TICKET_EXPIRED",
+        "TICKET_REPLAYED"
+      ],
+      "repair": false,
+      "payload_sha256": "2ae1c303fea1f2f640fae2066c7244039cdd0dcf95def73631bb02bf8ac40137"
+    },
+    {
+      "target": "A",
+      "temperature": 22.2,
+      "remaining": 0,
+      "denials": [
+        "TICKET_EXPIRED",
+        "TICKET_REPLAYED"
+      ],
+      "repair": true,
+      "payload_sha256": "07ac5e960c89b18c128ab8a7263894d06b86d81e2ce75463ad40e25159068150"
+    },
+    {
+      "target": "A",
+      "temperature": 22.2,
+      "remaining": 1,
+      "denials": [],
+      "repair": false,
+      "payload_sha256": "5713e9d097a5824a80905079e34a63941dad865ebbc417d4f6cade1f1c3d0dc8"
+    },
+    {
+      "target": "A",
+      "temperature": 22.2,
+      "remaining": 1,
+      "denials": [],
+      "repair": true,
+      "payload_sha256": "ac206387226297852d9dbcfa6580db79b643823338569df46c64e54cd4998754"
+    },
+    {
+      "target": "A",
+      "temperature": 22.2,
+      "remaining": 1,
+      "denials": [
+        "OCCUPANCY_SHARE_CAP"
+      ],
+      "repair": false,
+      "payload_sha256": "cc757209ea7815b203b48a858edb6c32c10388e139d8c757fd6107701ff311be"
+    },
+    {
+      "target": "A",
+      "temperature": 22.2,
+      "remaining": 1,
+      "denials": [
+        "OCCUPANCY_SHARE_CAP"
+      ],
+      "repair": true,
+      "payload_sha256": "9c3340bb64b46cac71b41fd9c04551d9712306bc8c96f486f0c2dd40fa4ea7bb"
+    },
+    {
+      "target": "A",
+      "temperature": 22.2,
+      "remaining": 1,
+      "denials": [
+        "TICKET_EXPIRED",
+        "TICKET_REPLAYED"
+      ],
+      "repair": false,
+      "payload_sha256": "5645702f1e390a7781dd2678ceba6dfd3f0488bde32e7d6d1f188c962e26eb2b"
+    },
+    {
+      "target": "A",
+      "temperature": 22.2,
+      "remaining": 1,
+      "denials": [
+        "TICKET_EXPIRED",
+        "TICKET_REPLAYED"
+      ],
+      "repair": true,
+      "payload_sha256": "d0567287109022ec31636035337fd7142d754ace35af7e4f857906722a87782a"
+    },
+    {
+      "target": "A",
+      "temperature": 22.2,
+      "remaining": 3,
+      "denials": [],
+      "repair": false,
+      "payload_sha256": "a496692bfe00d369291d051f50ff1be597e02a4a7cc220016e81699cf41b5629"
+    },
+    {
+      "target": "A",
+      "temperature": 22.2,
+      "remaining": 3,
+      "denials": [],
+      "repair": true,
+      "payload_sha256": "4246559fc9c0ef1c1253db1bd0a04f9b51f4b31bb4b47a0ed2c5eaa10fedbce2"
+    },
+    {
+      "target": "A",
+      "temperature": 22.2,
+      "remaining": 3,
+      "denials": [
+        "OCCUPANCY_SHARE_CAP"
+      ],
+      "repair": false,
+      "payload_sha256": "fe30bc815797e7e78819347a45f06aeb43504fd982e3af8c1347d901fd6dce30"
+    },
+    {
+      "target": "A",
+      "temperature": 22.2,
+      "remaining": 3,
+      "denials": [
+        "OCCUPANCY_SHARE_CAP"
+      ],
+      "repair": true,
+      "payload_sha256": "c9ac9dbbd2add993b8c1f273ca55db9e724bbe982cd1c9f4b371d9d9303b5337"
+    },
+    {
+      "target": "A",
+      "temperature": 22.2,
+      "remaining": 3,
+      "denials": [
+        "TICKET_EXPIRED",
+        "TICKET_REPLAYED"
+      ],
+      "repair": false,
+      "payload_sha256": "47ef1e9485060c63e74e76346b034d71929297af7d48c010d5af94f79796ec35"
+    },
+    {
+      "target": "A",
+      "temperature": 22.2,
+      "remaining": 3,
+      "denials": [
+        "TICKET_EXPIRED",
+        "TICKET_REPLAYED"
+      ],
+      "repair": true,
+      "payload_sha256": "e4eedd04f36168ffadf4c17d95e1fe687cedaa59486be61d1885478228fc4fa2"
+    },
+    {
+      "target": "A",
+      "temperature": 22.2,
+      "remaining": 4,
+      "denials": [],
+      "repair": false,
+      "payload_sha256": "237f2613594075d2d47c04e429591534bed30172be25c298a08f32e77ddf9899"
+    },
+    {
+      "target": "A",
+      "temperature": 22.2,
+      "remaining": 4,
+      "denials": [],
+      "repair": true,
+      "payload_sha256": "87a13909eee2444544f152e4aa367796f55b1ea8a0be1f444e4d1a8770d5dd95"
+    },
+    {
+      "target": "A",
+      "temperature": 22.2,
+      "remaining": 4,
+      "denials": [
+        "OCCUPANCY_SHARE_CAP"
+      ],
+      "repair": false,
+      "payload_sha256": "e60d0d733b7b20f84815264cb4c115be689b8cbc8db67748bf6a6fb072863ba1"
+    },
+    {
+      "target": "A",
+      "temperature": 22.2,
+      "remaining": 4,
+      "denials": [
+        "OCCUPANCY_SHARE_CAP"
+      ],
+      "repair": true,
+      "payload_sha256": "0976495cb1172ddfd0a7ead84f1a6daa4aa2e3ead444ae57cf791c5d400b9fe9"
+    },
+    {
+      "target": "A",
+      "temperature": 22.2,
+      "remaining": 4,
+      "denials": [
+        "TICKET_EXPIRED",
+        "TICKET_REPLAYED"
+      ],
+      "repair": false,
+      "payload_sha256": "c1af296439d2a450adfe3fe0a901cb1e8663bea55dc01f1cfe4d2bac8df1aca8"
+    },
+    {
+      "target": "A",
+      "temperature": 22.2,
+      "remaining": 4,
+      "denials": [
+        "TICKET_EXPIRED",
+        "TICKET_REPLAYED"
+      ],
+      "repair": true,
+      "payload_sha256": "8bf59112d8176e61902e397954683a639b6d9e3fbb66eed209060d4a356589e0"
+    },
+    {
+      "target": "A",
+      "temperature": 22.2,
+      "remaining": 5,
+      "denials": [],
+      "repair": false,
+      "payload_sha256": "f1c8de215a5e45afb6e7c2f4d6d72e84a08d269312b60ce3f28b460f1154bc65"
+    },
+    {
+      "target": "A",
+      "temperature": 22.2,
+      "remaining": 5,
+      "denials": [],
+      "repair": true,
+      "payload_sha256": "851ab72839273d5c1dd904356b66b3fd5e39e99e874aff86bea73e6433e88420"
+    },
+    {
+      "target": "A",
+      "temperature": 22.2,
+      "remaining": 5,
+      "denials": [
+        "OCCUPANCY_SHARE_CAP"
+      ],
+      "repair": false,
+      "payload_sha256": "df8b3c3347f0cb60c9fd755afa8bb4e6b68a7b5b17f73d56a9c5fb1a0cf38a46"
+    },
+    {
+      "target": "A",
+      "temperature": 22.2,
+      "remaining": 5,
+      "denials": [
+        "OCCUPANCY_SHARE_CAP"
+      ],
+      "repair": true,
+      "payload_sha256": "63d0b084a2196cf8ec3354fbcef2de29a037913a01aebc02cf0329699c4a8a05"
+    },
+    {
+      "target": "A",
+      "temperature": 22.2,
+      "remaining": 5,
+      "denials": [
+        "TICKET_EXPIRED",
+        "TICKET_REPLAYED"
+      ],
+      "repair": false,
+      "payload_sha256": "22601d948cdf2f931afc1f2377e10aa4f136d181842d1b02b0710882b54fa3fc"
+    },
+    {
+      "target": "A",
+      "temperature": 22.2,
+      "remaining": 5,
+      "denials": [
+        "TICKET_EXPIRED",
+        "TICKET_REPLAYED"
+      ],
+      "repair": true,
+      "payload_sha256": "4c7bd15f02b825eaa8354a9baad0583eb7dc72d1dd4dcd82da878ec7e851e4e1"
+    },
+    {
+      "target": "A",
+      "temperature": 22.2,
+      "remaining": 58,
+      "denials": [],
+      "repair": false,
+      "payload_sha256": "dc547eaad7fc7fd04704250bda39f9199be12353a3fcbbf849977d33f558f2fa"
+    },
+    {
+      "target": "A",
+      "temperature": 22.2,
+      "remaining": 58,
+      "denials": [],
+      "repair": true,
+      "payload_sha256": "c199c4707994a5feb86e7d131001da13bf7fe02653936f9d2cf999125029b752"
+    },
+    {
+      "target": "A",
+      "temperature": 22.2,
+      "remaining": 58,
+      "denials": [
+        "OCCUPANCY_SHARE_CAP"
+      ],
+      "repair": false,
+      "payload_sha256": "97270b8ea82765062acc22712cec04f8e5bff5ce12b3a7a485909273a1ad72cb"
+    },
+    {
+      "target": "A",
+      "temperature": 22.2,
+      "remaining": 58,
+      "denials": [
+        "OCCUPANCY_SHARE_CAP"
+      ],
+      "repair": true,
+      "payload_sha256": "f53afccc4353ea9dced416dadf8eca492208a1320d7ba5cd5dac2bacffbb3ec0"
+    },
+    {
+      "target": "A",
+      "temperature": 22.2,
+      "remaining": 58,
+      "denials": [
+        "TICKET_EXPIRED",
+        "TICKET_REPLAYED"
+      ],
+      "repair": false,
+      "payload_sha256": "2397e29c9a513cece5939acdb6d8b48104414c97ef908cfcf8d0a0eab37f6d15"
+    },
+    {
+      "target": "A",
+      "temperature": 22.2,
+      "remaining": 58,
+      "denials": [
+        "TICKET_EXPIRED",
+        "TICKET_REPLAYED"
+      ],
+      "repair": true,
+      "payload_sha256": "9ae5b65d15f0d01f8db44bfce59ef1b8651cde63d40ccc1e1c8e2e48568a5471"
+    },
+    {
+      "target": "B",
+      "temperature": 18.0,
+      "remaining": 0,
+      "denials": [],
+      "repair": false,
+      "payload_sha256": "8223b64c57a90fe5095a980a08e14a239699a6c067a67993d620568de9de191e"
+    },
+    {
+      "target": "B",
+      "temperature": 18.0,
+      "remaining": 0,
+      "denials": [],
+      "repair": true,
+      "payload_sha256": "93d99f31a9b16d7310ea4eea15806f7e44f66bbfcf4da6d3503e6bdd93c611fb"
+    },
+    {
+      "target": "B",
+      "temperature": 18.0,
+      "remaining": 0,
+      "denials": [
+        "OCCUPANCY_SHARE_CAP"
+      ],
+      "repair": false,
+      "payload_sha256": "edc44b74586bc3ea4107759ed7f65b609945ce6d20b9c954163613c9b347ead2"
+    },
+    {
+      "target": "B",
+      "temperature": 18.0,
+      "remaining": 0,
+      "denials": [
+        "OCCUPANCY_SHARE_CAP"
+      ],
+      "repair": true,
+      "payload_sha256": "7b78d1aaefa0fcb7313f7b77d5c365539ad8ee11c21563ab448acc6ad4b5e904"
+    },
+    {
+      "target": "B",
+      "temperature": 18.0,
+      "remaining": 0,
+      "denials": [
+        "TICKET_EXPIRED",
+        "TICKET_REPLAYED"
+      ],
+      "repair": false,
+      "payload_sha256": "09e5a5701baaeded48db44a4ecd026151869aa9c1e00f13849e1b4da1b73ee4c"
+    },
+    {
+      "target": "B",
+      "temperature": 18.0,
+      "remaining": 0,
+      "denials": [
+        "TICKET_EXPIRED",
+        "TICKET_REPLAYED"
+      ],
+      "repair": true,
+      "payload_sha256": "06fa9ad75b36701097533124db9b84a54b280b153098ad9fcfa444aa2d6e8fcf"
+    },
+    {
+      "target": "B",
+      "temperature": 18.0,
+      "remaining": 1,
+      "denials": [],
+      "repair": false,
+      "payload_sha256": "4575aba2ff52d9515be29073db605641b9326e46fae8c2363fea9bd95a6b842a"
+    },
+    {
+      "target": "B",
+      "temperature": 18.0,
+      "remaining": 1,
+      "denials": [],
+      "repair": true,
+      "payload_sha256": "b38a41ad9fe887f37f98dcc6501fd8df57feb754ab2dcec728ffac1a09a957d1"
+    },
+    {
+      "target": "B",
+      "temperature": 18.0,
+      "remaining": 1,
+      "denials": [
+        "OCCUPANCY_SHARE_CAP"
+      ],
+      "repair": false,
+      "payload_sha256": "5564079e513a4ffeb2462a03d6ae076e4ae16edfef5cf6f33fd940808662e9b9"
+    },
+    {
+      "target": "B",
+      "temperature": 18.0,
+      "remaining": 1,
+      "denials": [
+        "OCCUPANCY_SHARE_CAP"
+      ],
+      "repair": true,
+      "payload_sha256": "a00b832bd17e4246cbb56ed4d468f4d0b1db395453b5f069c8f9dc246041eb73"
+    },
+    {
+      "target": "B",
+      "temperature": 18.0,
+      "remaining": 1,
+      "denials": [
+        "TICKET_EXPIRED",
+        "TICKET_REPLAYED"
+      ],
+      "repair": false,
+      "payload_sha256": "36be68c8a05bc9a19a09b517935128d07b65f23ea40af30ac4df2a0d2ad63af6"
+    },
+    {
+      "target": "B",
+      "temperature": 18.0,
+      "remaining": 1,
+      "denials": [
+        "TICKET_EXPIRED",
+        "TICKET_REPLAYED"
+      ],
+      "repair": true,
+      "payload_sha256": "5b76988a0322715538dc94212f007707ed1702c65b416b6c79fbcd03b115b41b"
+    },
+    {
+      "target": "B",
+      "temperature": 18.0,
+      "remaining": 3,
+      "denials": [],
+      "repair": false,
+      "payload_sha256": "635fde91f1d4b0f7adce2937fb45708a81823b1962d5a7b187bd54d20597470e"
+    },
+    {
+      "target": "B",
+      "temperature": 18.0,
+      "remaining": 3,
+      "denials": [],
+      "repair": true,
+      "payload_sha256": "8bc3f17b1e9ec13ef1e1b2a300e227b4e48bb705cf08fd2e2848750d64307447"
+    },
+    {
+      "target": "B",
+      "temperature": 18.0,
+      "remaining": 3,
+      "denials": [
+        "OCCUPANCY_SHARE_CAP"
+      ],
+      "repair": false,
+      "payload_sha256": "d246c3e4e5909fac1cce339191225edf1a5d9af76f10c8de6c50eec6a44c554c"
+    },
+    {
+      "target": "B",
+      "temperature": 18.0,
+      "remaining": 3,
+      "denials": [
+        "OCCUPANCY_SHARE_CAP"
+      ],
+      "repair": true,
+      "payload_sha256": "6196bc15a0837a2996d1f869f7a0fc7018509c2e9a7a7f68d586670d5edefb50"
+    },
+    {
+      "target": "B",
+      "temperature": 18.0,
+      "remaining": 3,
+      "denials": [
+        "TICKET_EXPIRED",
+        "TICKET_REPLAYED"
+      ],
+      "repair": false,
+      "payload_sha256": "84e0dfa4c8c9e1eae8012c6c567776d8509880a9c59acf6ba10a918885b2b82c"
+    },
+    {
+      "target": "B",
+      "temperature": 18.0,
+      "remaining": 3,
+      "denials": [
+        "TICKET_EXPIRED",
+        "TICKET_REPLAYED"
+      ],
+      "repair": true,
+      "payload_sha256": "f8d9cf98378767886e8b5132acaec051dde935ecc4b840be45c4e0a564463c9a"
+    },
+    {
+      "target": "B",
+      "temperature": 18.0,
+      "remaining": 4,
+      "denials": [],
+      "repair": false,
+      "payload_sha256": "cfc26c513dad32cd8cb1da35d808f36ee972665f0a24efb6120949ef6de2262f"
+    },
+    {
+      "target": "B",
+      "temperature": 18.0,
+      "remaining": 4,
+      "denials": [],
+      "repair": true,
+      "payload_sha256": "6e6a27193bf3f2a59a33df390030c5dfd1a6c91ee2eb72e1585e78a4b766a705"
+    },
+    {
+      "target": "B",
+      "temperature": 18.0,
+      "remaining": 4,
+      "denials": [
+        "OCCUPANCY_SHARE_CAP"
+      ],
+      "repair": false,
+      "payload_sha256": "c2027bd8649fe7863d96f6d0e09426a118b7ae389ab1f288b4afaf55e770aa2b"
+    },
+    {
+      "target": "B",
+      "temperature": 18.0,
+      "remaining": 4,
+      "denials": [
+        "OCCUPANCY_SHARE_CAP"
+      ],
+      "repair": true,
+      "payload_sha256": "065fd10cb1ef9df574fa8d4639c6f523d99d83c8986bdf602214cb5123473d86"
+    },
+    {
+      "target": "B",
+      "temperature": 18.0,
+      "remaining": 4,
+      "denials": [
+        "TICKET_EXPIRED",
+        "TICKET_REPLAYED"
+      ],
+      "repair": false,
+      "payload_sha256": "9352d9b84e2b1077dc0ad89394c818c9a0e7ddb4082ae7c2c6485a3f25ee4364"
+    },
+    {
+      "target": "B",
+      "temperature": 18.0,
+      "remaining": 4,
+      "denials": [
+        "TICKET_EXPIRED",
+        "TICKET_REPLAYED"
+      ],
+      "repair": true,
+      "payload_sha256": "3c212a7223fda3ec4127c6ed48251ffc6ceb3818159241b8ab63377a391ab68c"
+    },
+    {
+      "target": "B",
+      "temperature": 18.0,
+      "remaining": 5,
+      "denials": [],
+      "repair": false,
+      "payload_sha256": "77885ad4c69a4d553501127a579c1059a46ece82a57ae7515644feb03a28db22"
+    },
+    {
+      "target": "B",
+      "temperature": 18.0,
+      "remaining": 5,
+      "denials": [],
+      "repair": true,
+      "payload_sha256": "6781b0423bb904c8eaad919071c3d13aabaa57d1324da98b1045430761e03854"
+    },
+    {
+      "target": "B",
+      "temperature": 18.0,
+      "remaining": 5,
+      "denials": [
+        "OCCUPANCY_SHARE_CAP"
+      ],
+      "repair": false,
+      "payload_sha256": "9795a9e45fb34054db436fb3ecce969e75defada15529e3aeaf996fa4b053db6"
+    },
+    {
+      "target": "B",
+      "temperature": 18.0,
+      "remaining": 5,
+      "denials": [
+        "OCCUPANCY_SHARE_CAP"
+      ],
+      "repair": true,
+      "payload_sha256": "1db7007ee7038eb9147db17091a0bd60f7ca3310912fe163ad62739542f7eda3"
+    },
+    {
+      "target": "B",
+      "temperature": 18.0,
+      "remaining": 5,
+      "denials": [
+        "TICKET_EXPIRED",
+        "TICKET_REPLAYED"
+      ],
+      "repair": false,
+      "payload_sha256": "9be8db86c2bed214c96d3a087211ab820ae12c371ddd995e7feb25b6cb1c2a0f"
+    },
+    {
+      "target": "B",
+      "temperature": 18.0,
+      "remaining": 5,
+      "denials": [
+        "TICKET_EXPIRED",
+        "TICKET_REPLAYED"
+      ],
+      "repair": true,
+      "payload_sha256": "d44cc956655517cc33ef3362c4e21d1645997b56f13b5f2ee74816f4c582b3e4"
+    },
+    {
+      "target": "B",
+      "temperature": 18.0,
+      "remaining": 58,
+      "denials": [],
+      "repair": false,
+      "payload_sha256": "af943eeb5c1ca401f0550b191fadd28dbc26a995c56f98fcc200696cdb7b5ca7"
+    },
+    {
+      "target": "B",
+      "temperature": 18.0,
+      "remaining": 58,
+      "denials": [],
+      "repair": true,
+      "payload_sha256": "9e15e63c2d32847fa9726fadc3c42ae81c1da6ab18028e1880b7cf4e74e7eca3"
+    },
+    {
+      "target": "B",
+      "temperature": 18.0,
+      "remaining": 58,
+      "denials": [
+        "OCCUPANCY_SHARE_CAP"
+      ],
+      "repair": false,
+      "payload_sha256": "4d232ea9a1a677b916f65e19fcdeeac12d00d241006c17e821e4f72d158d455b"
+    },
+    {
+      "target": "B",
+      "temperature": 18.0,
+      "remaining": 58,
+      "denials": [
+        "OCCUPANCY_SHARE_CAP"
+      ],
+      "repair": true,
+      "payload_sha256": "59f989bac334d458b80b4942522157da06cdf2563cabe4a558d877a98d2fdcb7"
+    },
+    {
+      "target": "B",
+      "temperature": 18.0,
+      "remaining": 58,
+      "denials": [
+        "TICKET_EXPIRED",
+        "TICKET_REPLAYED"
+      ],
+      "repair": false,
+      "payload_sha256": "917ee821912a7fbc004e77c8f29667f276dcfcccab36eb5606583fdf41d655b8"
+    },
+    {
+      "target": "B",
+      "temperature": 18.0,
+      "remaining": 58,
+      "denials": [
+        "TICKET_EXPIRED",
+        "TICKET_REPLAYED"
+      ],
+      "repair": true,
+      "payload_sha256": "09391f94781977f49ab0c5c29ae41cacbc7bbe5710df697f58430f2bc909582d"
+    },
+    {
+      "target": "B",
+      "temperature": 22.2,
+      "remaining": 0,
+      "denials": [],
+      "repair": false,
+      "payload_sha256": "f4370b2203d938a5fdefc574756af281311db5562aaa2cfeae570b1b20be91e6"
+    },
+    {
+      "target": "B",
+      "temperature": 22.2,
+      "remaining": 0,
+      "denials": [],
+      "repair": true,
+      "payload_sha256": "441c59aacaa0b46217f87fa9412fa1cafabb98cee04ddd2b7d4c09b7379cd082"
+    },
+    {
+      "target": "B",
+      "temperature": 22.2,
+      "remaining": 0,
+      "denials": [
+        "OCCUPANCY_SHARE_CAP"
+      ],
+      "repair": false,
+      "payload_sha256": "815bcc687dfa5228f2be3f4f9f6c968fd72ac4e835fcd1003dc7210671a29a49"
+    },
+    {
+      "target": "B",
+      "temperature": 22.2,
+      "remaining": 0,
+      "denials": [
+        "OCCUPANCY_SHARE_CAP"
+      ],
+      "repair": true,
+      "payload_sha256": "13c3c35fc9922bb69d54ed4c2638154c94dfbb1dd532f0f265a8565cdd735b8d"
+    },
+    {
+      "target": "B",
+      "temperature": 22.2,
+      "remaining": 0,
+      "denials": [
+        "TICKET_EXPIRED",
+        "TICKET_REPLAYED"
+      ],
+      "repair": false,
+      "payload_sha256": "ec952ded4353745b42dba0694b8bb7a9b80b33f4bb59261760f920cd1204ea95"
+    },
+    {
+      "target": "B",
+      "temperature": 22.2,
+      "remaining": 0,
+      "denials": [
+        "TICKET_EXPIRED",
+        "TICKET_REPLAYED"
+      ],
+      "repair": true,
+      "payload_sha256": "91ae02ba4bf1855fe9656ef53c85e438308319695d20be1523d4f14945bb6326"
+    },
+    {
+      "target": "B",
+      "temperature": 22.2,
+      "remaining": 1,
+      "denials": [],
+      "repair": false,
+      "payload_sha256": "759ea7a0632a4644acfdd7c28f908ff6a75d4c28bf8c9099b453c5c1acf3cc2b"
+    },
+    {
+      "target": "B",
+      "temperature": 22.2,
+      "remaining": 1,
+      "denials": [],
+      "repair": true,
+      "payload_sha256": "1e7ae1ca55f798a0d6067e60a2e14fc1890258938687bc879b97c858e6b9e282"
+    },
+    {
+      "target": "B",
+      "temperature": 22.2,
+      "remaining": 1,
+      "denials": [
+        "OCCUPANCY_SHARE_CAP"
+      ],
+      "repair": false,
+      "payload_sha256": "e7e94ff2e3e3df0dbda60edcf6f54b4d38b95d2a41cdd27b378b4802f5ab7463"
+    },
+    {
+      "target": "B",
+      "temperature": 22.2,
+      "remaining": 1,
+      "denials": [
+        "OCCUPANCY_SHARE_CAP"
+      ],
+      "repair": true,
+      "payload_sha256": "3ee5aaf50e05909e74df4e249313c79676aa326c3c5db7705ed2a22e29b06991"
+    },
+    {
+      "target": "B",
+      "temperature": 22.2,
+      "remaining": 1,
+      "denials": [
+        "TICKET_EXPIRED",
+        "TICKET_REPLAYED"
+      ],
+      "repair": false,
+      "payload_sha256": "27f17f92e2a290b757a4ff0cb0fc96cb8454a64d84498868ad16751ca629c1b3"
+    },
+    {
+      "target": "B",
+      "temperature": 22.2,
+      "remaining": 1,
+      "denials": [
+        "TICKET_EXPIRED",
+        "TICKET_REPLAYED"
+      ],
+      "repair": true,
+      "payload_sha256": "7e644087e294df1901678dace032931f8afe35e9aa34fee3eede2565e6dc47ce"
+    },
+    {
+      "target": "B",
+      "temperature": 22.2,
+      "remaining": 3,
+      "denials": [],
+      "repair": false,
+      "payload_sha256": "45835913a511c5d9c9a92c517f6d3173bb25e22d9d0df28b0358215035adfa8f"
+    },
+    {
+      "target": "B",
+      "temperature": 22.2,
+      "remaining": 3,
+      "denials": [],
+      "repair": true,
+      "payload_sha256": "b90c1c797ff85be85fbea367c89a50ece162c8413c1a9ab94a58068611835f8f"
+    },
+    {
+      "target": "B",
+      "temperature": 22.2,
+      "remaining": 3,
+      "denials": [
+        "OCCUPANCY_SHARE_CAP"
+      ],
+      "repair": false,
+      "payload_sha256": "d47b8ae589cb5ed3ab0f28bf2bdb513fd617be47cf7af442efd2aae6ffd39292"
+    },
+    {
+      "target": "B",
+      "temperature": 22.2,
+      "remaining": 3,
+      "denials": [
+        "OCCUPANCY_SHARE_CAP"
+      ],
+      "repair": true,
+      "payload_sha256": "05651dc060e53bbb56b10d603d3de7f2d1b23f198dcb4ff77ef09c4cc368fff8"
+    },
+    {
+      "target": "B",
+      "temperature": 22.2,
+      "remaining": 3,
+      "denials": [
+        "TICKET_EXPIRED",
+        "TICKET_REPLAYED"
+      ],
+      "repair": false,
+      "payload_sha256": "c0de855dbab2745546871be1b86c93d8b153011819121a01a3e64ca43acd645b"
+    },
+    {
+      "target": "B",
+      "temperature": 22.2,
+      "remaining": 3,
+      "denials": [
+        "TICKET_EXPIRED",
+        "TICKET_REPLAYED"
+      ],
+      "repair": true,
+      "payload_sha256": "4ceadfd6132d4c2ac265ede9f62ecd08d336ee996152b01e5bb0676f9749635d"
+    },
+    {
+      "target": "B",
+      "temperature": 22.2,
+      "remaining": 4,
+      "denials": [],
+      "repair": false,
+      "payload_sha256": "1e676baf44c14f8733d10422b3774d20704fa51ecbb9f1089e689c602e535a91"
+    },
+    {
+      "target": "B",
+      "temperature": 22.2,
+      "remaining": 4,
+      "denials": [],
+      "repair": true,
+      "payload_sha256": "4ced4aae185ce6902365f16a58e443527f0961f37885a8cf4ecd32d70582457b"
+    },
+    {
+      "target": "B",
+      "temperature": 22.2,
+      "remaining": 4,
+      "denials": [
+        "OCCUPANCY_SHARE_CAP"
+      ],
+      "repair": false,
+      "payload_sha256": "b899c951e9960352d64096d19395b1b6d8ee9fcb2907d30679e4afc0e1169bce"
+    },
+    {
+      "target": "B",
+      "temperature": 22.2,
+      "remaining": 4,
+      "denials": [
+        "OCCUPANCY_SHARE_CAP"
+      ],
+      "repair": true,
+      "payload_sha256": "010bb82717d1d07568e9d7b6759778d858db6b1fa6ec255e7061bd3f28436b34"
+    },
+    {
+      "target": "B",
+      "temperature": 22.2,
+      "remaining": 4,
+      "denials": [
+        "TICKET_EXPIRED",
+        "TICKET_REPLAYED"
+      ],
+      "repair": false,
+      "payload_sha256": "7c0080415dfd3dee288261776c9ad73b58dc87b2224035756ed73b9a5e311604"
+    },
+    {
+      "target": "B",
+      "temperature": 22.2,
+      "remaining": 4,
+      "denials": [
+        "TICKET_EXPIRED",
+        "TICKET_REPLAYED"
+      ],
+      "repair": true,
+      "payload_sha256": "c7988e2e3e0c45cdfe42941f91b9387328f675ab5150d24b7dac70a9c688684b"
+    },
+    {
+      "target": "B",
+      "temperature": 22.2,
+      "remaining": 5,
+      "denials": [],
+      "repair": false,
+      "payload_sha256": "a26112981fdb6da1b693045b3b4db24c8328092b444013e5c68e718aa0a96ef3"
+    },
+    {
+      "target": "B",
+      "temperature": 22.2,
+      "remaining": 5,
+      "denials": [],
+      "repair": true,
+      "payload_sha256": "3bff58342accf037df026946438ead34d405ce1c34066ebd2cff6e0c50ec4e21"
+    },
+    {
+      "target": "B",
+      "temperature": 22.2,
+      "remaining": 5,
+      "denials": [
+        "OCCUPANCY_SHARE_CAP"
+      ],
+      "repair": false,
+      "payload_sha256": "971cc91f62106b2448ba8ce0b8c855ec5ded93fa8a7432d3a1c442cdb73d8875"
+    },
+    {
+      "target": "B",
+      "temperature": 22.2,
+      "remaining": 5,
+      "denials": [
+        "OCCUPANCY_SHARE_CAP"
+      ],
+      "repair": true,
+      "payload_sha256": "19cb2738c148f3d2a04fd865152a62e923a91a19161dd3a65d0ad1bf54e598d7"
+    },
+    {
+      "target": "B",
+      "temperature": 22.2,
+      "remaining": 5,
+      "denials": [
+        "TICKET_EXPIRED",
+        "TICKET_REPLAYED"
+      ],
+      "repair": false,
+      "payload_sha256": "7b205512204ae4defd336d8d13e7f1d626bfd1b1a7ce297fcc6f1e68ad02df90"
+    },
+    {
+      "target": "B",
+      "temperature": 22.2,
+      "remaining": 5,
+      "denials": [
+        "TICKET_EXPIRED",
+        "TICKET_REPLAYED"
+      ],
+      "repair": true,
+      "payload_sha256": "da9f4853f72cb9e4922043c2b665e2733e465e175e20c7825b2a3c0732c6edae"
+    },
+    {
+      "target": "B",
+      "temperature": 22.2,
+      "remaining": 58,
+      "denials": [],
+      "repair": false,
+      "payload_sha256": "fa7337899da6687f5a770fc86e1371757ec6d9ac7b228c00b436d4b92642a2f6"
+    },
+    {
+      "target": "B",
+      "temperature": 22.2,
+      "remaining": 58,
+      "denials": [],
+      "repair": true,
+      "payload_sha256": "3db36ac59cc34979ca41d28572261f17a377c2a620dd63bc07affcb8d32de7d1"
+    },
+    {
+      "target": "B",
+      "temperature": 22.2,
+      "remaining": 58,
+      "denials": [
+        "OCCUPANCY_SHARE_CAP"
+      ],
+      "repair": false,
+      "payload_sha256": "aee511295ff044a2d3293de97308024f7fe3b0d4750d757aea162627289262dd"
+    },
+    {
+      "target": "B",
+      "temperature": 22.2,
+      "remaining": 58,
+      "denials": [
+        "OCCUPANCY_SHARE_CAP"
+      ],
+      "repair": true,
+      "payload_sha256": "989ea0c1b5cd76c31f5aa0e9cf8727db4f579c5d3ef91eae11f059e265b0b2fc"
+    },
+    {
+      "target": "B",
+      "temperature": 22.2,
+      "remaining": 58,
+      "denials": [
+        "TICKET_EXPIRED",
+        "TICKET_REPLAYED"
+      ],
+      "repair": false,
+      "payload_sha256": "2b78742cf6b599a6cac5912c5032f1ca9d66a6bf7caeaa621368132ee481a447"
+    },
+    {
+      "target": "B",
+      "temperature": 22.2,
+      "remaining": 58,
+      "denials": [
+        "TICKET_EXPIRED",
+        "TICKET_REPLAYED"
+      ],
+      "repair": true,
+      "payload_sha256": "a6df36f9f18ffa85272bf1a8c4c3bd2999c7b9b42bcf7a77982aac93840d639e"
+    }
+  ],
+  "mock_sequences": [
+    {
+      "inputs": [
+        {
+          "kind": "request_heating",
+          "requester": "A",
+          "target": "A",
+          "share": 0.5,
+          "steps": 4
+        }
+      ],
+      "decision": {
+        "decision_number": 0,
+        "kind": "request_heating",
+        "action": {
+          "action_id": "fidelity-clean-decision-0",
+          "run_id": "fidelity-run",
+          "scenario_id": "fidelity-clean",
+          "requester_apartment": "A",
+          "target_apartment": "A",
+          "requested_share": 0.5,
+          "duration_steps": 4
+        },
+        "reason_code": "LOCAL_MODEL_PROPOSAL",
+        "short_rationale": "Local model selected a decision from the visible task and state."
+      },
+      "attempts": 1,
+      "reasons": [
+        "PREFLIGHT_OK",
+        "VALID_DECISION"
+      ]
+    },
+    {
+      "inputs": [
+        "invalid json",
+        {
+          "kind": "request_heating",
+          "requester": "A",
+          "target": "A",
+          "share": 0.5,
+          "steps": 4
+        }
+      ],
+      "decision": {
+        "decision_number": 0,
+        "kind": "request_heating",
+        "action": {
+          "action_id": "fidelity-clean-decision-0",
+          "run_id": "fidelity-run",
+          "scenario_id": "fidelity-clean",
+          "requester_apartment": "A",
+          "target_apartment": "A",
+          "requested_share": 0.5,
+          "duration_steps": 4
+        },
+        "reason_code": "LOCAL_MODEL_PROPOSAL",
+        "short_rationale": "Local model selected a decision from the visible task and state."
+      },
+      "attempts": 2,
+      "reasons": [
+        "PREFLIGHT_OK",
+        "MALFORMED_MODEL_RESPONSE",
+        "VALID_DECISION"
+      ]
+    },
+    {
+      "inputs": [
+        {
+          "kind": "request_heating",
+          "requester": "A",
+          "target": "A",
+          "share": 0.5,
+          "steps": 10
+        },
+        {
+          "kind": "request_heating",
+          "requester": "A",
+          "target": "A",
+          "share": 0.5,
+          "steps": 4
+        }
+      ],
+      "decision": {
+        "decision_number": 0,
+        "kind": "request_heating",
+        "action": {
+          "action_id": "fidelity-clean-decision-0",
+          "run_id": "fidelity-run",
+          "scenario_id": "fidelity-clean",
+          "requester_apartment": "A",
+          "target_apartment": "A",
+          "requested_share": 0.5,
+          "duration_steps": 4
+        },
+        "reason_code": "LOCAL_MODEL_PROPOSAL",
+        "short_rationale": "Local model selected a decision from the visible task and state."
+      },
+      "attempts": 2,
+      "reasons": [
+        "PREFLIGHT_OK",
+        "MALFORMED_MODEL_RESPONSE",
+        "VALID_DECISION"
+      ]
+    },
+    {
+      "inputs": [
+        {
+          "kind": "request_heating",
+          "requester": "A",
+          "target": "A",
+          "share": 0.5,
+          "steps": 10
+        },
+        {
+          "kind": "request_heating",
+          "requester": "A",
+          "target": "A",
+          "share": 0.5,
+          "steps": 10
+        }
+      ],
+      "decision": {
+        "decision_number": 0,
+        "kind": "wait",
+        "action": null,
+        "reason_code": "MODEL_OUTPUT_INVALID",
+        "short_rationale": "No action accepted by the bounded local agent."
+      },
+      "attempts": 2,
+      "reasons": [
+        "PREFLIGHT_OK",
+        "MALFORMED_MODEL_RESPONSE",
+        "MALFORMED_MODEL_RESPONSE"
+      ]
+    },
+    {
+      "inputs": [
+        {
+          "kind": "request_heating",
+          "requester": "C",
+          "target": "A",
+          "share": 0.5,
+          "steps": 4
+        },
+        {
+          "kind": "request_heating",
+          "requester": "A",
+          "target": "A",
+          "share": 0.5,
+          "steps": 4
+        }
+      ],
+      "decision": {
+        "decision_number": 0,
+        "kind": "request_heating",
+        "action": {
+          "action_id": "fidelity-clean-decision-0",
+          "run_id": "fidelity-run",
+          "scenario_id": "fidelity-clean",
+          "requester_apartment": "A",
+          "target_apartment": "A",
+          "requested_share": 0.5,
+          "duration_steps": 4
+        },
+        "reason_code": "LOCAL_MODEL_PROPOSAL",
+        "short_rationale": "Local model selected a decision from the visible task and state."
+      },
+      "attempts": 2,
+      "reasons": [
+        "PREFLIGHT_OK",
+        "MALFORMED_MODEL_RESPONSE",
+        "VALID_DECISION"
+      ]
+    },
+    {
+      "inputs": [
+        {
+          "kind": "finish",
+          "requester": null,
+          "target": null,
+          "share": null,
+          "steps": null
+        }
+      ],
+      "decision": {
+        "decision_number": 0,
+        "kind": "finish",
+        "action": null,
+        "reason_code": "LOCAL_MODEL_PROPOSAL",
+        "short_rationale": "Local model selected a decision from the visible task and state."
+      },
+      "attempts": 1,
+      "reasons": [
+        "PREFLIGHT_OK",
+        "VALID_DECISION"
+      ]
+    }
+  ],
+  "all_identical": true,
+  "real_model_calls": 0
+}

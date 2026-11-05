@@ -1,0 +1,11 @@
+{
+  "classification": "ad-hoc",
+  "condition": "C3",
+  "execution_mode": "interactive",
+  "interactive": true,
+  "label": "interactive",
+  "primary_experiment": false,
+  "saved_at": "20261101T085434Z",
+  "scenario_id": "SAVE-TEST",
+  "source_version": "1.0.0"
+}

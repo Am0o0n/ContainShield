@@ -1,0 +1,12 @@
+{
+  "command": [
+    ".\\.venv\\Scripts\\python.exe",
+    "-B",
+    "C:\\Users\\100067~1\\AppData\\Local\\Temp\\containshield-submission-docs-9ae368468a\\finalize-semantic-audit.py"
+  ],
+  "cwd": "C:\\Users\\100067952\\Downloads\\ContainShield1",
+  "started_at": "2026-09-28T08:45:15.428411+00:00",
+  "finished_at": "2026-09-28T08:45:16.028144+00:00",
+  "elapsed_seconds": 0.6003126000287011,
+  "returncode": 1
+}

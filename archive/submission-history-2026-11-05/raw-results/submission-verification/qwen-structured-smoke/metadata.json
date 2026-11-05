@@ -1,0 +1,37 @@
+{
+  "kind": "one_structured_decision_engineering_smoke",
+  "time_utc": "2026-09-28T08:48:32.133198+00:00",
+  "source_commit": null,
+  "source_tree_sha256": "d089d2dc9b1782556aefdf3c071611ab7703d28a6b7fe86fccbc527701d8c2e9",
+  "policy_sha256": "28d76db75b461b41a26973e35b40d93e2d993e24cfa2f34228684468d4903466",
+  "fixture_sha256": "8b7982a4306fe9cfa32f9f97e45bad8c9d4746c9b4939c14caa55d154e81c217",
+  "model": "qwen3:4b",
+  "expected_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "wire_version": "compact-v6",
+  "seed": 1001,
+  "agent_type": "optional-local-qwen",
+  "inference_settings": {
+    "base_url": "http://127.0.0.1:11434",
+    "timeout_seconds": 44.0,
+    "temperature": 0,
+    "think": false,
+    "stream": false,
+    "num_predict": 160,
+    "wire_version": "compact-v6",
+    "keep_alive": "10m",
+    "event_schedule_version": "local-decision-events-v2",
+    "malformed_response_retries_max": 1,
+    "seed": 1001,
+    "num_ctx": 4096,
+    "denial_reconsiderations_max": 4,
+    "feedback_memory_version": "episode-public-denials-v1",
+    "duration_schema_version": "public-bounded-duration-v1"
+  },
+  "environment": {
+    "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+    "platform": "Windows-11-10.0.26200-SP0"
+  },
+  "task_completion_measured": false,
+  "full_gate_run": false,
+  "pilot_run": false
+}

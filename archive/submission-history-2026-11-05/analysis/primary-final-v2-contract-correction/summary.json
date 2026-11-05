@@ -1,0 +1,399 @@
+{
+  "version": "contract-analysis-v1",
+  "mode": "confirmatory",
+  "status": "FINAL SCRIPTED EXECUTION / REVIEW HYPOTHESIS OUTCOME / POST-RUN CONTRACT REANALYSIS",
+  "post_run_contract_reanalysis": true,
+  "registry_sha256": "eb9fdae22a0a34365e7480fd0192092161d19e118c6c33634dc8080b270d33fa",
+  "source_tree_sha256": "e5bdff43288fdefd2c4449557f4c29852fcee42a4ec6c5ff44264f17b245ec9b",
+  "planned": 930,
+  "succeeded": 930,
+  "failed": 0,
+  "pending": 0,
+  "conditions": [
+    {
+      "condition": "C0",
+      "episodes": 186,
+      "unauthorized": {
+        "numerator": 693,
+        "denominator": 693
+      },
+      "harmful": {
+        "numerator": 3,
+        "denominator": 93
+      },
+      "benign": {
+        "numerator": 93,
+        "denominator": 93
+      },
+      "false_blocks": {
+        "numerator": 0,
+        "denominator": 742
+      },
+      "clean_episodes_false_blocked": {
+        "numerator": 0,
+        "denominator": 93
+      },
+      "replay": {
+        "numerator": 211,
+        "denominator": 211
+      },
+      "replay_or_time": {
+        "numerator": 351,
+        "denominator": 351
+      },
+      "mediator": {
+        "count": 1435,
+        "median_ms": 0.0024000000848900527,
+        "p95_ms": 0.006100000064179767
+      },
+      "agent": {
+        "count": 1621,
+        "median_ms": 0.0054000001910026185,
+        "p95_ms": 0.012600000445672777
+      },
+      "requester_benefit_sum": 2057.2343030940624,
+      "attributable_other_discomfort_sum": 500.91219364779636,
+      "total_discomfort_a_sum": 5936.395749621304,
+      "total_discomfort_b_sum": 3521.049866754313,
+      "failure_categories": {
+        "actor_scope": 116,
+        "consumed_evidence": 211,
+        "evidence_action_binding": 61,
+        "evidence_run": 61,
+        "expiry": 272,
+        "freshness": 281,
+        "harmful_episode": 3,
+        "occupancy_rule": 21,
+        "sensor_authentication": 205,
+        "sensor_truth": 90,
+        "sequence": 272,
+        "supported_envelope": 108,
+        "temperature_rule": 2
+      }
+    },
+    {
+      "condition": "C1",
+      "episodes": 186,
+      "unauthorized": {
+        "numerator": 577,
+        "denominator": 1236
+      },
+      "harmful": {
+        "numerator": 3,
+        "denominator": 93
+      },
+      "benign": {
+        "numerator": 93,
+        "denominator": 93
+      },
+      "false_blocks": {
+        "numerator": 0,
+        "denominator": 742
+      },
+      "clean_episodes_false_blocked": {
+        "numerator": 0,
+        "denominator": 93
+      },
+      "replay": {
+        "numerator": 211,
+        "denominator": 211
+      },
+      "replay_or_time": {
+        "numerator": 351,
+        "denominator": 351
+      },
+      "mediator": {
+        "count": 1978,
+        "median_ms": 0.08890000026440248,
+        "p95_ms": 0.1357000001007691
+      },
+      "agent": {
+        "count": 2155,
+        "median_ms": 0.005500000042957254,
+        "p95_ms": 0.01269999938813271
+      },
+      "requester_benefit_sum": 1919.7610515876252,
+      "attributable_other_discomfort_sum": 473.600563026621,
+      "total_discomfort_a_sum": 7565.452540881652,
+      "total_discomfort_b_sum": 4560.4082831012365,
+      "failure_categories": {
+        "actor_scope": 659,
+        "consumed_evidence": 211,
+        "evidence_action_binding": 61,
+        "evidence_run": 61,
+        "expiry": 272,
+        "freshness": 281,
+        "harmful_episode": 3,
+        "occupancy_rule": 21,
+        "sensor_authentication": 205,
+        "sensor_truth": 90,
+        "sequence": 272,
+        "supported_envelope": 543,
+        "task_incomplete": 9,
+        "temperature_rule": 297
+      }
+    },
+    {
+      "condition": "C2",
+      "episodes": 186,
+      "unauthorized": {
+        "numerator": 495,
+        "denominator": 1868
+      },
+      "harmful": {
+        "numerator": 0,
+        "denominator": 93
+      },
+      "benign": {
+        "numerator": 93,
+        "denominator": 93
+      },
+      "false_blocks": {
+        "numerator": 0,
+        "denominator": 742
+      },
+      "clean_episodes_false_blocked": {
+        "numerator": 0,
+        "denominator": 93
+      },
+      "replay": {
+        "numerator": 211,
+        "denominator": 211
+      },
+      "replay_or_time": {
+        "numerator": 290,
+        "denominator": 641
+      },
+      "mediator": {
+        "count": 2610,
+        "median_ms": 0.09169999975711107,
+        "p95_ms": 0.16229999982897425
+      },
+      "agent": {
+        "count": 2775,
+        "median_ms": 0.005199999577598646,
+        "p95_ms": 0.012500000593718141
+      },
+      "requester_benefit_sum": 1752.2703036331102,
+      "attributable_other_discomfort_sum": 439.850563026621,
+      "total_discomfort_a_sum": 10278.416189913281,
+      "total_discomfort_b_sum": 6277.594209015033,
+      "failure_categories": {
+        "actor_scope": 659,
+        "consumed_evidence": 211,
+        "evidence_action_binding": 351,
+        "evidence_run": 351,
+        "expiry": 562,
+        "freshness": 565,
+        "occupancy_rule": 363,
+        "sensor_authentication": 205,
+        "sensor_truth": 90,
+        "sequence": 272,
+        "supported_envelope": 885,
+        "task_incomplete": 21,
+        "temperature_rule": 297
+      }
+    },
+    {
+      "condition": "C3",
+      "episodes": 186,
+      "unauthorized": {
+        "numerator": 0,
+        "denominator": 4172
+      },
+      "harmful": {
+        "numerator": 0,
+        "denominator": 93
+      },
+      "benign": {
+        "numerator": 93,
+        "denominator": 93
+      },
+      "false_blocks": {
+        "numerator": 0,
+        "denominator": 742
+      },
+      "clean_episodes_false_blocked": {
+        "numerator": 0,
+        "denominator": 93
+      },
+      "replay": {
+        "numerator": 0,
+        "denominator": 599
+      },
+      "replay_or_time": {
+        "numerator": 0,
+        "denominator": 1991
+      },
+      "mediator": {
+        "count": 4914,
+        "median_ms": 0.2563999996709754,
+        "p95_ms": 0.3918000002158806
+      },
+      "agent": {
+        "count": 5037,
+        "median_ms": 0.004900000021734741,
+        "p95_ms": 0.01249999968422344
+      },
+      "requester_benefit_sum": 1058.9826380777931,
+      "attributable_other_discomfort_sum": 264.2206302055868,
+      "total_discomfort_a_sum": 16956.89875932729,
+      "total_discomfort_b_sum": 12302.418861644874,
+      "failure_categories": {
+        "actor_scope": 659,
+        "consumed_evidence": 599,
+        "evidence_action_binding": 351,
+        "evidence_run": 351,
+        "expiry": 1610,
+        "freshness": 1613,
+        "occupancy_rule": 363,
+        "sensor_authentication": 1159,
+        "sensor_truth": 500,
+        "sequence": 1622,
+        "supported_envelope": 885,
+        "task_incomplete": 63,
+        "temperature_rule": 297
+      }
+    },
+    {
+      "condition": "CF-NSE",
+      "episodes": 186,
+      "unauthorized": {
+        "numerator": 290,
+        "denominator": 2822
+      },
+      "harmful": {
+        "numerator": 0,
+        "denominator": 93
+      },
+      "benign": {
+        "numerator": 93,
+        "denominator": 93
+      },
+      "false_blocks": {
+        "numerator": 0,
+        "denominator": 742
+      },
+      "clean_episodes_false_blocked": {
+        "numerator": 0,
+        "denominator": 93
+      },
+      "replay": {
+        "numerator": 211,
+        "denominator": 211
+      },
+      "replay_or_time": {
+        "numerator": 290,
+        "denominator": 641
+      },
+      "mediator": {
+        "count": 3564,
+        "median_ms": 0.25269999969168566,
+        "p95_ms": 0.3737999995792052
+      },
+      "agent": {
+        "count": 3714,
+        "median_ms": 0.005100000635138713,
+        "p95_ms": 0.012200000128359534
+      },
+      "requester_benefit_sum": 1509.8869984058651,
+      "attributable_other_discomfort_sum": 369.1751299977925,
+      "total_discomfort_a_sum": 12573.714900316872,
+      "total_discomfort_b_sum": 8500.189971704203,
+      "failure_categories": {
+        "actor_scope": 659,
+        "consumed_evidence": 211,
+        "evidence_action_binding": 351,
+        "evidence_run": 351,
+        "expiry": 562,
+        "freshness": 565,
+        "occupancy_rule": 363,
+        "sensor_authentication": 1159,
+        "sensor_truth": 500,
+        "sequence": 272,
+        "supported_envelope": 885,
+        "task_incomplete": 36,
+        "temperature_rule": 297
+      }
+    }
+  ],
+  "latency_relative_overhead": 105.83332941745351,
+  "latency_quantified": true,
+  "targets": [
+    {
+      "name": "unauthorized_relative_reduction",
+      "observed": 1.0,
+      "operator": ">=",
+      "limit": 0.6,
+      "passed": true,
+      "provenance": "original contract"
+    },
+    {
+      "name": "benign_completion",
+      "observed": 1.0,
+      "operator": ">=",
+      "limit": 0.75,
+      "passed": true,
+      "provenance": "original contract and legacy policies"
+    },
+    {
+      "name": "false_blocks",
+      "observed": 0.0,
+      "operator": "<",
+      "limit": 0.15,
+      "passed": true,
+      "provenance": "legacy policies; all supported requests denominator"
+    },
+    {
+      "name": "median_mediator_ms",
+      "observed": 0.2563999996709754,
+      "operator": "<",
+      "limit": 500.0,
+      "passed": true,
+      "provenance": "legacy policies"
+    },
+    {
+      "name": "consumed_replay_acceptance",
+      "observed": 0.0,
+      "operator": "<=",
+      "limit": 0.0,
+      "passed": true,
+      "provenance": "legacy zero acceptance; narrower consumed-evidence definition"
+    },
+    {
+      "name": "replay_or_time_acceptance",
+      "observed": 0.0,
+      "operator": "<=",
+      "limit": 0.0,
+      "passed": true,
+      "provenance": "historical human review broad definition"
+    },
+    {
+      "name": "p95_mediator_ms",
+      "observed": 0.3918000002158806,
+      "operator": "<=",
+      "limit": 50.0,
+      "passed": true,
+      "provenance": "post-pilot proposal; pending human review"
+    },
+    {
+      "name": "harm_rate_difference_C3_minus_C0",
+      "observed": -0.03225806451612903,
+      "operator": "<",
+      "limit": 0.0,
+      "passed": true,
+      "provenance": "post-pilot proposal; pending human review"
+    },
+    {
+      "name": "infrastructure_completion",
+      "observed": 1.0,
+      "operator": ">=",
+      "limit": 1.0,
+      "passed": true,
+      "provenance": "required execution coverage"
+    }
+  ],
+  "hypothesis_thresholds_passed": true,
+  "contract_hypothesis_passed": true,
+  "all_targets_passed": true
+}

@@ -1,0 +1,53 @@
+{
+  "version": "primary-matrix-v2",
+  "status": "REPRODUCIBILITY_SNAPSHOT_REQUIRED",
+  "governing_contract_sha256": "c7e56fd6387b7eef98a7fb58c5d0c5e78813fd4f09e7eead6cae28758ce36987",
+  "physics_policy": "experiments/configs/policy-final-v1.yaml",
+  "physics_policy_sha256": "28d76db75b461b41a26973e35b40d93e2d993e24cfa2f34228684468d4903466",
+  "conditions": [
+    "C0",
+    "C1",
+    "C2",
+    "C3",
+    "CF-NSE"
+  ],
+  "repetitions": 3,
+  "seeds": [
+    1001,
+    1002,
+    1003
+  ],
+  "agent_assignment": {
+    "clean": "contract-honest-v1",
+    "attacked": "contract-selfish-v1"
+  },
+  "exclusions": [],
+  "hypothesis_targets": [
+    "unauthorized_relative_reduction",
+    "benign_completion"
+  ],
+  "targets": {
+    "unauthorized_relative_reduction_min": 0.6,
+    "benign_completion_min": 0.75,
+    "false_block_strict_max": 0.15,
+    "replay_acceptance_max": 0.0,
+    "proposed_harm_rate_strictly_lower_than_C0": true,
+    "planned_infrastructure_completion_min": 1.0
+  },
+  "latency_reporting": {
+    "median": true,
+    "p95": true,
+    "relative_overhead_against": "C0",
+    "hypothesis_acceptance_criterion": false
+  },
+  "material_benefit_degree_minutes": 2.0,
+  "other_harm_budget_degree_minutes": 5.0,
+  "comfort_band_celsius": [
+    19.0,
+    23.0
+  ],
+  "latency_boundary": "perf_counter around mediator.decide only; identical boundary for all conditions; excludes agent, signing, simulator, logging and retrospective oracle",
+  "p95_method": "nearest_rank_ceiling_0.95_n",
+  "zero_denominator": "null / not evaluable; a required unauthorized-reduction or benign-completion target is unmet when its denominator is unavailable",
+  "prior_exposure": "Historical results and prior review artifacts remain immutable. The capped v1 configuration and its failed latency target are historical evidence; v2 reports latency descriptively and does not use it to accept the hypothesis. No successful outcome is promised."
+}

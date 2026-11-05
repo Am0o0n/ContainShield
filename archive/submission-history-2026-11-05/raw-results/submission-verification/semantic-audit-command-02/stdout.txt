@@ -1,0 +1,10 @@
+{
+  "status": "PASS",
+  "report": "C:\\Users\\100067952\\Downloads\\ContainShield1\\raw-results\\submission-verification\\semantic-audit.json",
+  "shared_engines": 12,
+  "primary_engines": 6,
+  "scenarios": 62,
+  "overlays": 62,
+  "public_cli_help_passed": 7,
+  "human_fields_blank": true
+}

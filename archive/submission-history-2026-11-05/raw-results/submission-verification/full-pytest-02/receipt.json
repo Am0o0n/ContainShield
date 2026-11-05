@@ -1,0 +1,14 @@
+{
+  "command": [
+    ".\\.venv\\Scripts\\python.exe",
+    "-B",
+    "-m",
+    "pytest",
+    "-q"
+  ],
+  "cwd": "C:\\Users\\100067952\\Downloads\\ContainShield1",
+  "started_at": "2026-09-28T08:44:37.040508+00:00",
+  "finished_at": "2026-09-28T08:47:07.998515+00:00",
+  "elapsed_seconds": 150.96483090001857,
+  "returncode": 0
+}
