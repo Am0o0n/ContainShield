@@ -1,10 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="880" height="410" viewBox="0 0 880 410" role="img" aria-labelledby="title desc">
-<title id="title">Historical primary unauthorized execution rates</title>
+<title id="title">Submission primary unauthorized execution rates</title>
 <desc id="desc">C0 100 percent, C1 46.68 percent, C2 26.50 percent, C3 zero percent, CF-NSE 10.28 percent. Denominators differ because subsequent agent behavior differs.</desc>
 <rect width="880" height="410" fill="#ffffff"/>
 <g font-family="Arial, sans-serif" fill="#172554">
 <text x="32" y="34" font-size="20" font-weight="bold">Unauthorized execution by security condition</text>
-<text x="32" y="58" font-size="13">Historical primary-final-v2 collection | 930 episodes | 2026-10-05</text>
+<text x="32" y="58" font-size="13">Fresh primary-submission collection | 930 episodes | 2026-11-05</text>
 <line x1="125.0" y1="85" x2="125.0" y2="340" stroke="#e2e8f0"/>
 <text x="125.0" y="360" text-anchor="middle" font-size="12">0%</text>
 <line x1="262.5" y1="85" x2="262.5" y2="340" stroke="#e2e8f0"/>

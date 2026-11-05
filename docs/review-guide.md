@@ -13,7 +13,7 @@ The active freeze binds source, configurations/prompts, the canonical corpus, do
 For a future newly reviewed version, first finish source/documentation and preserve its actual review statement in a UTF-8 text file. Use an exclusive new review output directory; never overwrite an existing freeze:
 
 ```powershell
-.\.venv\Scripts\python.exe scripts/freeze_submission.py --output reviews/future-submission --reviewer "Amina Mohamednour" --reviewer "Mueen Almasri" --date 2026-11-05 --attestation-file docs/review-attestation.txt --dataset raw-results/primary-final-v2 --dataset evidence/submission-history.zip --dataset docs/corpus-review-status.csv
+.\.venv\Scripts\python.exe scripts/freeze_submission.py --output reviews/future-submission --reviewer "Amina Mohamednour" --reviewer "Mueen Almasri" --date 2026-11-05 --attestation-file docs/review-attestation.txt --dataset evidence/initial-protocol-review.zip --dataset evidence/submission-history.zip --dataset evidence/qwen-operational-v6 --dataset docs/corpus-review-status.csv
 ```
 
 The example date/names describe the recorded review; a future review must use its own true date, statement and scope. The existing review statement must not be reused to imply that future uncollected results were already reviewed. Blank-template generators remain available for future work and intentionally create unapproved drafts. Old completed/blank versions are archived instead of competing as active freezes.

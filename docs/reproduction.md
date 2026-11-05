@@ -53,13 +53,14 @@ The command runs pytest, Ruff, mypy and `git diff --check`; it refuses failed ch
 
 The run plans 62 cases times five conditions times three seeds = 930 jobs. Preserve every started/completed/failed attempt and raw episode. Analysis reconstructs execution and emits `report.md`, `summary.json`, `request-scores.csv` and `episode-scores.jsonl`. Keep all target misses; do not copy provisional results into these directories or manually transcribe percentages.
 
-To re-evaluate the preserved historical run under the v2 contract wording without overwriting its original analysis:
+To re-evaluate the archived capped-v1 run under current contract wording, first extract the historical evidence into a new location:
 
 ```powershell
-.\.venv\Scripts\python.exe scripts/analyze_results.py --input raw-results/primary-final-v1 --output analysis/primary-final-v1-contract-reanalysis-new
+Expand-Archive -LiteralPath evidence/submission-history.zip -DestinationPath archive/reanalysis-new
+.\.venv\Scripts\python.exe scripts/analyze_results.py --input archive/reanalysis-new/raw-results/primary-final-v1 --output analysis/primary-final-v1-contract-reanalysis-new
 ```
 
-This is a post-run reanalysis of existing raw data, not a new primary evaluation. Historical review records, raw run and `analysis/primary-final-v1` remain unchanged.
+This is a post-run reanalysis, not a new collection. The original review records, raw run, failed capped-v1 analysis and later correction remain byte-preserved inside the archive. Use a fresh extraction/output directory and never overwrite the active submission or the original evidence.
 
 For a cleanly stopped or bounded run, use the documented explicit resume mode with unchanged frozen inputs. Completed jobs are not repeated. Abrupt interruption can leave an unfinished journal entry, orphan raw file or execution lock; these fail closed and must be preserved for audit, rather than treated as automatic recovery. Retry failed attempts only through the explicit retry option; their earlier failures remain recorded.
 

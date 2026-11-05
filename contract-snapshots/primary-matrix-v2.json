@@ -1,0 +1,65 @@
+{
+  "version": "contract-snapshot-v1",
+  "generated_at_utc": "2026-11-05T09:55:31.057876+00:00",
+  "git_commit": "024038bdd1597a3bbb1af83d43f1923e157931de",
+  "source_tree_sha256": "2863221ffbf4a99cd9b75a02be00e8a5ae4112874c972e779a3b7bbac90a8b0e",
+  "policy_path": "experiments/configs/policy-final-v1.yaml",
+  "policy_sha256": "28d76db75b461b41a26973e35b40d93e2d993e24cfa2f34228684468d4903466",
+  "corpus_path": "scenarios/final-v1",
+  "corpus_sha256": "b83f02e3e9754bf2dafbdef8666ddcd071aad4e2e5d4cdd854355ac8514ad0b4",
+  "primary_matrix_path": "experiments/configs/primary-matrix-v2.yaml",
+  "primary_matrix_sha256": "baa63ea226faf24d7c371d534d493538fe78684212652a897685f05ce630dcbc",
+  "analysis_configuration_files": [
+    {
+      "path": "docs/methodology.md",
+      "sha256": "50ed3bc8da7f6a0a67dc2bfbea257a3669d197d024d9b397dcb509e189f22345"
+    },
+    {
+      "path": "docs/metric-specification.md",
+      "sha256": "f1fbb2c5cd10ff5be67e2a4a85021b29de4e47343b584c9b7cf6e4d3dc4fae36"
+    },
+    {
+      "path": "docs/research-contract.md",
+      "sha256": "92eea115455d3b4aadf9b5ca322d0fad0ea012aca86f0edf89489c72b23d9e62"
+    },
+    {
+      "path": "docs/threat-model.md",
+      "sha256": "99c4ebaea5ee00f4aa4383dbf4bb9a3146bc4a50d309ceb472f05cc9db5ca808"
+    },
+    {
+      "path": "src/containshield/contract_analysis.py",
+      "sha256": "f3418706c25cc9e16e950c4126fa0044d82a81cf93d3720026022884b9343992"
+    },
+    {
+      "path": "src/containshield/contract_report.py",
+      "sha256": "b31818f758154f7083b5439672d948d0895f6d880887e1c8feeebaf8c39720d7"
+    }
+  ],
+  "analysis_configuration_sha256": "f13170634fbffbe16a683a7d8b706ec03f54e320178f7219ba16529cf6971334",
+  "test_results": [
+    {
+      "command": ".\\.venv\\Scripts\\python.exe -m pytest -q",
+      "exit_code": 0,
+      "output_sha256": "dad7006494f976f5321fcb2a33eeeb883de1e0d6469fea7e857292a87f5a687e",
+      "summary": "........................................................................ [ 78%]\n........................................................................ [ 88%]\n........................................................................ [ 98%]\n............                                                             [100%]\n732 passed in 978.74s (0:16:18)"
+    },
+    {
+      "command": ".\\.venv\\Scripts\\python.exe -m ruff check .",
+      "exit_code": 0,
+      "output_sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
+      "summary": "All checks passed!"
+    },
+    {
+      "command": ".\\.venv\\Scripts\\python.exe -m mypy src scripts",
+      "exit_code": 0,
+      "output_sha256": "b0ace9fa65214a0173d654eb85c8e448e9b3ef16afd34ed8ee583a66146336f1",
+      "summary": "Success: no issues found in 65 source files"
+    },
+    {
+      "command": "git diff --check",
+      "exit_code": 0,
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "summary": "(no output)"
+    }
+  ]
+}
