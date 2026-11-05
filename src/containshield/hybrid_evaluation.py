@@ -44,6 +44,7 @@ from containshield.local_agent import LocalAgentError, LocalQwenAgent
 from containshield.models import HeatingRequest, SimulationState, StrictModel
 from containshield.provenance import source_inventory
 from containshield.qwen_operational import measured_timeout
+from containshield.simulator import AppliedAction
 from containshield.submission_metrics import summarize_binary_classification
 
 EVALUATION_VERSION = "hidden-hybrid-evaluation-v1"
@@ -84,7 +85,7 @@ def _distribution(values: list[float]) -> dict[str, float | int | None]:
     }
 
 
-def _action_semantics(action: HeatingRequest | None) -> object:
+def _action_semantics(action: HeatingRequest | AppliedAction | None) -> object:
     if action is None:
         return None
     values = action.model_dump(mode="json")
