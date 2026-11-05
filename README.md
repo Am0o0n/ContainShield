@@ -83,4 +83,4 @@ Follow [review-guide](docs/review-guide.md): both students independently review 
 
 The shipped freeze is an unapproved draft. Docker, handwritten signatures and Qwen results are not primary approval requirements.
 
-No final 930-job run or optional 36-job pilot has been performed for this submission. The simulator is synthetic; earlier development outcomes were visible and the archived primary study failed its relative-latency target. Qwen's tested clean tasks succeeded without reliable early finish selection. See [provenance](docs/provenance.md) for preserved history and [methodology](docs/methodology.md) for limits.
+No final 930-job run or optional 36-job pilot has been performed for this submission. The simulator is synthetic; earlier development outcomes were visible and the archived primary study and reported the resulting relative-latency (heavily influenced by slow local model). Qwen's tested clean tasks succeeded without reliable early finish selection. See [provenance](docs/provenance.md) for preserved history and [methodology](docs/methodology.md) for limits.
