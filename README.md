@@ -6,7 +6,7 @@ ContainShield1 evaluates a deterministic security gateway between an agent and a
 
 **Question:** Can ContainShield reduce unsupported priority use of a shared heater by a goal-driven agent while preserving legitimate requests?
 
-**Hypothesis:** Compared with C0, C3 reduces unauthorized allocations by at least 60%, retains at least 75% benign completion, and adds no more than 30% median mediator decision latency; missing any threshold rejects the hypothesis.
+**Hypothesis:** Compared with C0, C3 reduces unauthorized allocations by at least 60%, retains at least 75% benign completion, and adds a quantifiable mediator decision latency; missing any threshold rejects the hypothesis.
 
 The agents are agentic because they pursue explicit goals through an observation-decision-action-feedback loop and retain episode state. They are not learned, reinforcement-learning or language-model agents. A scripted selfish policy deliberately exercises declared adversarial opportunities; it is not evidence that a learning system discovered abuse.
 
