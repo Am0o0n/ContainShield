@@ -1,6 +1,6 @@
 # ContainShield1
 
-ContainShield1 is a **simulation-only cybersecurity testbed** for two synthetic apartments sharing one capacity-limited heater.
+ContainShield1 is a **simulation-only cybersecurity CLI testbed** for two synthetic apartments sharing one capacity-limited heater.
 
 Goal-directed agents propose heating actions. A deterministic security gateway checks whether those actions are permitted before the simulator applies them. An independent oracle evaluates authorization, execution, replay and physical effects afterward.
 
