@@ -11,7 +11,7 @@ The primary study uses deterministic honest and selfish scripted agents for repr
 - [Submission report](docs/final-report.md)
 - [Current approval](reviews/final-approval.json)
 - [Current freeze](reviews/freeze-manifest.json)
-- [Scenario review status](docs/corpus-review-status.csv)
+- [Scenario review status](docs/review-guide.md)
 - [Detailed results](docs/submission-results.md)
 
 ---
