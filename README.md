@@ -8,7 +8,7 @@ The primary study uses deterministic honest and selfish scripted agents for repr
 
 **Submission review:** APPROVED by Amina Mohamednour and Mueen Almasri.
 
-- [Submission report](docs/submission-report.md)
+- [Submission report](docs/final-report.md)
 - [Current approval](reviews/submission/approval.json)
 - [Current freeze](reviews/submission/freeze-manifest.json)
 - [Scenario review status](docs/corpus-review-status.csv)
