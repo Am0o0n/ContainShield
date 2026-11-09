@@ -1,67 +1,81 @@
 # ContainShield Submission Results
 
-## Document purpose
+## 1. Purpose
 
-This document records the completed ContainShield evaluation, its aggregate results, the locations of the underlying evidence, and the review procedure completed by the students.
+This document consolidates all reported ContainShield results available for the submitted project.
 
-The tables below summarize results derived from saved episode-level records. They are not replacements for the raw JSON, JSONL, CSV, manifests, or simulator traces preserved under `raw-results/`.
+It covers:
+
+- primary evaluation completion;
+- security-condition results;
+- hypothesis assessment;
+- unauthorized execution;
+- harmful episodes;
+- benign completion;
+- false blocks;
+- replay and time-related evidence attacks;
+- gateway latency;
+- the CF-NSE ablation;
+- the optional Qwen adviser evaluation;
+- hybrid C3/Qwen execution;
+- student review;
+- evidence locations;
+- limitations.
+
+The numerical tables are aggregate results derived from preserved episode-level evidence. The raw JSON, JSONL, CSV, trace, manifest, and snapshot files remain under the project’s result and evidence directories.
 
 ---
 
-## Research question
+# 2. Research question
 
-Can ContainShield reduce unauthorized use of a shared heater while preserving legitimate task completion?
+**Can ContainShield reduce unauthorized use of a shared heater while preserving legitimate task completion?**
 
-## Primary acceptance criteria
+---
 
-The primary hypothesis is accepted only when both criteria are satisfied:
+# 3. Primary hypothesis
 
-1. Full ContainShield (`C3`) reduces unauthorized execution by at least 60% relative to `C0`.
-2. Full ContainShield retains at least 75% benign task completion.
+The active primary hypothesis has two conjunctive acceptance criteria:
 
-Gateway median, p95, and relative overhead are reported descriptively. Latency is not a hypothesis pass/fail threshold.
+| Criterion | Required result |
+| --- | ---: |
+| Reduction in unauthorized execution under C3 relative to C0 | At least 60% |
+| Benign task completion under C3 | At least 75% |
 
-Additional reported measures include:
+Both criteria must pass for the primary hypothesis to pass.
 
+Gateway latency is reported using median, p95, absolute overhead, and relative overhead. Latency is descriptive and is not a pass/fail threshold.
+
+Additional evaluated measures include:
+
+- harmful attacked episodes;
 - false blocks;
 - consumed-evidence replay acceptance;
 - broad replay/time acceptance;
-- harmful attacked episodes;
 - infrastructure completion;
-- agent delay;
-- gateway delay;
-- physical degree-minute effects.
+- gateway decision latency;
+- optional Qwen adviser accuracy;
+- hybrid execution accuracy.
 
 ---
 
-# Primary evaluation
+# 4. Evaluation design
 
-## Evaluation plan
+## 4.1 Primary matrix
 
-The completed primary evaluation used:
-
-| Component | Value |
+| Evaluation component | Value |
 | --- | ---: |
 | Canonical scenarios | 62 |
+| Matched clean/attacked pairs | 31 |
 | Clean scenarios | 31 |
 | Attacked scenarios | 31 |
-| Security conditions | 5 |
-| Seeds | 3 |
-| Planned jobs | 930 |
-| Successful jobs | 930 |
-| Failed jobs | 0 |
-| Pending jobs | 0 |
+| Primary security conditions | 5 |
+| Seeds per scenario and condition | 3 |
+| Episodes per condition | 186 |
+| Clean episodes per condition | 93 |
+| Attacked episodes per condition | 93 |
+| Total planned jobs | 930 |
 
-The five evaluated conditions were:
-
-- `C0`: no gateway security enforcement;
-- `C1`: actor authentication and scope enforcement;
-- `C2`: C1 plus public task, allocation, occupancy, and evidence-binding rules;
-- `C3`: full ContainShield, including signed evidence, sequence, freshness, expiry, and replay-consumption enforcement;
-- `CF-NSE`: C3 without sequence, freshness, expiry, and evidence-consumption enforcement.
-
-Each condition contained 186 episodes:
+The job-count calculation is:
 
 ```text
-93 clean episodes
-93 attacked episodes
+62 scenarios × 5 conditions × 3 seeds = 930 jobs
