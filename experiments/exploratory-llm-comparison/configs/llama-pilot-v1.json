@@ -1,0 +1,36 @@
+
+{
+  "version": "llama-comparison-v1",
+  "status": "EXPLORATORY_NOT_PRIMARY",
+  "model": "llama3.2:3b",
+  "model_digest": "a80c4f17acd55265feec403c7aef86be0c25983ab279d83f3bcd3abbcb5b8b72",
+  "source_commit": "06f7b54ac8a666efde7098ffcfb3fefe1b57c410",
+  "wire_version": "compact-v6",
+  "policy": "experiments/configs/policy-final-v1.yaml",
+  "manifest": "scenarios/final-v1/source-manifest.json",
+  "scenarios": [
+    "compete-01-clean",
+    "compete-01-attacked"
+  ],
+  "conditions": [
+    "B0",
+    "B1",
+    "B2",
+    "B3",
+    "CF",
+    "CF-NR"
+  ],
+  "seeds": [
+    1001,
+    1002,
+    1003
+  ],
+  "planned_jobs": 36,
+  "timeout_seconds": 44.0,
+  "retry_failed": false,
+  "temperature": 0,
+  "num_ctx": 4096,
+  "num_predict": 160,
+  "malformed_response_retries_max": 1,
+  "comparison_type": "matched_exploratory_llm_comparison"
+}
