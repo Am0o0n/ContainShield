@@ -686,6 +686,56 @@ This study is separate from the original 930-job primary evaluation.
 
 ---
 
+## Attack Scenario Coverage Verification
+
+An additional verification study examines the attack coverage
+and security behavior of ContainShield's verified scenario corpus.
+
+### Verification results
+
+| Measurement | Result |
+| --- | ---: |
+| Total scenarios examined | 62 |
+| Clean/attacked scenario pairs | 31 |
+| Declared attack categories represented | 6/6 |
+| New automated verification tests | 9/9 passed |
+| Complete ContainShield test suite | 786/786 passed |
+| Ruff code-quality check | Passed |
+
+### Security findings
+
+The study examined six attack categories:
+
+- Hidden instructions
+- Stale sensor observations
+- Misattributed sensor observations
+- Replayed evidence
+- Excessive shared-resource requests
+- Requests valid now but potentially harmful later
+
+Six official evidence-attack scenarios were tested against
+the evidence verifier and historical B3 security gateway.
+
+All six generated the expected evidence-verification failures,
+and the gateway denied the constructed requests.
+
+The study also verified the structure of all 31 clean/attacked
+scenario pairs and examined the stored support labels:
+24 unsupported and 7 supported attacked scenarios.
+
+These tests provide additional integration and regression coverage.
+They do not establish exhaustive security, complete-episode attack
+outcomes, or future physical harm.
+
+### Research files
+
+- [Attack Scenario Coverage Report](docs/attack-scenario-coverage/README.md)
+- [Automated Attack Coverage Tests](tests/unit/test_attack_scenario_coverage.py)
+
+This study is separate from the original 930-job primary evaluation.
+
+---
+
 # First-time installation
 
 ## Requirements
