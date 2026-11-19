@@ -640,6 +640,52 @@ In one matched clean B3 episode (seed `1001`), Qwen first requested a `0.6` shar
 
 ---
 
+# Independent Security Label Verification
+
+An additional verification study was conducted to check whether ContainShield
+correctly classifies supported and unsupported heating requests.
+
+The study contributes to supported-envelope checking, independent label
+verification, and automated testing.
+
+## Verification results
+
+| Measurement | Result |
+| --- | ---: |
+| New automated verification tests | 45 |
+| New tests passed | 45/45 |
+| Complete ContainShield test suite | 777/777 passed |
+| Scenario definitions examined | 62 |
+| Distinct scenario-rule combinations | 5 |
+| Ruff code-quality check | Passed |
+
+## What was verified?
+
+- Heating-share and duration boundaries.
+- Apartment requester/target matching.
+- Required and optional evidence-status behavior.
+- Supported and unsupported requests across scenario-rule combinations.
+- Historical support-label fallback.
+- Oracle support-label consistency.
+
+The 62 scenarios contain five combinations of heating limits, permitted
+apartments, and evidence requirements.
+
+All 45 new tests passed. These results provide additional evidence that
+the support-classification functions behave as expected for the tested inputs.
+
+The tests do not establish exhaustive correctness, independently verify
+cryptographic signatures, or prove production security.
+
+## Research files
+
+- [Security Label Verification Report](docs/security-label-verification/README.md)
+- [Automated Verification Tests](tests/unit/test_independent_support_verification.py)
+
+This study is separate from the original 930-job primary evaluation.
+
+---
+
 # First-time installation
 
 ## Requirements
