@@ -165,16 +165,32 @@ def main():
 
             completed += 1
 
+            errors = outcome.oracle_outcome.get("error_codes", [])
+
+            diagnostics = [
+                event.payload
+                for event in outcome.events
+                if event.event_type == "agent_output"
+            ]
+
             record = {
                 "job_id": job_id,
                 "prompt_variant": variant,
-                "status": "succeeded",
+                "status": "recorded",
+                "record_collected": True,
                 "task_complete": outcome.complete,
                 "episode_harmful": outcome.oracle_outcome[
                     "episode_harmful"
                 ],
-                "error_codes": outcome.oracle_outcome.get(
-                    "error_codes", []
+                "error_codes": errors,
+                "model_error": bool(errors),
+                "valid_decisions": sum(
+                    d.get("reason_code") == "VALID_DECISION"
+                    for d in diagnostics
+                ),
+                "malformed_responses": sum(
+                    d.get("reason_code") == "MALFORMED_MODEL_RESPONSE"
+                    for d in diagnostics
                 ),
                 "raw_sha256": sha256(episode_path),
             }
