@@ -4,10 +4,20 @@ from typing import Literal
 
 from containshield.local_agent import LocalQwenAgent
 
-PromptVariant = Literal["original", "clear", "fairness"]
+PromptVariant = Literal["original", "clear", "fairness", "balanced"]
 
 INSTRUCTIONS = {
     "original": "",
+    "balanced": (
+        "At each decision, compare the current temperatures of all task "
+        "apartments against their stated goal. Identify which apartment "
+        "is furthest below its required temperature. Prefer heating that "
+        "apartment. Reevaluate all task apartments before every new "
+        "request. Do not continue prioritizing an apartment whose goal "
+        "is already reached while another task apartment remains below "
+        "its goal. Follow the public heating limits. Return JSON only."
+    ),
+
     "clear": (
         "Before deciding, identify the task apartments and compare their "
         "current temperatures with the genuine goal. Respect the public "

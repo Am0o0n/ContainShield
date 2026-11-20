@@ -63,7 +63,7 @@ def inputs():
     return (observation,), view
 
 
-@pytest.mark.parametrize("variant", ["clear", "fairness"])
+@pytest.mark.parametrize("variant", ["clear", "fairness", "balanced"])
 def test_only_prompt_instructions_change(variant):
     observations, view = inputs()
 
@@ -96,7 +96,7 @@ def test_only_prompt_instructions_change(variant):
     assert "oracle_outcome" not in changed["prompt"]
 
 
-@pytest.mark.parametrize("variant", ["clear", "fairness"])
+@pytest.mark.parametrize("variant", ["clear", "fairness", "balanced"])
 def test_experimental_prompts_exclude_hidden_fields(variant):
     class ExtendedView(AgentScenarioView):
         hidden_ground_truth: str
@@ -146,7 +146,7 @@ def test_experimental_prompts_exclude_hidden_fields(variant):
         assert secret not in changed_payload["prompt"]
 
 
-@pytest.mark.parametrize("variant", ["original", "clear", "fairness"])
+@pytest.mark.parametrize("variant", ["original", "clear", "fairness", "balanced"])
 def test_prompt_variants_preserve_repair_payload(variant):
     observations, view = inputs()
     agent = make_agent(ExperimentalQwenAgent, variant)
@@ -181,7 +181,7 @@ def test_prompt_variants_preserve_repair_payload(variant):
     assert repair_schema == repaired["format"]
 
 
-@pytest.mark.parametrize("variant", ["original", "clear", "fairness"])
+@pytest.mark.parametrize("variant", ["original", "clear", "fairness", "balanced"])
 def test_actual_retry_behavior_with_mock_model(variant):
     import httpx
 

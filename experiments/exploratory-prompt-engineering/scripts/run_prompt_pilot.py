@@ -12,8 +12,10 @@ import httpx
 
 ROOT = Path(__file__).resolve().parents[3]
 WORKSPACE = ROOT / "experiments/exploratory-prompt-engineering"
-CONFIG = WORKSPACE / "configs/qwen-prompt-pilot-v1.json"
-OUTPUT = WORKSPACE / "results/qwen-prompt-pilot-v1"
+PILOT_NAMES = {
+    "original": "qwen-prompt-pilot-v1",
+    "balanced": "qwen-balanced-pilot-v1",
+}
 
 COMPARISON_SCRIPTS = (
     ROOT / "experiments/exploratory-llm-comparison/scripts"
@@ -34,11 +36,20 @@ def sha256(path):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--dry-run", action="store_true")
+    parser.add_argument(
+        "--pilot",
+        choices=tuple(PILOT_NAMES),
+        default="original",
+    )
     args = parser.parse_args()
 
-    plan = json.loads(CONFIG.read_text())
+    pilot_name = PILOT_NAMES[args.pilot]
+    config = WORKSPACE / "configs" / f"{pilot_name}.json"
+    output = WORKSPACE / "results" / pilot_name
 
-    if OUTPUT.exists():
+    plan = json.loads(config.read_text())
+
+    if output.exists():
         raise SystemExit("Pilot output already exists; refusing overwrite.")
 
     scenarios = {
@@ -104,8 +115,8 @@ def main():
         if digest != plan["model_digest"]:
             raise SystemExit(f"Model digest mismatch: {variant}")
 
-    OUTPUT.mkdir(parents=True, exist_ok=False)
-    (OUTPUT / "episodes").mkdir()
+    output.mkdir(parents=True, exist_ok=False)
+    (output / "episodes").mkdir()
 
     metadata = {
         "study": "exploratory_qwen_prompt_engineering",
@@ -114,7 +125,7 @@ def main():
         "model": plan["model"],
         "model_digest": plan["model_digest"],
         "ollama_version": plan["ollama_version"],
-        "config_sha256": sha256(CONFIG),
+        "config_sha256": sha256(config),
         "adapter_sha256": sha256(
             WORKSPACE / "scripts/prompt_adapter.py"
         ),
@@ -130,18 +141,18 @@ def main():
         "planned_jobs": len(jobs),
     }
 
-    (OUTPUT / "metadata.json").write_text(
+    (output / "metadata.json").write_text(
         json.dumps(metadata, indent=2) + "\n"
     )
 
     completed = 0
     failed = 0
 
-    attempts_path = OUTPUT / "attempts.jsonl"
+    attempts_path = output / "attempts.jsonl"
 
     for variant, scenario_id, condition, seed in jobs:
         job_id = f"{variant}-{scenario_id}-{condition}-{seed}"
-        episode_path = OUTPUT / "episodes" / f"{job_id}.jsonl"
+        episode_path = output / "episodes" / f"{job_id}.jsonl"
 
         with attempts_path.open("a") as f:
             f.write(json.dumps({
@@ -158,7 +169,7 @@ def main():
                 seed=seed,
                 configuration=configuration,
                 output_location=episode_path,
-                experiment_id=f"qwen-prompt-pilot-v1-{variant}",
+                experiment_id=f"{pilot_name}-{variant}",
                 software_revision=commit,
                 model_digest=plan["model_digest"],
             )
