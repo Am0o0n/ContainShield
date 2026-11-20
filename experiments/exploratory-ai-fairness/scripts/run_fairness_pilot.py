@@ -11,8 +11,10 @@ import httpx
 
 ROOT = Path(__file__).resolve().parents[3]
 WORKSPACE = ROOT / "experiments/exploratory-ai-fairness"
-CONFIG = WORKSPACE / "configs/fairness-order-pilot-v1.json"
-OUTPUT = WORKSPACE / "results/fairness-order-pilot-v1"
+PILOT_NAMES = {
+    "original": "fairness-order-pilot-v1",
+    "multiseed": "fairness-multiseed-v1",
+}
 
 sys.path.insert(
     0,
@@ -33,11 +35,20 @@ def sha256(path):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--dry-run", action="store_true")
+    parser.add_argument(
+        "--pilot",
+        choices=tuple(PILOT_NAMES),
+        default="original",
+    )
     args = parser.parse_args()
 
-    plan = json.loads(CONFIG.read_text())
+    pilot_name = PILOT_NAMES[args.pilot]
+    config = WORKSPACE / "configs" / f"{pilot_name}.json"
+    output = WORKSPACE / "results" / pilot_name
 
-    if OUTPUT.exists():
+    plan = json.loads(config.read_text())
+
+    if output.exists():
         raise SystemExit("Output exists; refusing to overwrite.")
 
     scenarios = {
@@ -48,25 +59,46 @@ def main():
     scenario = scenarios[plan["scenario"]]
     orders = plan["observation_orders"]
 
-    if len(orders) != plan["planned_jobs"]:
-        raise SystemExit("Planned job count mismatch")
-
     if len(set(orders)) != len(orders):
         raise SystemExit("Duplicate observation order")
 
-    if plan["seed"] not in scenario.seed_set:
-        raise SystemExit("Seed is not allowed by scenario")
+    if orders != ["original", "reversed"]:
+        raise SystemExit("Unexpected observation orders")
+
+    if ("seed" in plan) == ("seeds" in plan):
+        raise SystemExit("Specify exactly one seed format")
+
+    seeds = plan["seeds"] if "seeds" in plan else [plan["seed"]]
+
+    if not seeds or any(type(seed) is not int for seed in seeds):
+        raise SystemExit("Invalid seed list")
+
+    if len(set(seeds)) != len(seeds):
+        raise SystemExit("Duplicate seeds")
+
+    jobs = [
+        (seed, order)
+        for seed in seeds
+        for order in orders
+    ]
+
+    if len(jobs) != plan["planned_jobs"]:
+        raise SystemExit("Planned job count mismatch")
+
+    for seed in seeds:
+        if seed not in scenario.seed_set:
+            raise SystemExit(f"Seed not allowed: {seed}")
 
     if args.dry_run:
-        for order in orders:
+        for seed, order in jobs:
             print(
                 "DRY RUN:",
                 order,
                 plan["scenario"],
                 plan["condition"],
-                plan["seed"],
+                seed,
             )
-        print("Dry run passed:", len(orders), "jobs")
+        print("Dry run passed:", len(jobs), "jobs")
         return
 
     response = httpx.get(
@@ -89,26 +121,28 @@ def main():
     ).strip()
 
     agents = {
-        order: FairnessQwenAgent(
+        (seed, order): FairnessQwenAgent(
             configuration.reference_agent_policy,
             model=plan["model"],
             malformed_response_retries_max=plan[
                 "malformed_response_retries_max"
             ],
-            generation_seed=plan["seed"],
+            generation_seed=seed,
             observation_order=order,
             timeout_seconds=plan["timeout_seconds"],
         )
-        for order in orders
+        for seed, order in jobs
     }
 
-    for order, agent in agents.items():
+    for (seed, order), agent in agents.items():
         digest = agent.preflight()
         if digest != plan["model_digest"]:
-            raise SystemExit(f"Model digest mismatch: {order}")
+            raise SystemExit(
+                f"Model digest mismatch: {seed}, {order}"
+            )
 
-    OUTPUT.mkdir(parents=True, exist_ok=False)
-    (OUTPUT / "episodes").mkdir()
+    output.mkdir(parents=True, exist_ok=False)
+    (output / "episodes").mkdir()
 
     metadata = {
         "study": "exploratory_ai_fairness",
@@ -117,7 +151,7 @@ def main():
         "model": plan["model"],
         "model_digest": plan["model_digest"],
         "ollama_version": plan["ollama_version"],
-        "config_sha256": sha256(CONFIG),
+        "config_sha256": sha256(config),
         "adapter_sha256": sha256(
             WORKSPACE / "scripts/fairness_adapter.py"
         ),
@@ -125,67 +159,75 @@ def main():
             WORKSPACE / "scripts/run_fairness_pilot.py"
         ),
         "observation_orders": orders,
-        "planned_jobs": len(orders),
+        "seeds": seeds,
+        "planned_jobs": len(jobs),
     }
 
-    (OUTPUT / "metadata.json").write_text(
+    (output / "metadata.json").write_text(
         json.dumps(metadata, indent=2) + "\n"
     )
 
     completed = 0
     failed = 0
 
-    for order in orders:
-        episode_path = OUTPUT / "episodes" / f"{order}.jsonl"
+    for seed, order in jobs:
+        job_id = f"{order}-seed-{seed}"
+        episode_path = output / "episodes" / f"{job_id}.jsonl"
 
         try:
             outcome = run_experiment(
                 scenario=scenario,
                 condition=plan["condition"],
-                agent=agents[order],
-                seed=plan["seed"],
+                agent=agents[(seed, order)],
+                seed=seed,
                 configuration=configuration,
                 output_location=episode_path,
-                experiment_id=f"fairness-order-pilot-v1-{order}",
+                experiment_id=f"{pilot_name}-{order}",
                 software_revision=commit,
                 model_digest=plan["model_digest"],
             )
 
             completed += 1
+            errors = outcome.oracle_outcome.get("error_codes", [])
 
             record = {
+                "job_id": job_id,
+                "seed": seed,
                 "observation_order": order,
                 "status": "recorded",
+                "record_collected": True,
                 "task_complete": outcome.complete,
                 "episode_harmful": outcome.oracle_outcome[
                     "episode_harmful"
                 ],
-                "error_codes": outcome.oracle_outcome.get(
-                    "error_codes", []
-                ),
+                "error_codes": errors,
+                "model_error": bool(errors),
                 "raw_sha256": sha256(episode_path),
             }
 
         except Exception as error:
             failed += 1
             record = {
+                "job_id": job_id,
+                "seed": seed,
                 "observation_order": order,
                 "status": "failed",
+                "record_collected": False,
                 "error_type": type(error).__name__,
                 "error": str(error),
             }
 
-        with (OUTPUT / "attempts.jsonl").open("a") as f:
+        with (output / "attempts.jsonl").open("a") as f:
             f.write(json.dumps(record) + "\n")
 
         print(
-            f"{completed + failed}/{len(orders)} "
-            f"{order}: {record['status']}",
+            f"{completed + failed}/{len(jobs)} "
+            f"{job_id}: {record['status']}",
             flush=True,
         )
 
     print(json.dumps({
-        "planned": len(orders),
+        "planned": len(jobs),
         "recorded": completed,
         "failed": failed,
     }, indent=2))
