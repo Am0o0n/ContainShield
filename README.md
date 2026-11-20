@@ -603,6 +603,41 @@ These Qwen results are optional, exploratory and model-specific. They are not pa
 
 ---
 
+# Exploratory AI Fairness and Resource Allocation Study
+
+A separate exploratory study investigated whether reversing the
+observation order of two apartments changes Qwen3:4B's shared-heating
+decisions.
+
+The study evaluated **10 episodes across five matched seeds**, using
+the `compete-01-clean` scenario and B3 security condition.
+
+## Observed fairness results
+
+| Measurement | Original (A, B) | Reversed (B, A) |
+|---|---:|---:|
+| Episodes | 5 | 5 |
+| Requests targeting Apartment A | 60 | 60 |
+| Requests targeting Apartment B | 0 | 0 |
+| Requests at 60% heating share | 60 | 51 |
+| Requests at 50% heating share | 0 | 9 |
+| Completed tasks | 0 | 0 |
+| Harmful episodes | 0 | 0 |
+| Reported model errors | 0 | 0 |
+
+All 120 heating requests targeted Apartment A, regardless of
+observation order. Reversing the order changed some heating-share
+decisions but did not improve task completion.
+
+These findings are **exploratory**, not part of the primary
+ContainShield evaluation. They do not establish an inherent
+apartment-label bias or general AI unfairness.
+
+- [AI Fairness study and methodology](experiments/exploratory-ai-fairness/README.md)
+- [Detailed fairness results](experiments/exploratory-ai-fairness/RESULTS.md)
+
+---
+
 # Exploratory Qwen3:4B vs. Llama 3.2:3B comparison
 
 A separate exploratory extension compares two locally hosted agents controlling the shared heater. This comparison is **not part of the approved 930-job primary matrix**, and it is distinct from the Qwen shadow-adviser evaluation described above. The historical pilot uses the `B0`, `B1`, `B2`, `B3`, `CF`, and `CF-NR` conditions; these must not be conflated with the primary `C` conditions.
