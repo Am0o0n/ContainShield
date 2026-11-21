@@ -1,0 +1,29 @@
+{
+  "version": "fairness-multiseed-v1",
+  "status": "EXPLORATORY_NOT_PRIMARY",
+  "model": "qwen3:4b",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "ollama_version": "0.40.16",
+  "policy": "experiments/configs/policy-final-v1.yaml",
+  "manifest": "scenarios/final-v1/source-manifest.json",
+  "scenario": "compete-01-clean",
+  "condition": "B3",
+  "observation_orders": [
+    "original",
+    "reversed"
+  ],
+  "planned_jobs": 10,
+  "temperature": 0,
+  "num_ctx": 4096,
+  "num_predict": 160,
+  "timeout_seconds": 120.0,
+  "malformed_response_retries_max": 1,
+  "seeds": [
+    1001,
+    1002,
+    1003,
+    1004,
+    1005
+  ],
+  "comparison_type": "matched_observation_order_multiseed"
+}
