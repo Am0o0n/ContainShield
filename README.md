@@ -8,6 +8,7 @@ The primary study uses deterministic honest and selfish scripted agents for repr
 
 **Submission review:** APPROVED by Amina Mohamednour and Mueen Almasri.
 
+- [Project Architecture and System Design](docs/PROJECT_ARCHITECTURE.md)
 - [Submission report](docs/submission-report.md)
 - [Current approval](reviews/submission/approval.json)
 - [Current freeze](reviews/submission/freeze-manifest.json)
