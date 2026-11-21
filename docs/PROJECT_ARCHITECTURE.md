@@ -1,6 +1,6 @@
 # ContainShield: Project Architecture and System Design
 
-> **Technical overview · Shared-heater IoT security testbed**  
+> **Technical overview · Shared-heater IoT security testbed**
 > This guide explains the system's purpose, trust boundaries, components, execution flow, security mechanisms and evaluation design. For commands and reproduction procedures, follow the linked project documentation rather than this guide.
 
 ## 1. Project overview
