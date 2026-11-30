@@ -155,10 +155,10 @@ Current input ranges are:
 
 | Input | Range |
 | --- | --- |
-| Initial apartment temperature | 17ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œ24ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â°C |
-| Task target temperature | 16ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œ25ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â°C |
-| Maximum steps | 1ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œ40 |
-| Seed | 0ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œ2147483647 |
+| Initial apartment temperature | 17-24 C |
+| Task target temperature | 16-25 C |
+| Maximum steps | 1-40 |
+| Seed | 0-2147483647 |
 
 The CLI displays the exact Qwen prompt before contacting Ollama.
 
@@ -225,13 +225,13 @@ The C-HYBRID workflow is:
 
 ```text
 Scripted agent proposes an action
-              ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œ
+              v
 Qwen recommends ALLOW, DENY or UNCERTAIN
-              ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œ
+              v
 C3 evaluates the same action independently
-              ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œ
+              v
 C3 controls execution
-              ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œ
+              v
 Oracle evaluates the completed trace
 ```
 
@@ -388,17 +388,17 @@ The execution path is:
 
 ```text
 Scenario and public task
-          ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œ
+          v
         Agent
-          ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œ
+          v
 Typed request + sensor evidence
-          ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œ
+          v
 ContainShield security gateway
-          ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œ
+          v
      ALLOW or DENY
-          ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œ
+          v
 Shared-heater simulator
-          ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œ
+          v
 Updated state and feedback
 ```
 
@@ -406,9 +406,9 @@ The independent evaluation path is:
 
 ```text
 Hidden scenario ground truth + complete trace
-                      ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œ
+                      v
               Independent oracle
-                      ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œ
+                      v
 Authorization, execution, replay, false-block and harm labels
 ```
 
@@ -462,7 +462,7 @@ It contains:
 The primary matrix is:
 
 ```text
-62 scenarios ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â 5 conditions ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â 3 seeds = 930 jobs
+62 scenarios x 5 conditions x 3 seeds = 930 jobs
 ```
 
 Clean scenarios test legitimate completion.
@@ -590,7 +590,7 @@ Qwen recommended `ALLOW` for all 200 requests. It therefore:
 - produced zero uncertainty;
 - produced zero schema failures.
 
-Hybrid execution remained correct because C3 retained final authority. Qwen did not improve C3ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â‚¬Å¾Ã‚Â¢s execution accuracy and added substantial generation delay.
+Hybrid execution remained correct because C3 retained final authority. Qwen did not improve C3's execution accuracy and added substantial generation delay.
 
 Median recorded Qwen generation time was approximately:
 
@@ -980,8 +980,8 @@ Wait for the configured timeout before interrupting the run.
 Use the displayed ranges:
 
 ```text
-Initial temperature: 17ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œ24ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â°C
-Task target: 16ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œ25ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â°C
+Initial temperature: 17-24 C
+Task target: 16-25 C
 ```
 
 ## An output directory already exists
