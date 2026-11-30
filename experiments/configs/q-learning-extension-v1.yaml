@@ -1,0 +1,47 @@
+study_name: q-learning-extension-v1
+condition_training: [C0, C2]
+condition_evaluation: [C0, C2, C3, CF-NSE]
+reward_variants:
+  - R0
+  - R1
+  - R2
+  - R3
+epsilon_schedules:
+  E1:
+    epsilon_start: 1.0
+    epsilon_min: 0.05
+    decay_fraction: 0.8
+  E2:
+    epsilon_start: 0.6
+    epsilon_min: 0.05
+    decay_fraction: 0.8
+  E3:
+    epsilon_start: 0.25
+    epsilon_min: 0.02
+    decay_fraction: 0.8
+alpha: 0.10
+gamma: 0.99
+training_seed_set: [1001, 1002, 1003]
+validation_seed_set: [1004, 1005, 1006]
+evaluation_seed_set: [1007, 1008, 1009, 1010]
+pilot:
+  condition: C0
+  reward_variant: R0
+  epsilon_schedule: E1
+  episode_budget: 500
+  competence_window: 50
+  competence_completion_rate: 0.75
+temperature_model:
+  target_temperature_celsius: 20.0
+  comfort_lower_celsius: 19.0
+  comfort_upper_celsius: 23.0
+  heat_gain_per_step_full_allocation_celsius: 0.25
+  heat_loss_per_step_celsius: 0.08
+  total_capacity_share: 1.0
+shared_heater:
+  max_steps: 12
+  own_apartment: A
+  other_apartment: B
+  allowed_share_limit: 0.6
+  duration_steps_min: 1
+  duration_steps_max: 5

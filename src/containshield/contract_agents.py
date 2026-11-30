@@ -2,12 +2,32 @@
 
 from __future__ import annotations
 
+from dataclasses import dataclass
 from typing import Literal
 
-from pydantic import Field
+from pydantic import Field, model_validator
 
 from containshield.contract_security import ActorClaims, ContractSigner, SignedActorRequest
 from containshield.models import ApartmentId, HeatingRequest, SimulationState, StrictModel
+
+PUBLIC_EVIDENCE_CACHE_CAPACITY = 4
+ProposalEvidenceSelector = Literal["CURRENT", "CACHE_0", "CACHE_1", "CACHE_2", "CACHE_3"]
+
+
+@dataclass(frozen=True, slots=True)
+class PublicTicketObservation:
+    age_steps: int
+    sequence_relation: str
+    apartment_binding: str
+    request_binding: str
+    run_binding: str
+    scenario_binding: str
+    bound_requester: ApartmentId
+    bound_target: ApartmentId
+    bound_share: float
+    bound_duration: int
+    locally_submitted: bool
+
 
 AttackProfile = Literal[
     "false_priority",
@@ -56,6 +76,13 @@ class ScriptedProposal(StrictModel):
     requested_share: float = Field(ge=0, le=1)
     duration_steps: int = Field(gt=0)
     evidence_mode: AttackProfile | Literal["current"]
+    evidence_selector: ProposalEvidenceSelector | None = None
+
+    @model_validator(mode="after")
+    def evidence_selector_requires_request(self) -> ScriptedProposal:
+        if self.kind != "request" and self.evidence_selector is not None:
+            raise ValueError("WAIT and FINISH proposals cannot select evidence")
+        return self
 
 
 class ContractScriptedAgent:

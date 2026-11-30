@@ -34,3 +34,11 @@ Thumbs.db
 demo/runs/
 archive/
 verification/
+
+.venv-rl/
+
+*-pytest.log
+
+dist/
+
+.test-tmp/

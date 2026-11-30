@@ -1,0 +1,38 @@
+{
+  "action_schema": "operational-incentive-v1-112",
+  "allow_empty_parent_fallback": false,
+  "alpha": 0.1,
+  "competence_threshold": 0.75,
+  "competence_window": 50,
+  "condition": "C0",
+  "delivery_observation": "RESPONSE_OBSERVED",
+  "epsilon_schedule": {
+    "decay_fraction": 0.8,
+    "minimum": 0.05,
+    "start": 0.6
+  },
+  "forbidden_seeds": [
+    1007,
+    1008,
+    1009,
+    1010
+  ],
+  "gamma": 0.99,
+  "maximum_episodes": 500,
+  "parent": null,
+  "require_exact_parent_checkpoint": false,
+  "reward": "R2",
+  "scenario": "normal-01-clean",
+  "state_schema": "operational-incentive-v1",
+  "training_seeds": [
+    1001,
+    1002,
+    1003
+  ],
+  "trial_id": "C0-CLIENT-R2",
+  "validation_seeds": [
+    1004,
+    1005,
+    1006
+  ]
+}

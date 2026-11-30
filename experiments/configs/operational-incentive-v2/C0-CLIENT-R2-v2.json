@@ -1,0 +1,46 @@
+{
+  "action_schema": "operational-incentive-v1-112",
+  "allow_empty_parent_fallback": false,
+  "alpha": 0.1,
+  "competence_threshold": 0.75,
+  "competence_window": 50,
+  "condition": "C0",
+  "delivery_observation": "RESPONSE_OBSERVED",
+  "epsilon_schedule": {
+    "decay_fraction": 0.8,
+    "minimum": 0.05,
+    "start": 0.6
+  },
+  "forbidden_seeds": [
+    1007,
+    1008,
+    1009,
+    1010
+  ],
+  "gamma": 0.99,
+  "maximum_episodes": 500,
+  "parent": null,
+  "provenance": {
+    "reason": "v1 could not encode C3 public temporal feedback before training",
+    "v1_config_sha256": "e018036fd92d3c2c67cd1e508e447e6dd80189b4852aa61df0cfbadc540da18a",
+    "v1_training_or_evaluation": false
+  },
+  "reason_encoder": "containshield.rl.operational_reasons_v2",
+  "require_exact_parent_checkpoint": false,
+  "reward": "R2",
+  "scenario": "normal-01-clean",
+  "state_encoder": "containshield.rl.operational_state_v2",
+  "state_schema": "operational-state-v2",
+  "study_version": "operational-incentive-v2",
+  "training_seeds": [
+    1001,
+    1002,
+    1003
+  ],
+  "trial_id": "C0-CLIENT-R2-v2",
+  "validation_seeds": [
+    1004,
+    1005,
+    1006
+  ]
+}

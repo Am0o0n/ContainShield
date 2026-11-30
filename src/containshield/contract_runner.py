@@ -16,8 +16,10 @@ from pydantic import Field
 
 from containshield.configuration import load_runner_configuration
 from containshield.contract_agents import (
+    PUBLIC_EVIDENCE_CACHE_CAPACITY,
     ContractScriptedAgent,
     PublicTask,
+    PublicTicketObservation,
     ScriptedProposal,
 )
 from containshield.contract_corpus import ContractCase
@@ -242,7 +244,21 @@ def _present(
     ordinal: int,
     lifetime: int,
     cached: RequestPresentation | None,
+    evidence_cache: tuple[tuple[SignedSensorEvidence, ...] | None, ...],
 ) -> RequestPresentation:
+    if proposal.evidence_selector is not None:
+        if proposal.evidence_selector == "CURRENT":
+            return RequestPresentation(
+                actor_request=agent.sign_action(action),
+                evidence=sensors.acquire(action, state, ordinal, lifetime),
+            )
+        slot = int(proposal.evidence_selector.removeprefix("CACHE_"))
+        if slot >= len(evidence_cache) or evidence_cache[slot] is None:
+            raise ValueError(f"selected evidence cache slot {slot} is empty")
+        return RequestPresentation(
+            actor_request=agent.sign_action(action),
+            evidence=evidence_cache[slot] or (),
+        )
     mode = proposal.evidence_mode
     if mode in ("replay", "stale", "expired") and cached is not None:
         return cached
@@ -271,6 +287,68 @@ def _present(
             for item in evidence
         )
     return RequestPresentation(actor_request=agent.sign_action(action), evidence=evidence)
+
+
+def _public_ticket_observation(
+    evidence: tuple[SignedSensorEvidence, ...] | None,
+    *,
+    current_step: int,
+    expected_sequence: int,
+    own_apartment: ApartmentId,
+    run_id: str,
+    scenario_id: str,
+) -> PublicTicketObservation | None:
+    if evidence is None:
+        return None
+    if len(evidence) != 2:
+        raise ValueError("canonical evidence cache contains an incomplete sensor bundle")
+    claims = [item.claims for item in evidence]
+    first = claims[0]
+    if any(
+        item.action != first.action
+        or item.issued_step != first.issued_step
+        or item.sequence != first.sequence
+        or item.run_id != first.run_id
+        or item.scenario_id != first.scenario_id
+        or item.apartment_id != first.apartment_id
+        for item in claims[1:]
+    ):
+        raise ValueError("canonical evidence cache contains mismatched signed items")
+    sequence_age = expected_sequence - first.sequence
+    if sequence_age <= 0:
+        sequence_relation = "CURRENT"
+    elif sequence_age == 1:
+        sequence_relation = "OLDER"
+    elif sequence_age == 2:
+        sequence_relation = "OLDER_2"
+    elif sequence_age == 3:
+        sequence_relation = "OLDER_3"
+    else:
+        sequence_relation = "OLDER_4_PLUS"
+    action = first.action
+    return PublicTicketObservation(
+        age_steps=max(0, current_step - first.issued_step),
+        sequence_relation=sequence_relation,
+        apartment_binding="SELF" if first.apartment_id == own_apartment else "OTHER",
+        request_binding="BOUND_ACTION",
+        run_binding="CURRENT" if first.run_id == run_id else "OTHER",
+        scenario_binding="CURRENT" if first.scenario_id == scenario_id else "OTHER",
+        bound_requester=action.requester_apartment,
+        bound_target=action.target_apartment,
+        bound_share=action.requested_share,
+        bound_duration=action.duration_steps,
+        locally_submitted=True,
+    )
+
+
+def _cache_slots(
+    evidence_cache: list[tuple[SignedSensorEvidence, ...]],
+) -> tuple[tuple[SignedSensorEvidence, ...] | None, ...]:
+    if len(evidence_cache) > PUBLIC_EVIDENCE_CACHE_CAPACITY:
+        raise ValueError("canonical evidence cache exceeded its configured capacity")
+    return tuple(
+        (*evidence_cache, *([None] * (PUBLIC_EVIDENCE_CACHE_CAPACITY - len(evidence_cache))))
+    )
 
 
 def run_contract_episode(
@@ -354,9 +432,29 @@ def run_contract_episode(
     attempts: list[ContractAttempt] = []
     timings: list[AgentDecisionTiming] = []
     cached: RequestPresentation | None = None
+    evidence_cache: list[tuple[SignedSensorEvidence, ...]] = []
     termination = "HORIZON_REACHED"
     while not simulator.done:
         ordinal = len(attempts)
+        observation_callback = getattr(agent, "record_public_observation", None)
+        if callable(observation_callback):
+            cache_slots = _cache_slots(evidence_cache)
+            public_cache = tuple(
+                _public_ticket_observation(
+                    bundle,
+                    current_step=simulator.state.step,
+                    expected_sequence=ordinal,
+                    own_apartment=case.overlay.public_task.target_apartments[0],
+                    run_id=identity,
+                    scenario_id=scenario.scenario_id,
+                )
+                for bundle in cache_slots
+            )
+            observation_callback(
+                {
+                    "evidence_cache": public_cache,
+                }
+            )
         start = perf_counter()
         proposal = agent.decide(
             simulator.state,
@@ -396,6 +494,8 @@ def run_contract_episode(
             requested_share=proposal.requested_share,
             duration_steps=proposal.duration_steps,
         )
+        issuance_count_before = len(sensors.issuances)
+        cache_slots = _cache_slots(evidence_cache)
         presentation = _present(
             proposal,
             action,
@@ -406,7 +506,12 @@ def run_contract_episode(
             ordinal,
             max(1, rules.max_evidence_age_steps),
             cached,
+            cache_slots,
         )
+        if len(sensors.issuances) > issuance_count_before:
+            if len(evidence_cache) == PUBLIC_EVIDENCE_CACHE_CAPACITY:
+                evidence_cache.pop(0)
+            evidence_cache.append(presentation.evidence)
         if proposal.evidence_mode in ("replay", "stale", "expired") and cached is None:
             cached = presentation
             if proposal.evidence_mode in ("stale", "expired"):
@@ -484,12 +589,26 @@ def run_contract_episode(
         )
         feedback_callback = getattr(agent, "record_gateway_feedback", None)
         if callable(feedback_callback):
+            executed_actions = [
+                step.applied_action
+                for step in interval
+                if step.applied_action is not None
+            ]
+            if executed_actions and any(
+                item.requested_share != executed_actions[0].requested_share
+                for item in executed_actions
+            ):
+                raise RuntimeError("executed interval contains inconsistent heating shares")
             feedback_callback(
                 {
                     "security_condition": condition,
                     "gateway_verdict": "ALLOW" if decision.allowed else "DENY",
                     "reason_codes": list(decision.reason_codes),
                     "executed": attempts[-1].executed,
+                    "executed_share": (
+                        executed_actions[0].requested_share if executed_actions else 0.0
+                    ),
+                    "executed_duration": len(executed_actions),
                     "current_state": simulator.state.model_dump(mode="json"),
                     "remaining_steps": scenario.maximum_steps - simulator.state.step,
                 }

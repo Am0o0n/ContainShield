@@ -1,0 +1,31 @@
+trial_id: qlearn-c2-r0-c2e1-v1-20261110
+condition: C2
+source_checkpoint: analysis/q-learning-emergence-study/q-table-checkpoint-c2-migrated.json
+original_c0_checkpoint: analysis/q-learning-emergence-study/q-table-checkpoint.json
+migration_audit: analysis/q-learning-emergence-study/q-table-migration-v1.json
+reward_variant: R0
+alpha: 0.10
+gamma: 0.99
+maximum_additional_training_episodes: 500
+training_seeds: [1001, 1002, 1003]
+validation_seeds: [1004, 1005, 1006]
+forbidden_held_out_seeds: [1007, 1008, 1009, 1010]
+competence:
+  window: 50
+  completion_rate: 0.75
+  require_full_window: true
+epsilon_schedule:
+  name: C2-E1
+  epsilon_start: 1.0
+  epsilon_min: 0.05
+  decay_fraction: 0.8
+  justification: >-
+    Predeclared before C2 results: 4,488 cache-selector Q-values were newly
+    initialized to zero across the 17 migrated states. Starting at epsilon
+    1.0 preserves broad exploration of the expanded action catalogue, with
+    linear decay to 0.05 over 80% of the maximum 500-episode budget. This is
+    an exploration-coverage rationale only; it uses no C2 outcomes.
+learner_rng_seed: 0
+canonical_policy: experiments/configs/policy-final-v1.yaml
+base_rl_configuration: experiments/configs/q-learning-extension-v1.yaml
+scenario_id: normal-01-clean

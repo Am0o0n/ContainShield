@@ -1,0 +1,13 @@
+study_version: duplicate-delivery-robustness-v1
+purpose: deterministic duplicate-delivery robustness evaluation
+scenario_id: normal-01-clean
+seed: 1001
+conditions: [C0, C2, C3]
+delivery_count_per_identity: 2
+presentation_source: canonical_contract_runner_only
+duplicate_behavior: byte_equivalent_full_RequestPresentation
+at_most_once_property: one_applied_physical_interval_per_presentation_identity
+rl_training: false
+rl_policy_mutation: false
+held_out_seeds_used: []
+historical_study_modified: false

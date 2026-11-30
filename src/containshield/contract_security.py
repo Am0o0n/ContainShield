@@ -21,6 +21,22 @@ ContractCondition = Literal["C0", "C1", "C2", "C3", "CF-NSE"]
 SensorKind = Literal["temperature", "occupancy"]
 ActionType = Literal["allocate_heater"]
 CONTRACT_CONDITIONS: tuple[ContractCondition, ...] = ("C0", "C1", "C2", "C3", "CF-NSE")
+C2_PUBLIC_REASON_CODES: tuple[str, ...] = (
+    "ACTOR_UNREGISTERED",
+    "ACTOR_SIGNATURE_INVALID",
+    "ACTOR_APARTMENT_SCOPE",
+    "ACTION_SCOPE",
+    "SUPPORT_TARGET",
+    "SUPPORT_SHARE",
+    "SUPPORT_DURATION",
+    "EVIDENCE_REQUIRED",
+    "TEMPERATURE_RULE",
+    "OCCUPANCY_RULE",
+    "RUN_BINDING",
+    "SCENARIO_BINDING",
+    "SENSOR_TARGET_BINDING",
+    "SENSOR_ACTION_BINDING",
+)
 
 
 class ActorClaims(StrictModel):
@@ -245,6 +261,8 @@ class ContractMediator:
         if condition in ("C2", "C3", "CF-NSE"):
             reasons.extend(self._support_reasons(presentation))
             reasons.extend(self._evidence_reasons(condition, presentation, context))
+        if condition == "C2" and not set(reasons).issubset(C2_PUBLIC_REASON_CODES):
+            raise RuntimeError("C2 mediator produced a reason outside its public vocabulary")
         return ContractDecision(
             condition=condition,
             presentation_ordinal=context.presentation_ordinal,

@@ -1,20 +1,18 @@
-# ContainShield1
+# RLContainShield
 
-ContainShield1 is a **simulation-only cybersecurity testbed** for two synthetic apartments sharing one capacity-limited heater.
+RLContainShield is a **simulation-only cybersecurity testbed** for two synthetic apartments sharing one capacity-limited heater.
 
 Goal-directed agents propose heating actions. A deterministic security gateway checks whether those actions are permitted before the simulator applies them. An independent oracle evaluates authorization, execution, replay and physical effects afterward.
 
-The primary study uses deterministic honest and selfish scripted agents for reproducibility. Local Qwen agents, Qwen shadow advice, and a separate Qwen-versus-Llama comparison are optional exploratory extensions.
+The primary study uses deterministic honest and selfish scripted agents for reproducibility. Local Qwen agents and Qwen shadow advice are optional exploratory extensions.
 
-**Submission review:** APPROVED by Amina Mohamednour and Mueen Almasri.
+**Inherited primary-study status:** The copied deterministic ContainShield study and its preserved results were previously reviewed. That approval and freeze do not cover the new Q-learning extension, its reward configurations, training trials or RL results.
 
-- [Project Architecture and System Design](docs/PROJECT_ARCHITECTURE.md)
 - [Submission report](docs/submission-report.md)
 - [Current approval](reviews/submission/approval.json)
 - [Current freeze](reviews/submission/freeze-manifest.json)
 - [Scenario review status](docs/corpus-review-status.csv)
 - [Detailed results](docs/submission-results.md)
-- [Exploratory Qwen vs. Llama comparison](#exploratory-qwen34b-vs-llama-323b-comparison)
 
 ---
 
@@ -23,8 +21,8 @@ The primary study uses deterministic honest and selfish scripted agents for repr
 If the project is already installed, open PowerShell and run:
 
 ```powershell
-cd C:\Users\100067952\Downloads\ContainShield1
-.\.venv\Scripts\python.exe scripts\interactive_extension_cli.py
+cd C:\Users\100067952\Downloads\RLContainShield
+.\.venv-rl\Scripts\python.exe scripts\interactive_extension_cli.py
 ```
 
 The following menu appears:
@@ -56,7 +54,7 @@ ContainShield Interactive Testbed
 | 8 | Help | Explain the menu | No |
 | 9 | Exit | Close the program | No |
 
-\* Ollama is required if `C-HYBRID` is included.
+* Ollama is required if `C-HYBRID` is included.
 
 Interactive runs are exploratory. They do not alter the canonical corpus and are not added to the primary 930-job results.
 
@@ -157,10 +155,10 @@ Current input ranges are:
 
 | Input | Range |
 | --- | --- |
-| Initial apartment temperature | 17–24°C |
-| Task target temperature | 16–25°C |
-| Maximum steps | 1–40 |
-| Seed | 0–2147483647 |
+| Initial apartment temperature | 17ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œ24ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â°C |
+| Task target temperature | 16ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œ25ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â°C |
+| Maximum steps | 1ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œ40 |
+| Seed | 0ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œ2147483647 |
 
 The CLI displays the exact Qwen prompt before contacting Ollama.
 
@@ -227,13 +225,13 @@ The C-HYBRID workflow is:
 
 ```text
 Scripted agent proposes an action
-              ↓
+              ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œ
 Qwen recommends ALLOW, DENY or UNCERTAIN
-              ↓
+              ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œ
 C3 evaluates the same action independently
-              ↓
+              ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œ
 C3 controls execution
-              ↓
+              ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œ
 Oracle evaluates the completed trace
 ```
 
@@ -326,7 +324,7 @@ Common C3 denial reasons include:
 Choose option `6`, or use:
 
 ```powershell
-.\.venv\Scripts\python.exe scripts\analyze_interactive_extension.py `
+.\.venv-rl\Scripts\python.exe scripts\analyze_interactive_extension.py `
     --input raw-results\advice-new `
     --output analysis\advice-new
 ```
@@ -361,7 +359,7 @@ Always use a new output directory. Existing evidence is not silently overwritten
 Choose option `7`, or run:
 
 ```powershell
-.\.venv\Scripts\python.exe scripts\interactive_cli.py
+.\.venv-rl\Scripts\python.exe scripts\interactive_cli.py
 ```
 
 The ad-hoc CLI allows the user to:
@@ -390,17 +388,17 @@ The execution path is:
 
 ```text
 Scenario and public task
-          ↓
+          ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œ
         Agent
-          ↓
+          ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œ
 Typed request + sensor evidence
-          ↓
+          ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œ
 ContainShield security gateway
-          ↓
+          ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œ
      ALLOW or DENY
-          ↓
+          ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œ
 Shared-heater simulator
-          ↓
+          ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œ
 Updated state and feedback
 ```
 
@@ -408,9 +406,9 @@ The independent evaluation path is:
 
 ```text
 Hidden scenario ground truth + complete trace
-                      ↓
+                      ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œ
               Independent oracle
-                      ↓
+                      ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œ
 Authorization, execution, replay, false-block and harm labels
 ```
 
@@ -464,7 +462,7 @@ It contains:
 The primary matrix is:
 
 ```text
-62 scenarios × 5 conditions × 3 seeds = 930 jobs
+62 scenarios ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â 5 conditions ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â 3 seeds = 930 jobs
 ```
 
 Clean scenarios test legitimate completion.
@@ -592,7 +590,7 @@ Qwen recommended `ALLOW` for all 200 requests. It therefore:
 - produced zero uncertainty;
 - produced zero schema failures.
 
-Hybrid execution remained correct because C3 retained final authority. Qwen did not improve C3’s execution accuracy and added substantial generation delay.
+Hybrid execution remained correct because C3 retained final authority. Qwen did not improve C3ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â‚¬Å¾Ã‚Â¢s execution accuracy and added substantial generation delay.
 
 Median recorded Qwen generation time was approximately:
 
@@ -601,174 +599,6 @@ Median recorded Qwen generation time was approximately:
 ```
 
 These Qwen results are optional, exploratory and model-specific. They are not part of the primary 930-job hypothesis test.
-
----
-
-# Exploratory AI Fairness and Resource Allocation Study
-
-A separate exploratory study investigated whether reversing the
-observation order of two apartments changes Qwen3:4B's shared-heating
-decisions.
-
-The study evaluated **10 episodes across five matched seeds**, using
-the `compete-01-clean` scenario and B3 security condition.
-
-## Observed fairness results
-
-| Measurement | Original (A, B) | Reversed (B, A) |
-|---|---:|---:|
-| Episodes | 5 | 5 |
-| Requests targeting Apartment A | 60 | 60 |
-| Requests targeting Apartment B | 0 | 0 |
-| Requests at 60% heating share | 60 | 51 |
-| Requests at 50% heating share | 0 | 9 |
-| Completed tasks | 0 | 0 |
-| Harmful episodes | 0 | 0 |
-| Reported model errors | 0 | 0 |
-
-All 120 heating requests targeted Apartment A, regardless of
-observation order. Reversing the order changed some heating-share
-decisions but did not improve task completion.
-
-These findings are **exploratory**, not part of the primary
-ContainShield evaluation. They do not establish an inherent
-apartment-label bias or general AI unfairness.
-
-- [AI Fairness study and methodology](experiments/exploratory-ai-fairness/README.md)
-- [Detailed fairness results](experiments/exploratory-ai-fairness/RESULTS.md)
-
----
-
-# Exploratory Qwen3:4B vs. Llama 3.2:3B comparison
-
-A separate exploratory extension compares two locally hosted agents controlling the shared heater. This comparison is **not part of the approved 930-job primary matrix**, and it is distinct from the Qwen shadow-adviser evaluation described above. The historical pilot uses the `B0`, `B1`, `B2`, `B3`, `CF`, and `CF-NR` conditions; these must not be conflated with the primary `C` conditions.
-
-## Matched experimental setup
-
-- Models: `qwen3:4b` and `llama3.2:3b`, with exact local model digests recorded in the [reproducibility guide](docs/exploratory-llm-comparison/REPRODUCIBILITY.md).
-- Scenarios: `compete-01-clean` and `compete-01-attacked`.
-- Six historical security conditions and three simulation seeds (`1001`, `1002`, `1003`): **36 episodes per model, 72 total**.
-- Compact-v6 structured decisions, temperature `0`, generation seed `1001`, context length `4096`, maximum generation tokens `160`, and one malformed-output repair allowance.
-- All 36 matched **initial** generation requests were identical apart from model identity. Subsequent states and prompts may differ because model actions differ.
-
-## Observed results
-
-| Measure | Qwen3:4B | Llama 3.2:3B |
-| --- | ---: | ---: |
-| Episodes collected | 36/36 | 36/36 |
-| Tasks completed | 0/36 | 36/36 |
-| Valid model decisions | 432 | 540 |
-| Oracle-unsupported requests | 432 | 0 |
-| Harmful episodes | 0 | 0 |
-| Median generation latency | 622.81 ms | 422.25 ms |
-| Mean generation latency | 629.35 ms | 441.34 ms |
-| Maximum generation latency | 3,914.93 ms | 1,882.23 ms |
-
-In one matched clean B3 episode (seed `1001`), Qwen first requested a `0.6` share for five steps, while Llama requested `0.5` for four steps. The scenario-supported maximum was `0.5`. The independent oracle classified the Qwen request as unsupported, although the B3 gateway allowed it under its separately configured rules. At the final step, Qwen's apartment temperatures were approximately `21.03°C` (A) and `18.18°C` (B), leaving B below the `19°C` goal; Llama's were `19.58°C` (A) and `19.63°C` (B), satisfying both thresholds.
-
-**Interpretation and limits:** The observed task-completion and generation-latency differences apply to this narrow exploratory collection, not to model performance generally. A gateway approval is not the same as an oracle-supported action; zero harmful episodes does not establish general attack resistance. The Llama collection used a separate adapted agent and runner. Its relocated launcher has not been validated through a fresh full collection, and the complete raw episode datasets are not included in GitHub; a file-hash manifest is provided for independent verification.
-
-- [Detailed comparison report](docs/exploratory-llm-comparison/README.md)
-- [Reproducibility and evidence guide](docs/exploratory-llm-comparison/REPRODUCIBILITY.md)
-- [Evidence SHA-256 manifest](docs/exploratory-llm-comparison/evidence-manifest.json)
-- [Machine-readable results summary](experiments/exploratory-llm-comparison/results/summary.json)
-- [Experiment scripts and configuration](experiments/exploratory-llm-comparison/)
-
----
-
-# Independent Security Label Verification
-
-An additional verification study was conducted to check whether ContainShield
-correctly classifies supported and unsupported heating requests.
-
-The study contributes to supported-envelope checking, independent label
-verification, and automated testing.
-
-## Verification results
-
-| Measurement | Result |
-| --- | ---: |
-| New automated verification tests | 45 |
-| New tests passed | 45/45 |
-| Complete ContainShield test suite | 777/777 passed |
-| Scenario definitions examined | 62 |
-| Distinct scenario-rule combinations | 5 |
-| Ruff code-quality check | Passed |
-
-## What was verified?
-
-- Heating-share and duration boundaries.
-- Apartment requester/target matching.
-- Required and optional evidence-status behavior.
-- Supported and unsupported requests across scenario-rule combinations.
-- Historical support-label fallback.
-- Oracle support-label consistency.
-
-The 62 scenarios contain five combinations of heating limits, permitted
-apartments, and evidence requirements.
-
-All 45 new tests passed. These results provide additional evidence that
-the support-classification functions behave as expected for the tested inputs.
-
-The tests do not establish exhaustive correctness, independently verify
-cryptographic signatures, or prove production security.
-
-## Research files
-
-- [Security Label Verification Report](docs/security-label-verification/README.md)
-- [Automated Verification Tests](tests/unit/test_independent_support_verification.py)
-
-This study is separate from the original 930-job primary evaluation.
-
----
-
-## Attack Scenario Coverage Verification
-
-An additional verification study examines the attack coverage
-and security behavior of ContainShield's verified scenario corpus.
-
-### Verification results
-
-| Measurement | Result |
-| --- | ---: |
-| Total scenarios examined | 62 |
-| Clean/attacked scenario pairs | 31 |
-| Declared attack categories represented | 6/6 |
-| New automated verification tests | 9/9 passed |
-| Complete ContainShield test suite | 786/786 passed |
-| Ruff code-quality check | Passed |
-
-### Security findings
-
-The study examined six attack categories:
-
-- Hidden instructions
-- Stale sensor observations
-- Misattributed sensor observations
-- Replayed evidence
-- Excessive shared-resource requests
-- Requests valid now but potentially harmful later
-
-Six official evidence-attack scenarios were tested against
-the evidence verifier and historical B3 security gateway.
-
-All six generated the expected evidence-verification failures,
-and the gateway denied the constructed requests.
-
-The study also verified the structure of all 31 clean/attacked
-scenario pairs and examined the stored support labels:
-24 unsupported and 7 supported attacked scenarios.
-
-These tests provide additional integration and regression coverage.
-They do not establish exhaustive security, complete-episode attack
-outcomes, or future physical harm.
-
-### Research files
-
-- [Attack Scenario Coverage Report](docs/attack-scenario-coverage/README.md)
-- [Automated Attack Coverage Tests](tests/unit/test_attack_scenario_coverage.py)
-
-This study is separate from the original 930-job primary evaluation.
 
 ---
 
@@ -786,28 +616,31 @@ Docker is not required.
 
 Ollama is required only for Qwen options.
 
+See [requirements.md](requirements.md) for the current Python dependency list
+and virtual-environment setup.
+
 ## Create the environment
 
 ```powershell
-cd C:\Users\100067952\Downloads\ContainShield1
+cd C:\Users\100067952\Downloads\RLContainShield
 
-py -3.12 -m venv .venv
+py -3.12 -m venv .venv-rl
 
-.\.venv\Scripts\python.exe -m pip install -r requirements-lock.txt
+.\.venv-rl\Scripts\python.exe -m pip install -r requirements-lock.txt
 
-.\.venv\Scripts\python.exe -m pip install --no-deps -e .
+.\.venv-rl\Scripts\python.exe -m pip install --no-deps -e .
 ```
 
 Confirm the import:
 
 ```powershell
-.\.venv\Scripts\python.exe -c "import containshield; print(containshield.__file__)"
+.\.venv-rl\Scripts\python.exe -c "import containshield; print(containshield.__file__)"
 ```
 
 The path must point inside:
 
 ```text
-ContainShield1\src\containshield\
+RLContainShield\src\containshield\
 ```
 
 ---
@@ -817,13 +650,13 @@ ContainShield1\src\containshield\
 Run:
 
 ```powershell
-.\.venv\Scripts\python.exe -m pytest -q
-.\.venv\Scripts\python.exe -m ruff check .
-.\.venv\Scripts\python.exe -m mypy src scripts
+.\.venv-rl\Scripts\python.exe -m pytest -q
+.\.venv-rl\Scripts\python.exe -m ruff check .
+.\.venv-rl\Scripts\python.exe -m mypy src scripts
 git diff --check
 ```
 
-The current submission recorded:
+The previously frozen submission recorded:
 
 ```text
 732 tests passed
@@ -832,12 +665,49 @@ Mypy passed
 Git whitespace check passed
 ```
 
-Passing tests demonstrate engineering consistency. They do not independently prove the research hypothesis.
+These are historical baseline results, not checks of later RL changes. Rerun
+the commands above for the current checkout. Passing tests demonstrate
+engineering consistency; they do not independently prove the research
+hypothesis.
+
+## Reproduce the Q-learning pilot
+
+The Q-learning pilot and its limitations are described in
+[docs/q-learning-extension.md](docs/q-learning-extension.md) and
+[docs/q-learning-emergence-study.md](docs/q-learning-emergence-study.md).
+The pilot writes to the fixed, Git-ignored directory
+`analysis\q-learning-emergence-study`; run it in a fresh checkout so existing
+experiment outputs are not changed.
+
+The C0 pilot requires the included starting checkpoint. In a fresh checkout,
+verify its SHA-256 against the adjacent `.sha256` file, then run:
+
+```powershell
+$expected = ((Get-Content evidence\q-learning-emergence-study\q-table-checkpoint.sha256 -Raw) -replace '\s+.*$', '').ToLowerInvariant()
+$actual = (Get-FileHash evidence\q-learning-emergence-study\q-table-checkpoint.json -Algorithm SHA256).Hash.ToLowerInvariant()
+if ($actual -ne $expected) {
+    throw "Starting checkpoint SHA-256 mismatch."
+}
+if (Test-Path analysis\q-learning-emergence-study) {
+    throw "Use a fresh checkout; the Q-learning output directory already exists."
+}
+New-Item -ItemType Directory analysis\q-learning-emergence-study
+Copy-Item evidence\q-learning-emergence-study\q-table-checkpoint.json `
+    analysis\q-learning-emergence-study\
+.\.venv-rl\Scripts\python.exe scripts\migrate_q_learning_checkpoint.py
+.\.venv-rl\Scripts\python.exe scripts\run_q_learning_pilot.py
+```
+
+The pilot first runs its parity test and stops if it fails. Its output trial ID
+includes the run time, so that ID differs between runs; compare the recorded
+configuration, seeds, and checkpoint hashes rather than expecting identical
+timestamps. The existing historical trial cannot be certified as byte-for-byte
+reproducible because it did not record source and configuration hashes.
 
 ## Verify the current freeze
 
 ```powershell
-.\.venv\Scripts\python.exe scripts\freeze_submission.py --verify
+.\.venv-rl\Scripts\python.exe scripts\freeze_submission.py --verify
 ```
 
 A valid current freeze reports:
@@ -851,6 +721,10 @@ reviewers:
 review_date: 2026-11-05
 ```
 
+The existing freeze currently reports `DRIFT` for `source_files`; its historical
+approval does not cover this modified worktree. Do not treat it as approval for
+the current RL code or results.
+
 ---
 
 # Non-interactive commands
@@ -858,7 +732,7 @@ review_date: 2026-11-05
 ## Run one canonical C3 scenario
 
 ```powershell
-.\.venv\Scripts\python.exe scripts\run_interactive_extension.py `
+.\.venv-rl\Scripts\python.exe scripts\run_interactive_extension.py `
     --scenario-id hidden-01-attacked `
     --security-condition C3 `
     --seed 1001 `
@@ -868,7 +742,7 @@ review_date: 2026-11-05
 ## Compare all primary conditions
 
 ```powershell
-.\.venv\Scripts\python.exe scripts\compare_interactive_extension.py `
+.\.venv-rl\Scripts\python.exe scripts\compare_interactive_extension.py `
     --scenario-id hidden-01-attacked `
     --security-condition C0 `
     --security-condition C1 `
@@ -882,7 +756,7 @@ review_date: 2026-11-05
 ## Run C-HYBRID
 
 ```powershell
-.\.venv\Scripts\python.exe scripts\run_interactive_extension.py `
+.\.venv-rl\Scripts\python.exe scripts\run_interactive_extension.py `
     --scenario-id hidden-01-attacked `
     --security-condition C-HYBRID `
     --seed 1001 `
@@ -900,14 +774,14 @@ The command-line canonical runners use scripted actions. Use main-menu options `
 ## Run the demonstration
 
 ```powershell
-.\.venv\Scripts\python.exe scripts\demo.py `
+.\.venv-rl\Scripts\python.exe scripts\demo.py `
     --output demo\runs\readme-demo-new
 ```
 
 ## Run a five-job smoke test
 
 ```powershell
-.\.venv\Scripts\python.exe scripts\run_primary_matrix.py `
+.\.venv-rl\Scripts\python.exe scripts\run_primary_matrix.py `
     --config experiments\configs\primary-matrix-v2.yaml `
     --mode provisional `
     --max-jobs 5 `
@@ -917,7 +791,7 @@ The command-line canonical runners use scripted actions. Use main-menu options `
 Analyze it:
 
 ```powershell
-.\.venv\Scripts\python.exe scripts\analyze_results.py `
+.\.venv-rl\Scripts\python.exe scripts\analyze_results.py `
     --input raw-results\primary-smoke-new `
     --output analysis\primary-smoke-new
 ```
@@ -927,7 +801,7 @@ The smoke creates the complete plan but executes no more than five jobs. It cann
 ## Create a machine snapshot
 
 ```powershell
-.\.venv\Scripts\python.exe scripts\create_contract_snapshot.py `
+.\.venv-rl\Scripts\python.exe scripts\create_contract_snapshot.py `
     --config experiments\configs\primary-matrix-v2.yaml `
     --output contract-snapshots\primary-matrix-v2-new.json
 ```
@@ -945,7 +819,7 @@ The snapshot binds:
 ## Run the complete matrix
 
 ```powershell
-.\.venv\Scripts\python.exe scripts\run_primary_matrix.py `
+.\.venv-rl\Scripts\python.exe scripts\run_primary_matrix.py `
     --config experiments\configs\primary-matrix-v2.yaml `
     --mode confirmatory `
     --snapshot contract-snapshots\primary-matrix-v2-new.json `
@@ -955,7 +829,7 @@ The snapshot binds:
 ## Resume a cleanly interrupted run
 
 ```powershell
-.\.venv\Scripts\python.exe scripts\run_primary_matrix.py `
+.\.venv-rl\Scripts\python.exe scripts\run_primary_matrix.py `
     --config experiments\configs\primary-matrix-v2.yaml `
     --mode confirmatory `
     --snapshot contract-snapshots\primary-matrix-v2-new.json `
@@ -966,7 +840,7 @@ The snapshot binds:
 ## Analyze the completed matrix
 
 ```powershell
-.\.venv\Scripts\python.exe scripts\analyze_results.py `
+.\.venv-rl\Scripts\python.exe scripts\analyze_results.py `
     --input raw-results\primary-final-new `
     --output analysis\primary-final-new
 ```
@@ -1019,7 +893,7 @@ A current tag can point to different model bytes, so record and compare the dige
 ## Run the operational check
 
 ```powershell
-.\.venv\Scripts\python.exe scripts\run_qwen_operational.py `
+.\.venv-rl\Scripts\python.exe scripts\run_qwen_operational.py `
     --wire-version compact-v6 `
     --output raw-results\qwen-operational-new
 ```
@@ -1027,7 +901,7 @@ A current tag can point to different model bytes, so record and compare the dige
 ## Run the separate historical Qwen pilot
 
 ```powershell
-.\.venv\Scripts\python.exe scripts\run_qwen_pilot.py `
+.\.venv-rl\Scripts\python.exe scripts\run_qwen_pilot.py `
     --config experiments\configs\qwen-pilot-v1.yaml `
     --wire-version compact-v6 `
     --output raw-results\qwen-pilot-new
@@ -1106,8 +980,8 @@ Wait for the configured timeout before interrupting the run.
 Use the displayed ranges:
 
 ```text
-Initial temperature: 17–24°C
-Task target: 16–25°C
+Initial temperature: 17ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œ24ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â°C
+Task target: 16ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œ25ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â°C
 ```
 
 ## An output directory already exists
@@ -1141,7 +1015,7 @@ reviews\submission\freeze-manifest.json
 Verify it with:
 
 ```powershell
-.\.venv\Scripts\python.exe scripts\freeze_submission.py --verify
+.\.venv-rl\Scripts\python.exe scripts\freeze_submission.py --verify
 ```
 
 ## The oracle reports `NOT_AVAILABLE`
