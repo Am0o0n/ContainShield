@@ -15,7 +15,7 @@ The primary study uses deterministic honest and selfish scripted agents for repr
 - [Scenario review status](docs/corpus-review-status.csv)
 - [Detailed results](docs/submission-results.md)
 - [Exploratory Qwen vs. Llama comparison](#exploratory-qwen34b-vs-llama-323b-comparison)
-
+- [RL extension Branch](https://github.com/Am0o0n/ContainShield/tree/RLagenticContainShield)
 ---
 
 # Run the interactive testbed
