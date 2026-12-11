@@ -1,4 +1,4 @@
-# ContainShield1
+# ContainShield
 
 ContainShield1 is a **simulation-only cybersecurity testbed** for two synthetic apartments sharing one capacity-limited heater.
 
