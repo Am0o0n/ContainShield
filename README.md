@@ -684,7 +684,7 @@ The complete emergence-study supplement is provided [on Google Drive](https://dr
 
 ## Primary-scenario review status and unchanged YAML
 
-Human review of the 62 primary scenarios was finalized on 2026-11-05, according to the user-reported approval by Amina Mohamednour and Mueen Almasri. The current status is `APPROVED` in [`docs/corpus-review-status.csv`](docs/corpus-review-status.csv). That record identifies the reviewers and date, records the approval provenance, and binds each scenario to its SHA-256 hash.
+Human review of the 62 primary scenarios was finalized on 2026-11-05, human approval in this project was reported by Amina Mohamednour and Mueen Almasri. The current status is `APPROVED` in [`docs/corpus-review-status.csv`](docs/corpus-review-status.csv). That record identifies the reviewers and date, records the approval provenance, and binds each scenario to its SHA-256 hash.
 
 The scenario YAML files retain their original `PENDING_HUMAN_REVIEW` field. They were left unchanged after review so their recorded hashes would remain stable. The CSV is the current out-of-band review record; its `original_embedded_review_status` column records the original YAML value. These entries describe different points in the review history. The approval applies to the primary scenario corpus; it does not approve the RL code, training attempts, or RL results.
 
