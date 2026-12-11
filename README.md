@@ -628,7 +628,7 @@ Docker is not required.
 
 Ollama is required only for Qwen options.
 
-See [requirements-lock.txt](requirements.md) for the current Python dependency list
+See [requirements-lock.txt](requirements-lock.txt) for the current Python dependency list
 and virtual-environment setup.
 
 ## Create the environment
