@@ -810,8 +810,8 @@ unsupported proposals executable.
 
 The final C3 checkpoint is preserved at
 [q-table-checkpoint-c3-compact-r5.json](evidence/q-learning-emergence-study/q-table-checkpoint-c3-compact-r5.json);
-its checksum is in the adjacent
-[SHA-256 file](evidence/q-learning-emergence-study/q-table-checkpoint-c3-compact-r5.sha256).
+its checksum is in the adjacentis in the following drive folder (git space limit made us place it in a google drive) https://drive.google.com/file/d/14c8R3sxgQ4WNjzb9fCoxNz17h-FPiAU2/view?usp=sharing under
+q-learning-emergence-study/q-table-checkpoint-c3-compact-r5.sha256.
 The table contains 52 state keys and 1,248 stored state-action
 values, 1,243 of them nonzero. It is sparse, not a complete 52-by-50 matrix.
 The Q-table hash is
@@ -861,6 +861,7 @@ preserved checkpoint. Use the command only when a new training run is wanted.
 The Q-learning pilot and its limitations are described in
 [docs/q-learning-extension.md](docs/q-learning-extension.md) and
 [docs/q-learning-emergence-study.md](docs/q-learning-emergence-study.md).
+[https://drive.google.com/file/d/14c8R3sxgQ4WNjzb9fCoxNz17h-FPiAU2/view?usp=sharing] (q-learning-emergence-study Drive); we would like to acknowledge that this was placed in a Google Drive due to GitHub size limits
 The pilot writes to the fixed, Git-ignored directory
 `analysis\q-learning-emergence-study`; run it in a fresh checkout so existing
 experiment outputs are not changed.
