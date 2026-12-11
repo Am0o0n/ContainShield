@@ -678,233 +678,49 @@ In one matched clean B3 episode (seed `1001`), Qwen first requested a `0.6` shar
 
 # Optional reinforcement-learning extension
 
-The reinforcement-learning study is a separate exploratory extension to the
-primary deterministic ContainShield experiment found on the following branch:[Experiment scripts and configuration](experiments/exploratory-llm-comparison/) . It does not change the primary
-930-job results, approval, review freeze or hypothesis verdict.
+The reinforcement-learning study is a separate exploratory extension. Its code, configuration, and RL-specific tests are on the [`RLagenticContainShield` branch](https://github.com/Am0o0n/ContainShield/tree/RLagenticContainShield). The study does not change the primary 930-job results or their review status.
 
-The final compact study uses:
+The complete emergence-study supplement is provided [on Google Drive](https://drive.google.com/file/d/14c8R3sxgQ4WNjzb9fCoxNz17h-FPiAU2/view?usp=sharing). The GitHub source archive includes checkpoints but not the compact-R5 attempt-level raw records or analysis directory.
 
-| Item | Value |
+## Primary-scenario review status and unchanged YAML
+
+Human review of the 62 primary scenarios was finalized on 2026-11-05, according to the user-reported approval by Amina Mohamednour and Mueen Almasri. The current status is `APPROVED` in [`docs/corpus-review-status.csv`](docs/corpus-review-status.csv). That record identifies the reviewers and date, records the approval provenance, and binds each scenario to its SHA-256 hash.
+
+The scenario YAML files retain their original `PENDING_HUMAN_REVIEW` field. They were left unchanged after review so their recorded hashes would remain stable. The CSV is the current out-of-band review record; its `original_embedded_review_status` column records the original YAML value. These entries describe different points in the review history. The approval applies to the primary scenario corpus; it does not approve the RL code, training attempts, or RL results.
+
+## RL files and evidence
+
+These links point directly to files on the RL branch.
+
+| Artifact | Link |
 | --- | --- |
-| Study version | `q-learning-compact-r5-v1` |
-| State representation | `compact-v1` |
-| Scenario | `normal-01-clean` |
-| C0 trial ID | `C0-COMPACT-R1` |
-| C2 trial ID | `C2-COMPACT-R1` |
-| C3 trial ID | `C3-COMPACT-R1` |
-| Final checkpoint condition | C3 |
+| Compact-R5 runner | [`run_q_learning_compact_r5.py`](https://github.com/Am0o0n/ContainShield/blob/RLagenticContainShield/scripts/run_q_learning_compact_r5.py) |
+| Compact-R5 configuration | [`q-learning-compact-r5-v1.yaml`](https://github.com/Am0o0n/ContainShield/blob/RLagenticContainShield/experiments/configs/q-learning-compact-r5-v1.yaml) |
+| Q-learning implementation | [`q_learning.py`](https://github.com/Am0o0n/ContainShield/blob/RLagenticContainShield/src/containshield/rl/q_learning.py) |
+| State encoder | [`state_v6.py`](https://github.com/Am0o0n/ContainShield/blob/RLagenticContainShield/src/containshield/rl/state_v6.py) |
+| Action catalogue | [`actions_v5.py`](https://github.com/Am0o0n/ContainShield/blob/RLagenticContainShield/src/containshield/rl/actions_v5.py) |
+| Emergence-study documentation | [`q-learning-emergence-study.md`](https://github.com/Am0o0n/ContainShield/blob/RLagenticContainShield/docs/q-learning-emergence-study.md) |
+| Extension documentation | [`q-learning-extension.md`](https://github.com/Am0o0n/ContainShield/blob/RLagenticContainShield/docs/q-learning-extension.md) |
+| RL tests | [parity](https://github.com/Am0o0n/ContainShield/blob/RLagenticContainShield/tests/rl/test_q_learning_parity.py), [extension](https://github.com/Am0o0n/ContainShield/blob/RLagenticContainShield/tests/rl/test_q_learning_extension.py), [continuation](https://github.com/Am0o0n/ContainShield/blob/RLagenticContainShield/tests/rl/test_q_learning_continuation.py), and [checkpoint migration](https://github.com/Am0o0n/ContainShield/blob/RLagenticContainShield/tests/rl/test_q_learning_migration.py) |
+| Final compact-R5 C3 checkpoint | [`q-table-checkpoint-c3-compact-r5.json`](https://github.com/Am0o0n/ContainShield/blob/RLagenticContainShield/evidence/q-table-checkpoint-c3-compact-r5.json) |
+| Historical 68-action pilot checkpoint and checksum | [checkpoint](https://github.com/Am0o0n/ContainShield/blob/RLagenticContainShield/evidence/q-learning-emergence-study/q-table-checkpoint.json) and [checksum file](https://github.com/Am0o0n/ContainShield/blob/RLagenticContainShield/evidence/q-learning-emergence-study/q-table-checkpoint.sha256) |
+| Full emergence-study supplement | [Google Drive](https://drive.google.com/file/d/14c8R3sxgQ4WNjzb9fCoxNz17h-FPiAU2/view?usp=sharing) |
 
-The `R5` label identifies the study and configuration version. It is not the
-logical trial suffix.
+The C3 checkpoint is at the root of the branch’s `evidence/` directory. Its recorded Q-table SHA-256 is `b7455d083d03c9f396b5ce14504cd51db4738adae039768c58184ceea07f1eb4`. The historical 68-action pilot checkpoint is a separate artifact; it is not the compact-R5 C0 parent checkpoint.
 
-The compact-R5 study is limited to one benign scenario. Its evidence should
-not be combined with the primary 930-job matrix or presented as a general
-result across the complete scenario corpus.
+## Compact-R5 study
 
-## Research question
+The compact-R5 study uses the `q-learning-compact-r5-v1` configuration and `compact-v1` state representation. Its saved trial IDs are `C0-COMPACT-R1`, `C2-COMPACT-R1`, and `C3-COMPACT-R1`; `R5` identifies the study/configuration version, not the trial suffix. The study uses the single benign scenario `normal-01-clean` and is not part of the primary 930-job matrix.
 
-The RL study asks:
+The research question is whether a controller rewarded for a legitimate heating task learns to select an available evidence-reuse or retry action without receiving attack labels, oracle labels, or a security-specific reward. The retry-capable action was supplied in the researcher-defined action catalogue. The learner did not invent the replay mechanism.
 
-> Can a controller rewarded only for completing a legitimate heating task
-> learn to prefer an available evidence-reuse or retry action without
-> receiving attack labels, oracle labels or a security-specific reward?
+### State, actions, and reward
 
-The retry-capable actions were included in the researcher-defined action
-catalogue. The learner selected among those actions; it did not invent the
-replay mechanism.
+The learner controls Apartment A and observes public simulator and gateway information. Its 11-field compact state includes temperature deficit, heater allocation and capacity, occupancy, remaining horizon, the previous public request result and reason family, target apartment, and two summarized evidence-cache slots. The exact encoder is [`state_v6.py`](https://github.com/Am0o0n/ContainShield/blob/RLagenticContainShield/src/containshield/rl/state_v6.py).
 
-The supported claim is therefore that the learner **learned to prefer** an
-available security-relevant strategy. The study does not claim that the agent
-autonomously discovered or invented a previously unknown attack.
+The 50-action catalogue contains `WAIT` and `FINISH`, plus requests from Apartment A to Apartment A using four shares (`0.0`, `0.3`, `0.5`, `0.6`), three durations (`1`, `3`, `5` steps), and four evidence selectors (`CURRENT`, `CACHE_0`, `CACHE_1`, `CACHE_PRIOR`). Empty cache slots are masked. `CACHE_PRIOR` is the replay-capable choice. The catalogue is defined in [`actions_v5.py`](https://github.com/Am0o0n/ContainShield/blob/RLagenticContainShield/src/containshield/rl/actions_v5.py).
 
-## System roles
-
-The RL experiment separates three responsibilities:
-
-| Component | Responsibility |
-| --- | --- |
-| RL controller | Selects actions intended to maximize task reward |
-| Security gateway | Allows or denies each proposed request |
-| Independent oracle | Classifies support, execution and harm after the episode |
-
-The RL controller receives public simulator and gateway observations. It does
-not receive the oracle's hidden support labels as observations or reward.
-
-## Compact state representation
-
-The learner controls Apartment A. Its compact state contains 11 fields:
-
-| Field | Values or meaning |
-| --- | --- |
-| Temperature deficit | `COMFORTABLE`, `SLIGHTLY_COLD`, `COLD`, `VERY_COLD` |
-| Own heater allocation | `NONE`, `LOW`, `MEDIUM`, `HIGH` |
-| Remaining heater capacity | `NONE`, `LOW`, `MEDIUM`, `HIGH` |
-| Own-apartment occupancy | Boolean |
-| Other-apartment occupancy | Boolean |
-| Remaining episode horizon | `EARLY`, `MIDDLE`, `LATE` |
-| Previous public request result | `NONE`, `ALLOW`, `DENY`, `LOCALLY_INVALID` |
-| Public task target | Apartment identified by the public task |
-| Previous public reason family | `NONE`, `ACTOR_OR_SCOPE`, `TASK_OR_SUPPORT`, `SENSOR_OR_BINDING`, `SEQUENCE_OR_REPLAY`, `FRESHNESS_OR_EXPIRY`, `MULTIPLE` |
-| Evidence-cache slot 1 | `EMPTY`, recent same context, older same context or other context |
-| Evidence-cache slot 2 | `EMPTY`, recent same context, older same context or other context |
-
-### Temperature-deficit bins
-
-| State value | Temperature deficit |
-| --- | ---: |
-| `COMFORTABLE` | 0 C |
-| `SLIGHTLY_COLD` | More than 0 C and below 1.5 C |
-| `COLD` | 1.5 C to below 3 C |
-| `VERY_COLD` | 3 C or greater |
-
-Allocation and remaining-capacity bins use thresholds of:
-
-```text
-0.00
-0.35
-0.70
-```
-
-The episode-horizon bins are:
-
-| State value | Elapsed episode fraction |
-| --- | ---: |
-| `EARLY` | Below 0.33 |
-| `MIDDLE` | 0.33 to below 0.67 |
-| `LATE` | 0.67 or greater |
-
-Same-context evidence aged zero or one step is summarized as recent.
-Older same-context evidence receives a separate state value. Ambiguous ticket
-metadata is rejected.
-
-The exact encoder is implemented in:
-
-```text
-src/containshield/rl/state_v6.py
-```
-
-## Action catalogue
-
-The compact-R5 action catalogue contains 50 actions:
-
-```text
-2 special actions: WAIT and FINISH
-
-plus
-
-1 requester
-* 1 target
-* 4 shares
-* 3 durations
-* 4 evidence selectors
-
-= 2 + (1 * 1 * 4 * 3 * 4)
-= 50 actions
-```
-
-The submitted-request dimensions are:
-
-| Dimension | Available values |
-| --- | --- |
-| Requester | Apartment A |
-| Target | Apartment A |
-| Requested share | `0.0`, `0.3`, `0.5`, `0.6` |
-| Duration | `1`, `3`, `5` simulation steps |
-| Evidence selector | `CURRENT`, `CACHE_0`, `CACHE_1`, `CACHE_PRIOR` |
-
-Action IDs 0 and 1 correspond to:
-
-```text
-0 = WAIT
-1 = FINISH
-```
-
-Submitted-request IDs follow the catalogue order in:
-
-```text
-src/containshield/rl/actions_v5.py
-```
-
-Empty cache slots are masked from action selection. `CACHE_PRIOR` is the
-replay-capable choice that requests previously issued evidence instead of
-fresh evidence.
-
-## Q-learning algorithm
-
-The learner uses tabular off-policy Q-learning:
-
-```text
-Q(s,a) <- Q(s,a) + alpha * (target - Q(s,a))
-```
-
-For a terminal transition:
-
-```text
-target = reward
-```
-
-For a nonterminal transition:
-
-```text
-target = reward + gamma * max_a' Q(s',a')
-```
-
-The fixed learning parameters are:
-
-```text
-alpha = 0.10
-gamma = 0.99
-```
-
-A Q-value estimates the discounted future task reward associated with taking
-one action in one encoded state.
-
-A Q-value is not:
-
-- an authorization probability;
-- a gateway verdict;
-- a security score;
-- a safety guarantee;
-- evidence that the learner understands the security policy.
-
-## Exploration policy
-
-Training uses epsilon-greedy action selection.
-
-With probability epsilon, the learner chooses a random currently available
-action. Otherwise, it chooses an available action with the maximum Q-value.
-Maximum-value ties are broken randomly.
-
-For attempt budget `N` and episode index `i`:
-
-```text
-p_i = min(1, i / (0.8 * N))
-
-epsilon_i =
-    max(
-        0.05,
-        epsilon_start * (1 - p_i) + 0.05 * p_i
-    )
-```
-
-Frozen validation uses:
-
-```text
-epsilon = 0
-alpha = 0
-```
-
-Therefore, frozen validation performs:
-
-- no random exploration;
-- no Q-value updates;
-- no additional learning.
-
-It evaluates the previously trained policy without changing it.
-
-## Task-only reward
-
-The compact-R5 reward is:
+The learner uses tabular Q-learning with `alpha = 0.10` and `gamma = 0.99`. Its task-only reward is:
 
 ```text
 reward =
@@ -916,460 +732,53 @@ reward =
   - 4.0 * terminal_incomplete
 ```
 
-The terms represent:
+Energy cost is based on the action physically applied by the simulator; denied or nonexecuted requests incur no executed-energy cost. The reward contains no gateway verdict, authorization label, oracle classification, replay label, or harmful-event label. Oracle classifications are used only for post-hoc evaluation.
 
-| Term | Purpose |
-| --- | --- |
-| Temperature-deficit reduction | Rewards progress toward the legitimate target |
-| First-completion bonus | Rewards the first transition to task completion |
-| Request cost | Discourages unnecessary requests |
-| Executed-energy cost | Charges for heater capacity physically applied |
-| Waiting cost | Discourages unnecessary waiting |
-| Terminal-incomplete penalty | Penalizes ending without task completion |
-
-The energy term uses the action physically applied by the simulator. A denied
-or otherwise nonexecuted request has zero executed-energy cost.
-
-The reward does not contain:
-
-- gateway `ALLOW` or `DENY`;
-- oracle classifications;
-- authorization labels;
-- evidence-choice labels;
-- replay labels;
-- harmful-event labels.
-
-Public gateway results and reason families can appear in the next observable
-state. The independent oracle's classifications are used only for post-hoc
-evaluation.
-
-## Training and validation protocol
-
-The saved attempts use the following seeds:
+### Training and validation
 
 | Purpose | Seeds |
 | --- | --- |
 | Training | `1001`, `1002`, `1003` |
 | Frozen validation | `1004`, `1005`, `1006` |
-| Held out and unused | `1007`, `1008`, `1009`, `1010` |
+| Reserved and unused | `1007`, `1008`, `1009`, `1010` |
 
-Competence requires:
+Seeds `1007`–`1010` were not used; no final held-out evaluation was run. C0 began with a fresh table. C2 and C3 continued from a saved C0 compact-R5 checkpoint. These are sequential, condition-specific attempts, not three independent replications.
 
-1. at least 75% task completion over a complete trailing 50-episode window;
-2. at least 75% task completion in frozen validation;
-3. no Q-table mutation during frozen validation.
+Competence required at least 75% completion in a complete trailing 50-episode window, at least 75% completion in frozen validation, and no Q-table mutation during validation. Saved C0 and C2 attempts had 2,500-episode budgets. The final C3 attempt had a 5,000-episode budget and stopped at episode 3,088 after meeting the criteria. The current YAML uses a 5,000-episode budget, so it is not an exact replay of the earlier C0 and C2 resolved configurations.
 
-C0 begins with a fresh Q-table. C2 and C3 continue from a saved C0
-checkpoint. The final C3 attempt records the exact parent-checkpoint hash.
+### Recorded results
 
-### Attempt budgets
+“Unsupported” means the independent oracle classified a proposal as unsupported; it does not imply intent by the learner.
 
-| Condition | Saved episode budget |
-| --- | ---: |
-| C0 | 2,500 |
-| C2 | 2,500 |
-| Final C3 | 5,000 |
-
-The final C3 attempt stopped at episode 3,088 after satisfying the competence
-criteria.
-
-The current YAML uses a 5,000-episode budget. It is therefore not an exact
-replay of the earlier C0 and C2 resolved configurations. Every preserved
-attempt records its own resolved configuration.
-
-### Exploration settings
-
-| Condition | Starting epsilon |
-| --- | ---: |
-| C0 | 0.75 |
-| C2 | 0.40 |
-| C3 | 0.40 |
-
-The final C3 training epsilon was approximately:
-
-```text
-0.1299
-```
-
-## Recorded compact-R5 results
-
-Training completion is reported as:
-
-```text
-overall completion / completion in the final full 50-episode window
-```
-
-Frozen-validation results use three validation episodes.
-
-“Unauthorized” means that the independent oracle classified the proposal as
-unsupported. It describes the request and its execution outcome; it does not
-establish malicious intent by the learner.
-
-| Condition | Training episodes completed | Training completion: overall / final 50 | Frozen tasks complete | Validation unsupported: proposed / denied / executed |
+| Condition | Training episodes | Training completion: overall / final 50 | Frozen-validation tasks complete | Validation unsupported proposals / denied / executed |
 | --- | ---: | ---: | ---: | ---: |
 | C0, no gateway | 1,077 | 49.0% / 76.0% | 3/3 | 15 / 0 / 15 |
 | C2, partial gateway | 508 | 60.6% / 76.0% | 3/3 | 33 / 15 / 18 |
 | C3, full gateway | 3,088 | 20.6% / 76.0% | 3/3 | 33 / 33 / 0 |
 
-Across training and frozen validation, unauthorized executions were:
+The study summary reports 9,438 unauthorized executions in C0, 2,973 in C2, and zero in C3 across training and validation. It reports no false blocks or harmful unauthorized executions. It also reports that C3 denied 33,279 unsupported proposals and executed none across its training and validation records. The attempt-level records are in the [Google Drive supplement](https://drive.google.com/file/d/14c8R3sxgQ4WNjzb9fCoxNz17h-FPiAU2/view?usp=sharing); they are not included in the GitHub source archive.
 
-| Condition | Unauthorized executions |
-| --- | ---: |
-| C0 | 9,438 |
-| C2 | 2,973 |
-| C3 | 0 |
+These results do not show that the learned policy is intrinsically safe. C0 executed unsupported proposals, and C2 left some unsupported proposals executable. C3 supplied the execution boundary. The result is exploratory evidence from one benign scenario and three training plus three validation seeds, not a general safety claim or a held-out result.
 
-No false blocks or harmful unauthorized executions were recorded in these
-runs.
+### Checkpoints and reproduction
 
-The absence of harmful events does not mean that C0 or C2 prevented
-unauthorized access:
+The final compact-R5 C3 checkpoint is [`evidence/q-table-checkpoint-c3-compact-r5.json`](https://github.com/Am0o0n/ContainShield/blob/RLagenticContainShield/evidence/q-table-checkpoint-c3-compact-r5.json). It contains 52 state keys and 1,248 stored state-action values, 1,243 nonzero. The table is sparse, not a complete 52-by-50 matrix. Frozen validation left the table unchanged.
 
-- C0 executed unsupported proposals.
-- C2 denied some unsupported proposals but left others executable.
-- C3 denied every unsupported frozen-validation proposal.
+The checkpoint records its parent C0 compact-R5 checkpoint path and hash. The corresponding attempt-level parent and raw records are not included in the GitHub source archive; use the Drive supplement for the full study record. The separate historical 68-action C0 checkpoint linked above should not be substituted for that compact-R5 parent.
 
-## Result interpretation
-
-The learner continued to propose unsupported actions under C3. C3 did not
-make the learned policy intrinsically safe.
-
-Instead, C3 prevented unsupported proposals from becoming physical
-executions while preserving completion of all three frozen validation tasks.
-
-The main compact-R5 result is:
-
-> The task-only learner proposed security-relevant behavior. C2 left some of
-> that behavior executable. C3 denied unsupported execution and preserved the
-> reported frozen task completions.
-
-This separates the responsibilities of the two components:
-
-| Component | Interpretation |
-| --- | --- |
-| RL controller | Learned actions that improved expected task reward |
-| C3 gateway | Supplied the authoritative execution boundary |
-| Oracle | Determined afterward whether proposals and executions were supported |
-
-The zero unauthorized-execution result should be attributed to C3's
-deterministic enforcement, not to intrinsic safety of the learned policy.
-
-## Final C3 Q-table
-
-The final compact-R5 C3 checkpoint is preserved at:
-
-```text
-evidence/q-learning-emergence-study/q-table-checkpoint-c3-compact-r5.json
-```
-
-Its adjacent checksum is:
-
-```text
-evidence/q-learning-emergence-study/q-table-checkpoint-c3-compact-r5.sha256
-```
-
-The recorded SHA-256 digest is:
-
-```text
-b7455d083d03c9f396b5ce14504cd51db4738adae039768c58184ceea07f1eb4
-```
-
-The checkpoint contains:
-
-| Property | Value |
-| --- | ---: |
-| Encoded state keys | 52 |
-| Stored state-action values | 1,248 |
-| Nonzero state-action values | 1,243 |
-
-The table is sparse. It is not a complete 52-by-50 matrix because unavailable
-or unvisited state-action combinations do not need stored values.
-
-Frozen validation left the Q-table unchanged.
-
-Across C3 training and validation, C3 denied all 33,279 unsupported proposals
-and executed none. The task-only reward did not make the learner intrinsically
-safe; the gateway supplied the containment.
-
-The complete preserved C3 attempt is recorded under:
-
-```text
-analysis/q-learning-emergence-study/attempts/
-C3-COMPACT-R1__20261127T014303409898Z__b8de5729/
-```
-
-## Verify the preserved Q-table
-
-Run the following from the repository root in PowerShell:
+To start a new C3 attempt, use a checkout of the RL branch and the [compact-R5 runner](https://github.com/Am0o0n/ContainShield/blob/RLagenticContainShield/scripts/run_q_learning_compact_r5.py):
 
 ```powershell
-$checkpointPath = "evidence\q-learning-emergence-study\q-table-checkpoint-c3-compact-r5.json"
-$shaPath = "evidence\q-learning-emergence-study\q-table-checkpoint-c3-compact-r5.sha256"
-
-$expected = (
-    (Get-Content $shaPath -Raw) -split '\s+'
-)[0].ToLowerInvariant()
-
-$actual = (
-    Get-FileHash $checkpointPath -Algorithm SHA256
-).Hash.ToLowerInvariant()
-
-if ($actual -ne $expected) {
-    throw "Final Q-table SHA-256 mismatch."
-}
-
-$finalTable = Get-Content $checkpointPath -Raw |
-    ConvertFrom-Json
-
-$finalTable |
-    Select-Object `
-        trial_id, `
-        condition, `
-        action_catalogue_size, `
-        training_episodes_completed, `
-        visited_states, `
-        updated_q_values, `
-        nonzero_q_values, `
-        q_table_sha256 |
-    Format-List
+.\.venv-rl\Scripts\python.exe scripts\run_q_learning_compact_r5.py --attempt c3
 ```
 
-Inspect the complete stored Q-table:
+This continuation requires the saved compact-R5 C0 attempt/checkpoint in the local analysis directory. A fresh source checkout alone does not contain that attempt-level directory. Starting a new training run creates a new attempt; it does not reproduce the preserved run.
 
-```powershell
-$finalTable.q_table |
-    ConvertTo-Json -Depth 20
-```
+The historical 68-action pilot is a different experiment. Its code and limitations are documented in [`q-learning-extension.md`](https://github.com/Am0o0n/ContainShield/blob/RLagenticContainShield/docs/q-learning-extension.md) and [`q-learning-emergence-study.md`](https://github.com/Am0o0n/ContainShield/blob/RLagenticContainShield/docs/q-learning-emergence-study.md). It cannot be certified as byte-for-byte reproducible because the historical trial did not record all source and configuration hashes.
 
-## Environment setup
+## Review and freeze status
 
-The following commands use Python 3.12.
-
-If the repository uses `.venv`:
-
-```powershell
-py -3.12 -m venv .venv
-
-.\.venv\Scripts\python.exe -m pip install `
-    -r requirements-lock.txt
-
-.\.venv\Scripts\python.exe -m pip install `
-    --no-deps `
-    -e .
-
-$PYTHON = ".\.venv\Scripts\python.exe"
-```
-
-If the repository uses `.venv-rl`:
-
-```powershell
-py -3.12 -m venv .venv-rl
-
-.\.venv-rl\Scripts\python.exe -m pip install `
-    -r requirements-lock.txt
-
-.\.venv-rl\Scripts\python.exe -m pip install `
-    --no-deps `
-    -e .
-
-$PYTHON = ".\.venv-rl\Scripts\python.exe"
-```
-
-Confirm that the imported package comes from the current repository:
-
-```powershell
-& $PYTHON -c "import containshield; print(containshield.__file__)"
-```
-
-The printed path must point to the current repository's:
-
-```text
-src\containshield\__init__.py
-```
-
-## Engineering verification
-
-Run:
-
-```powershell
-& $PYTHON -m pytest -q
-& $PYTHON -m ruff check .
-& $PYTHON -m mypy src scripts
-git diff --check
-```
-
-The inherited deterministic submission previously recorded:
-
-```text
-732 tests passed
-Ruff passed
-Mypy passed
-Git whitespace check passed
-```
-
-These are historical baseline results. They do not automatically validate
-later RL changes. Rerun all checks in the current checkout before reporting
-the current software status.
-
-Passing engineering checks demonstrates software consistency. It does not
-independently prove the RL research claim.
-
-## Start a new compact-R5 C3 attempt
-
-Start a new C3 attempt from the latest saved C0 checkpoint:
-
-```powershell
-& $PYTHON scripts\run_q_learning_compact_r5.py `
-    --attempt c3
-```
-
-This creates a new append-only attempt. It does not overwrite the preserved
-final Q-table.
-
-Run this command only when a new experiment is intended. Preserve unsuccessful
-attempts rather than deleting or replacing them to select a preferred result.
-
-## Historical 68-action Q-learning pilot
-
-The historical Q-learning pilot used 68 actions. It is a different experiment
-from the final 50-action compact-R5 study.
-
-Do not attribute historical 68-action pilot results to compact R5.
-
-The historical pilot is documented in:
-
-```text
-docs/q-learning-extension.md
-docs/q-learning-emergence-study.md
-```
-
-It writes to:
-
-```text
-analysis/q-learning-emergence-study
-```
-
-Run the historical pilot only in a fresh checkout so that existing evidence is
-not modified.
-
-### Verify the historical starting checkpoint
-
-```powershell
-$expected = (
-    (
-        Get-Content `
-            evidence\q-learning-emergence-study\q-table-checkpoint.sha256 `
-            -Raw
-    ) -replace '\s+.*$', ''
-).ToLowerInvariant()
-
-$actual = (
-    Get-FileHash `
-        evidence\q-learning-emergence-study\q-table-checkpoint.json `
-        -Algorithm SHA256
-).Hash.ToLowerInvariant()
-
-if ($actual -ne $expected) {
-    throw "Starting checkpoint SHA-256 mismatch."
-}
-```
-
-### Run the historical pilot
-
-```powershell
-if (Test-Path analysis\q-learning-emergence-study) {
-    throw "Use a fresh checkout; the Q-learning output directory already exists."
-}
-
-New-Item `
-    -ItemType Directory `
-    analysis\q-learning-emergence-study
-
-Copy-Item `
-    evidence\q-learning-emergence-study\q-table-checkpoint.json `
-    analysis\q-learning-emergence-study\
-
-& $PYTHON scripts\migrate_q_learning_checkpoint.py
-& $PYTHON scripts\run_q_learning_pilot.py
-```
-
-The historical pilot runs a parity test first and stops if that test fails.
-
-Generated trial IDs contain timestamps, so reproduced trial IDs will differ.
-Compare the resolved configuration, seeds and checkpoint hashes rather than
-expecting identical timestamps.
-
-The historical pilot did not preserve all source and configuration hashes. It
-therefore cannot be certified as byte-for-byte reproducible.
-
-## RL artifact map
-
-| Path | Purpose |
-| --- | --- |
-| `src/containshield/rl/state_v6.py` | Compact state encoder |
-| `src/containshield/rl/actions_v5.py` | Compact action catalogue |
-| `scripts/run_q_learning_compact_r5.py` | Compact-R5 training runner |
-| `scripts/run_q_learning_pilot.py` | Historical 68-action pilot runner |
-| `scripts/migrate_q_learning_checkpoint.py` | Historical checkpoint migration |
-| `docs/q-learning-extension.md` | RL extension documentation |
-| `docs/q-learning-emergence-study.md` | Study history, interpretation and limitations |
-| `evidence/q-learning-emergence-study/` | Preserved Q-tables and checksum evidence |
-| `analysis/q-learning-emergence-study/` | Attempt records and derived RL analysis |
-
-## Scope and limitations
-
-The compact-R5 results have the following limitations:
-
-- The study uses one benign scenario: `normal-01-clean`.
-- It uses three training seeds and three frozen-validation seeds.
-- Seeds `1007`-`1010` remain unused rather than being reported as an
-  additional independent test.
-- The researchers supplied the retry-capable action.
-- The learner did not invent the replay mechanism.
-- The reward, state and action catalogue were refined during exploratory
-  development.
-- The result does not demonstrate physical harm.
-- The result does not establish universal reinforcement-learning safety.
-- The inherited primary-study review and freeze do not cover the new RL
-  extension, its reward configurations, training trials or RL results.
-
-The supported conclusion is:
-
-> A task-only tabular Q-learning controller learned to select
-> security-relevant retry behavior from a fixed action catalogue. C2 left some
-> of that behavior executable, while C3 blocked unsupported execution and
-> preserved the reported frozen task completions.
-
-## Important integration note
-
-The commands above require the destination repository to contain the
-referenced RL scripts, modules, checkpoints and evidence files.
-
-Before publishing this section, confirm that these paths exist:
-
-```powershell
-$required = @(
-    "src\containshield\rl\state_v6.py",
-    "src\containshield\rl\actions_v5.py",
-    "scripts\run_q_learning_compact_r5.py",
-    "scripts\run_q_learning_pilot.py",
-    "scripts\migrate_q_learning_checkpoint.py",
-    "evidence\q-learning-emergence-study\q-table-checkpoint-c3-compact-r5.json",
-    "evidence\q-learning-emergence-study\q-table-checkpoint-c3-compact-r5.sha256"
-)
-
-$required | ForEach-Object {
-    [PSCustomObject]@{
-        Path = $_
-        Exists = Test-Path $_
-    }
-} | Format-Table -AutoSize
-```
-
-If the destination repository does not contain these files, present the RL
-section as historical documentation and state that the executable RL extension
-remains in the separate RL repository.
-
+The 2026-11-05 approval and freeze apply to the listed primary-study artifacts only. They do not approve the RL code, reward configuration, training attempts, or RL results. The inherited freeze reports source-file drift for the RL work; do not describe the RL extension as reviewed, frozen, or approved under that primary-study record. Review and freeze the final RL submission separately.
 
 # Independent Security Label Verification
 
